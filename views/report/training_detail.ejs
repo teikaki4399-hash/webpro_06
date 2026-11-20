@@ -1,0 +1,20 @@
+<!Doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title><%= data.name %></title>
+</head>
+<body>
+  <h2><%= data.name %>の詳細</h2>
+  <table border="1">
+    <tr><th>項目</th><th>データ</th></tr>
+    <tr><td>ID</td><td><%= data.id %></td></tr>
+    <tr><td>種目名</td><td><%= data.name %></td></tr>
+    <tr><td>部位</td><td><%= data.part %></td></tr>
+    <tr><td>重量</td><td><%= data.weight %> kg</td></tr>
+    <tr><td>回数</td><td><%= data.reps %>回</td></tr>
+    <tr><td>セット数</td><td><%= data.sets %>セット</td></tr>
+  </table>
+  <a href="/training">筋トレメニュー一覧に戻る</a>
+</body>
+</html>

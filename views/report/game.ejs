@@ -1,0 +1,20 @@
+<!Doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>ゲーム一覧</title>
+</head>
+<body>
+  <h2>ゲーム一覧</h2>
+  <table border="1">
+    <tr><th>ID</th><th>タイトル</th><th>対応機種</th></tr>
+      <% let number = 0 %>
+      <% for( let row of data ) { %>
+        <tr><td><%= row.id %></td><td><a href="/game/<%= number %>"><%= row.title %></a></td><td><%= row.platform %></td></tr>
+        <% number += 1 %>
+      <% } %>
+  </table>
+  <p><a href="/public/report/game_add.html">ゲームを追加する</a></p>
+  <p><a href="/">トップに戻る</a></p>
+</body>
+</html>
