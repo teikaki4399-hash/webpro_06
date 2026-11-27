@@ -1,0 +1,17 @@
+<!Doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>入力エラー</title>
+</head>
+<body>
+  <h2>入力に誤りがあります</h2>
+  <ul>
+    <% for( let message of errors ) { %>
+      <li><%= message %></li>
+    <% } %>
+  </ul>
+  <p><a href="javascript:history.back()">入力画面に戻る</a></p>
+  <p><a href="<%= back %>">一覧に戻る</a></p>
+</body>
+</html>

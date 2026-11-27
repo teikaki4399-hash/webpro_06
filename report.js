@@ -31,6 +31,35 @@ function nextId( list ) {
   return max + 1;
 }
 
+// フォームの文字列を受け取る（送られていないときは空文字にし，前後の空白を取る）
+function toText( value ) {
+  if( value === undefined ) return "";
+  return String( value ).trim();
+}
+
+// フォームの数値を受け取る（空欄のときは NaN にして，入力チェックでエラーにする）
+// Number("") は 0 になってしまうため
+function toNumber( value ) {
+  const text = toText( value );
+  if( text === "" ) return NaN;
+  return Number( text );
+}
+
+// 入力チェック用：整数で min 以上 max 以下か
+function isIntInRange( value, min, max ) {
+  return Number.isInteger( value ) && value >= min && value <= max;
+}
+
+// 入力チェック用：数値で min 以上か
+function isNumberAtLeast( value, min ) {
+  return Number.isFinite( value ) && value >= min;
+}
+
+// 入力にエラーがあったときのページを表示する
+function showErrors( res, errors, back ) {
+  res.status(400).render('report/error', { errors: errors, back: back });
+}
+
 // ===== システム1：アニメ視聴記録管理システム =====
 let anime = [
   { id:1, title:"鬼滅の刃", year:2019, studio:"ufotable", episodes:26, rating:5 },
@@ -44,12 +73,23 @@ let anime = [
 // フォームの入力からデータを作る（数値の項目は数値に変換する）
 function animeFromBody( body ) {
   return {
-    title: body.title,
-    year: Number( body.year ),
-    studio: body.studio,
-    episodes: Number( body.episodes ),
-    rating: Number( body.rating ),
+    title: toText( body.title ),
+    year: toNumber( body.year ),
+    studio: toText( body.studio ),
+    episodes: toNumber( body.episodes ),
+    rating: toNumber( body.rating ),
   };
+}
+
+// 入力チェック（問題があればエラーメッセージの配列を返す）
+function checkAnime( data ) {
+  const errors = [];
+  if( data.title === "" ) errors.push("作品名を入力してください．");
+  if( !isIntInRange( data.year, 1900, 2100 ) ) errors.push("放送開始年は1900〜2100の整数で入力してください．");
+  if( data.studio === "" ) errors.push("制作会社を入力してください．");
+  if( !isIntInRange( data.episodes, 1, 10000 ) ) errors.push("話数は1以上の整数で入力してください．");
+  if( !isIntInRange( data.rating, 1, 5 ) ) errors.push("評価は1〜5の整数で入力してください．");
+  return errors;
 }
 
 // 一覧
@@ -81,6 +121,8 @@ app.get("/anime/delete/:number", (req, res) => {
 // Create（新規登録の処理）
 app.post("/anime", (req, res) => {
   const newdata = animeFromBody( req.body );
+  const errors = checkAnime( newdata );
+  if( errors.length > 0 ) return showErrors( res, errors, '/anime' );
   newdata.id = nextId( anime );
   anime.push( newdata );
   res.redirect('/anime');
@@ -98,6 +140,8 @@ app.post("/anime/update/:number", (req, res) => {
   const number = req.params.number;
   if( !isValidNumber( anime, number ) ) return res.redirect('/anime');
   const newdata = animeFromBody( req.body );
+  const errors = checkAnime( newdata );
+  if( errors.length > 0 ) return showErrors( res, errors, '/anime' );
   newdata.id = anime[ number ].id;
   anime[ number ] = newdata;
   res.redirect('/anime');
@@ -115,12 +159,22 @@ let game = [
 // フォームの入力からデータを作る（数値の項目は数値に変換する）
 function gameFromBody( body ) {
   return {
-    title: body.title,
-    genre: body.genre,
-    platform: body.platform,
-    hours: Number( body.hours ),
+    title: toText( body.title ),
+    genre: toText( body.genre ),
+    platform: toText( body.platform ),
+    hours: toNumber( body.hours ),
     cleared: body.cleared === "on",   // チェックボックスはチェックされたときだけ "on" が送られる
   };
+}
+
+// 入力チェック（問題があればエラーメッセージの配列を返す）
+function checkGame( data ) {
+  const errors = [];
+  if( data.title === "" ) errors.push("タイトルを入力してください．");
+  if( data.genre === "" ) errors.push("ジャンルを入力してください．");
+  if( data.platform === "" ) errors.push("対応機種を入力してください．");
+  if( !isNumberAtLeast( data.hours, 0 ) ) errors.push("プレイ時間は0以上の数で入力してください．");
+  return errors;
 }
 
 // 一覧
@@ -152,6 +206,8 @@ app.get("/game/delete/:number", (req, res) => {
 // Create（新規登録の処理）
 app.post("/game", (req, res) => {
   const newdata = gameFromBody( req.body );
+  const errors = checkGame( newdata );
+  if( errors.length > 0 ) return showErrors( res, errors, '/game' );
   newdata.id = nextId( game );
   game.push( newdata );
   res.redirect('/game');
@@ -169,6 +225,8 @@ app.post("/game/update/:number", (req, res) => {
   const number = req.params.number;
   if( !isValidNumber( game, number ) ) return res.redirect('/game');
   const newdata = gameFromBody( req.body );
+  const errors = checkGame( newdata );
+  if( errors.length > 0 ) return showErrors( res, errors, '/game' );
   newdata.id = game[ number ].id;
   game[ number ] = newdata;
   res.redirect('/game');
@@ -186,12 +244,23 @@ let training = [
 // フォームの入力からデータを作る（数値の項目は数値に変換する）
 function trainingFromBody( body ) {
   return {
-    name: body.name,
-    part: body.part,
-    weight: Number( body.weight ),
-    reps: Number( body.reps ),
-    sets: Number( body.sets ),
+    name: toText( body.name ),
+    part: toText( body.part ),
+    weight: toNumber( body.weight ),
+    reps: toNumber( body.reps ),
+    sets: toNumber( body.sets ),
   };
+}
+
+// 入力チェック（問題があればエラーメッセージの配列を返す）
+function checkTraining( data ) {
+  const errors = [];
+  if( data.name === "" ) errors.push("種目名を入力してください．");
+  if( data.part === "" ) errors.push("鍛える部位を入力してください．");
+  if( !isNumberAtLeast( data.weight, 0 ) ) errors.push("重量は0以上の数で入力してください．");
+  if( !isIntInRange( data.reps, 1, 1000 ) ) errors.push("回数は1以上の整数で入力してください．");
+  if( !isIntInRange( data.sets, 1, 100 ) ) errors.push("セット数は1以上の整数で入力してください．");
+  return errors;
 }
 
 // 一覧
@@ -223,6 +292,8 @@ app.get("/training/delete/:number", (req, res) => {
 // Create（新規登録の処理）
 app.post("/training", (req, res) => {
   const newdata = trainingFromBody( req.body );
+  const errors = checkTraining( newdata );
+  if( errors.length > 0 ) return showErrors( res, errors, '/training' );
   newdata.id = nextId( training );
   training.push( newdata );
   res.redirect('/training');
@@ -240,6 +311,8 @@ app.post("/training/update/:number", (req, res) => {
   const number = req.params.number;
   if( !isValidNumber( training, number ) ) return res.redirect('/training');
   const newdata = trainingFromBody( req.body );
+  const errors = checkTraining( newdata );
+  if( errors.length > 0 ) return showErrors( res, errors, '/training' );
   newdata.id = training[ number ].id;
   training[ number ] = newdata;
   res.redirect('/training');
