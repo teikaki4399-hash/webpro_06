@@ -1,0 +1,36 @@
+// レポート用3システム（anime / game / training）共通のページ遷移図
+// 〇〇 には anime，game，training が入る
+digraph transition {
+  graph [rankdir=LR, fontname="Noto Sans CJK JP", nodesep=0.5, ranksep=0.8, label="レポート用3システムのページ遷移（〇〇 = anime / game / training）", labelloc=t, fontsize=16];
+  node  [fontname="Noto Sans CJK JP", fontsize=12];
+  edge  [fontname="Noto Sans CJK JP", fontsize=10];
+
+  // ページ（画面）
+  node [shape=box, style="rounded,filled", fillcolor="#ffffff"];
+  top    [label="トップページ\nGET /"];
+  list   [label="一覧\nGET /〇〇"];
+  detail [label="詳細\nGET /〇〇/:number"];
+  newf   [label="新規登録フォーム\nGET /〇〇/create\n→ /public/report/〇〇_new.html"];
+  edit   [label="編集フォーム\nGET /〇〇/edit/:number"];
+
+  // 処理（画面はなく，終わったら一覧にリダイレクト）
+  node [shape=ellipse, style="dashed"];
+  create [label="新規登録処理\nPOST /〇〇"];
+  update [label="更新処理\nPOST /〇〇/update/:number"];
+  delete [label="削除処理\nGET /〇〇/delete/:number"];
+
+  top    -> list   [label="システムを選ぶ"];
+  list   -> top    [label="トップに戻る"];
+  list   -> detail [label="名前を押す"];
+  detail -> list   [label="一覧に戻る"];
+  list   -> newf   [label="追加する"];
+  newf   -> create [label="登録"];
+  newf   -> list   [label="一覧を見る"];
+  create -> list   [label="リダイレクト", style=dashed];
+  detail -> edit   [label="編集"];
+  edit   -> update [label="更新"];
+  edit   -> list   [label="一覧に戻る"];
+  update -> list   [label="リダイレクト", style=dashed];
+  detail -> delete [label="削除（確認あり）"];
+  delete -> list   [label="リダイレクト", style=dashed];
+}

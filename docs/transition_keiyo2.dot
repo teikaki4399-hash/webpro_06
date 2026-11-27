@@ -1,0 +1,32 @@
+// 京葉線データベースアプリ（keiyo2）のページ遷移図
+digraph transition {
+  graph [rankdir=LR, fontname="Noto Sans CJK JP", nodesep=0.5, ranksep=0.8, label="京葉線データベースアプリ（keiyo2）のページ遷移", labelloc=t, fontsize=16];
+  node  [fontname="Noto Sans CJK JP", fontsize=12];
+  edge  [fontname="Noto Sans CJK JP", fontsize=10];
+
+  // ページ（画面）
+  node [shape=box, style="rounded,filled", fillcolor="#ffffff"];
+  list   [label="一覧\nGET /keiyo2"];
+  detail [label="詳細\nGET /keiyo2/:number"];
+  newf   [label="新規登録フォーム\nGET /keiyo2/create\n→ /public/keiyo2_new.html"];
+  edit   [label="編集フォーム\nGET /keiyo2/edit/:number"];
+
+  // 処理（画面はなく，終わったら一覧にリダイレクト）
+  node [shape=ellipse, style="dashed"];
+  create [label="新規登録処理\nPOST /keiyo2"];
+  update [label="更新処理\nPOST /keiyo2/update/:number"];
+  delete [label="削除処理\nGET /keiyo2/delete/:number"];
+
+  list   -> detail [label="名前を押す"];
+  detail -> list   [label="駅一覧に戻る"];
+  list   -> newf   [label="駅を追加する"];
+  newf   -> create [label="登録"];
+  newf   -> list   [label="駅一覧に戻る"];
+  create -> list   [label="リダイレクト", style=dashed];
+  detail -> edit   [label="編集"];
+  edit   -> update [label="更新"];
+  edit   -> list   [label="駅一覧に戻る"];
+  update -> list   [label="リダイレクト", style=dashed];
+  detail -> delete [label="削除（確認あり）"];
+  delete -> list   [label="リダイレクト", style=dashed];
+}
