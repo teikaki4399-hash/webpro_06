@@ -82,7 +82,7 @@ app.get("/keiyo2/:number", (req, res) => {
   const number = req.params.number;
   if( !isValidNumber( number ) ) return res.redirect('/keiyo2');
   const detail = station2[ number ];
-  res.render('keiyo2_detail', {id: number, data: detail} );
+  res.render('keiyo2_detail', {number: number, data: detail} );
 });
 
 // Delete（詳細ページの「削除」から実行する）
@@ -115,7 +115,7 @@ app.get("/keiyo2/edit/:number", (req, res) => {
   const number = req.params.number;
   if( !isValidNumber( number ) ) return res.redirect('/keiyo2');
   const detail = station2[ number ];
-  res.render('keiyo2_edit', {id: number, data: detail} );
+  res.render('keiyo2_edit', {number: number, data: detail} );
 });
 
 // Update（更新の処理）

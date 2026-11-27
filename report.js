@@ -107,7 +107,7 @@ app.get("/anime/create", (req, res) => {
 app.get("/anime/:number", (req, res) => {
   const number = req.params.number;
   if( !isValidNumber( anime, number ) ) return res.redirect('/anime');
-  res.render('report/anime_detail', { id: number, data: anime[ number ] });
+  res.render('report/anime_detail', { number: number, data: anime[ number ] });
 });
 
 // Delete（詳細ページの「削除」から実行する）
@@ -132,7 +132,7 @@ app.post("/anime", (req, res) => {
 app.get("/anime/edit/:number", (req, res) => {
   const number = req.params.number;
   if( !isValidNumber( anime, number ) ) return res.redirect('/anime');
-  res.render('report/anime_edit', { id: number, data: anime[ number ] });
+  res.render('report/anime_edit', { number: number, data: anime[ number ] });
 });
 
 // Update（更新の処理）※IDは変更しない
@@ -192,7 +192,7 @@ app.get("/game/create", (req, res) => {
 app.get("/game/:number", (req, res) => {
   const number = req.params.number;
   if( !isValidNumber( game, number ) ) return res.redirect('/game');
-  res.render('report/game_detail', { id: number, data: game[ number ] });
+  res.render('report/game_detail', { number: number, data: game[ number ] });
 });
 
 // Delete（詳細ページの「削除」から実行する）
@@ -217,7 +217,7 @@ app.post("/game", (req, res) => {
 app.get("/game/edit/:number", (req, res) => {
   const number = req.params.number;
   if( !isValidNumber( game, number ) ) return res.redirect('/game');
-  res.render('report/game_edit', { id: number, data: game[ number ] });
+  res.render('report/game_edit', { number: number, data: game[ number ] });
 });
 
 // Update（更新の処理）※IDは変更しない
@@ -278,7 +278,7 @@ app.get("/training/create", (req, res) => {
 app.get("/training/:number", (req, res) => {
   const number = req.params.number;
   if( !isValidNumber( training, number ) ) return res.redirect('/training');
-  res.render('report/training_detail', { id: number, data: training[ number ] });
+  res.render('report/training_detail', { number: number, data: training[ number ] });
 });
 
 // Delete（詳細ページの「削除」から実行する）
@@ -303,7 +303,7 @@ app.post("/training", (req, res) => {
 app.get("/training/edit/:number", (req, res) => {
   const number = req.params.number;
   if( !isValidNumber( training, number ) ) return res.redirect('/training');
-  res.render('report/training_edit', { id: number, data: training[ number ] });
+  res.render('report/training_edit', { number: number, data: training[ number ] });
 });
 
 // Update（更新の処理）※IDは変更しない

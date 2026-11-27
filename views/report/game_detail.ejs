@@ -17,8 +17,8 @@
     <tr><td>クリア状況</td><td><%= data.cleared ? "クリア済み" : "未クリア" %></td></tr>
   </table>
   <p>
-    <a href="/game/edit/<%= id %>">編集</a>
-    <a href="/game/delete/<%= id %>" class="delete" onclick="return confirm('このデータを削除しますか？');">削除</a>
+    <a href="/game/edit/<%= number %>">編集</a>
+    <a href="/game/delete/<%= number %>" class="delete" onclick="return confirm('このデータを削除しますか？');">削除</a>
   </p>
   <a href="/game">ゲーム一覧に戻る</a>
 </body>

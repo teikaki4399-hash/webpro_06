@@ -8,7 +8,7 @@
 <body>
   <h2><%= data.title %>の編集</h2>
   <p>ID：<%= data.id %>（IDは変更できません）</p>
-  <form action="/anime/update/<%= id %>" method="POST">
+  <form action="/anime/update/<%= number %>" method="POST">
       <p><label for="title">作品名</label>
       <input type="text" name="title" id="title" value="<%= data.title %>" required></p>
       <p><label for="year">放送開始年</label>
