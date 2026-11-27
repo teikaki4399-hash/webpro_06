@@ -59,7 +59,8 @@ ejsファイルは，じゃんけんの結果や勝ち数のように，サー�
 ## レポート：基本的なデータ表示のWebアプリ開発
 - `report.js`：アニメ視聴記録管理システム，ゲームプレイ記録管理システム，筋トレメニュー管理システムの3つ
   - REST APIで一覧・詳細・追加・削除・変更ができる．リソース名は3つとも keiyo2 と同じ形（`/〇〇`，`/〇〇/create`，`/〇〇/:number`，`/〇〇/edit/:number`，`/〇〇/update/:number`，`/〇〇/delete/:number`）
-- `views/report/`，`public/report/`：テンプレートと新規登録フォーム
+- `views/report/`，`public/report/`：テンプレート，新規登録フォーム，共通のCSS（`report.css`）
+- 新規登録と更新では，サーバ側で入力をチェックし，誤りがあればエラーページを表示する
 - `design.md`：設計（対象，スキーマ，ページ遷移，リソース名）
 - `spec.md`：仕様書（利用者向け，管理者向け，開発者向け×3）
 - 確認方法：`node report.js` を実行し，http://localhost:8080/ を開く
