@@ -33,8 +33,33 @@ ejsファイルは，じゃんけんの結果や勝ち数のように，サー�
 - `app5.js`：`/keiyo2_add` を追加．IDは自動で振り，乗降客数と距離は `Number()` で数値に変換してから追加する．登録後は一覧（/keiyo2）に戻る
 - 確認方法：http://localhost:8080/public/keiyo2_add.html から登録する
 
+## 第10回 データのCRUD（REST API）
+
+### やってみよう(1) CRUのCRU（作成・表示・更新）
+- `app5.js`：`express.urlencoded` を追加し，`req.body` でPOSTのパラメータを受け取れるようにした
+- `/keiyo2/create`（新規登録フォーム），`POST /keiyo2`（新規登録），`/keiyo2/edit/:number`（編集フォーム），`POST /keiyo2/update/:number`（更新）を追加
+- `/keiyo2/create` は `/keiyo2/:number` より前に書いた（逆にすると create が :number として扱われる）
+- `public/keiyo2_new.html`：新規登録フォーム，`views/keiyo2_edit.ejs`：編集フォーム
+- スライドの例から変えたところ
+  - 編集フォームで駅コードの欄の値が `data.id` になっていたので `data.code` に直した（そのままだと更新で駅コードがIDに書き換わる）
+  - 更新先のURLを `data.id - 1` ではなく添字（`id`）にした（削除後にIDと添字がずれるため）
+  - 送信ボタンの `values` を `value` に直した
+  - 新しいIDは「配列の長さ＋1」ではなく「最大のID＋1」にした（削除後に追加するとIDが重複するため）
+
+### やってみよう(2) ページ遷移図
+- `docs/transition_keiyo2.pdf`（`.png`，`.dot`）：京葉線（keiyo2）のページ遷移図
+- `docs/transition.pdf`（`.png`，`.dot`）：レポート用3システム共通のページ遷移図
+- 削除は詳細ページから行い，処理後は一覧に戻る
+
+### やってみよう(3) 削除
+- `/keiyo2/delete/:number` を追加．詳細ページの「削除」から実行し，`confirm()` で確認してから削除する
+- 存在しない番号を指定した場合は何もせずに一覧に戻る
+- 確認方法：`node app5.js` を実行し，http://localhost:8080/keiyo2 を開く
+
 ## レポート：基本的なデータ表示のWebアプリ開発
-- `report.js`：アニメ視聴記録管理システム，ゲームプレイ記録管理システム，筋トレメニュー管理システムの3つ（一覧・詳細・追加）
-- `views/report/`，`public/report/`：テンプレートと追加フォーム
-- `spec.md`：仕様書（利用者向け，管理者向け，開発者向け）
+- `report.js`：アニメ視聴記録管理システム，ゲームプレイ記録管理システム，筋トレメニュー管理システムの3つ
+  - REST APIで一覧・詳細・追加・削除・変更ができる．リソース名は3つとも keiyo2 と同じ形（`/〇〇`，`/〇〇/create`，`/〇〇/:number`，`/〇〇/edit/:number`，`/〇〇/update/:number`，`/〇〇/delete/:number`）
+- `views/report/`，`public/report/`：テンプレートと新規登録フォーム
+- `design.md`：設計（対象，スキーマ，ページ遷移，リソース名）
+- `spec.md`：仕様書（利用者向け，管理者向け，開発者向け×3）
 - 確認方法：`node report.js` を実行し，http://localhost:8080/ を開く
