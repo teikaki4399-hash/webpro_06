@@ -15,6 +15,10 @@
     <tr><td>回数</td><td><%= data.reps %>回</td></tr>
     <tr><td>セット数</td><td><%= data.sets %>セット</td></tr>
   </table>
+  <p>
+    <a href="/training/edit/<%= id %>">編集</a>
+    <a href="/training/delete/<%= id %>" onclick="return confirm('<%= data.name %>を削除しますか？');">削除</a>
+  </p>
   <a href="/training">筋トレメニュー一覧に戻る</a>
 </body>
 </html>

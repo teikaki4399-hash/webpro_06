@@ -1,0 +1,25 @@
+<!Doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title><%= data.title %>の編集</title>
+</head>
+<body>
+  <h2><%= data.title %>の編集</h2>
+  <p>ID：<%= data.id %>（IDは変更できません）</p>
+  <form action="/game/update/<%= id %>" method="POST">
+      <p><label for="title">タイトル</label>
+      <input type="text" name="title" id="title" value="<%= data.title %>" required></p>
+      <p><label for="genre">ジャンル</label>
+      <input type="text" name="genre" id="genre" value="<%= data.genre %>" required></p>
+      <p><label for="platform">対応機種</label>
+      <input type="text" name="platform" id="platform" value="<%= data.platform %>" required></p>
+      <p><label for="hours">プレイ時間（時間）</label>
+      <input type="number" name="hours" id="hours" value="<%= data.hours %>" min="0" required></p>
+      <p><input type="checkbox" name="cleared" id="cleared" <%= data.cleared ? "checked" : "" %>>
+      <label for="cleared">クリアした</label></p>
+      <input type="submit" value="更新">
+  </form>
+  <a href="/game">ゲーム一覧に戻る</a>
+</body>
+</html>

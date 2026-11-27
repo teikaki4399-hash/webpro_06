@@ -1,0 +1,25 @@
+<!Doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title><%= data.name %>の編集</title>
+</head>
+<body>
+  <h2><%= data.name %>の編集</h2>
+  <p>ID：<%= data.id %>（IDは変更できません）</p>
+  <form action="/training/update/<%= id %>" method="POST">
+      <p><label for="name">種目名</label>
+      <input type="text" name="name" id="name" value="<%= data.name %>" required></p>
+      <p><label for="part">鍛える部位</label>
+      <input type="text" name="part" id="part" value="<%= data.part %>" required></p>
+      <p><label for="weight">重量（kg）</label>
+      <input type="number" name="weight" id="weight" value="<%= data.weight %>" min="0" step="0.5" required></p>
+      <p><label for="reps">回数</label>
+      <input type="number" name="reps" id="reps" value="<%= data.reps %>" min="1" required></p>
+      <p><label for="sets">セット数</label>
+      <input type="number" name="sets" id="sets" value="<%= data.sets %>" min="1" required></p>
+      <input type="submit" value="更新">
+  </form>
+  <a href="/training">筋トレメニュー一覧に戻る</a>
+</body>
+</html>

@@ -15,6 +15,10 @@
     <tr><td>プレイ時間</td><td><%= data.hours %>時間</td></tr>
     <tr><td>クリア状況</td><td><%= data.cleared ? "クリア済み" : "未クリア" %></td></tr>
   </table>
+  <p>
+    <a href="/game/edit/<%= id %>">編集</a>
+    <a href="/game/delete/<%= id %>" onclick="return confirm('<%= data.title %>を削除しますか？');">削除</a>
+  </p>
   <a href="/game">ゲーム一覧に戻る</a>
 </body>
 </html>

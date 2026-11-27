@@ -15,6 +15,10 @@
     <tr><td>話数</td><td><%= data.episodes %>話</td></tr>
     <tr><td>評価</td><td><%= data.rating %> / 5</td></tr>
   </table>
+  <p>
+    <a href="/anime/edit/<%= id %>">編集</a>
+    <a href="/anime/delete/<%= id %>" onclick="return confirm('<%= data.title %>を削除しますか？');">削除</a>
+  </p>
   <a href="/anime">アニメ一覧に戻る</a>
 </body>
 </html>
