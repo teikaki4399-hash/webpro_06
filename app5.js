@@ -5,6 +5,8 @@ const app = express();
 
 app.set('view engine', 'ejs');
 app.use("/public", express.static(__dirname + "/public"));
+// 第10回：POSTのリクエストボディ（req.body）を使うために追加
+app.use(express.urlencoded({ extended: true }));
 
 // ===== 第8回：京葉線の駅（授業の例） =====
 let station = [
@@ -61,11 +63,73 @@ app.get("/keiyo2_add", (req, res) => {
   res.redirect('/keiyo2');                   // 登録後は一覧を表示する
 });
 
+// ===== 第10回：keiyo2のCRUD =====
+// 番号（配列の添字）が正しいか確認する
+function isValidNumber( number ) {
+  const n = Number( number );
+  return Number.isInteger( n ) && n >= 0 && n < station2.length;
+}
+
+// Create（新規登録フォーム）
+// /keiyo2/:number より前に書く（逆にすると "create" が :number として扱われる）
+app.get("/keiyo2/create", (req, res) => {
+  res.redirect('/public/keiyo2_new.html');
+});
+
+// Read（詳細表示）
 app.get("/keiyo2/:number", (req, res) => {
   // 本来ならここにDBとのやり取りが入る
   const number = req.params.number;
+  if( !isValidNumber( number ) ) return res.redirect('/keiyo2');
   const detail = station2[ number ];
-  res.render('keiyo2_detail', {data: detail} );
+  res.render('keiyo2_detail', {id: number, data: detail} );
+});
+
+// Delete（詳細ページの「削除」から実行する）
+app.get("/keiyo2/delete/:number", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  if( isValidNumber( req.params.number ) ) {
+    station2.splice( req.params.number, 1 );
+  }
+  res.redirect('/keiyo2');
+});
+
+// Create（新規登録の処理）
+app.post("/keiyo2", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  // 削除後に length + 1 を使うとIDが重複するので，最大のID + 1 にする
+  const id = station2.reduce( (max, row) => Math.max( max, row.id ), 0 ) + 1;
+  const code = req.body.code;
+  const name = req.body.name;
+  const change = req.body.change;
+  const passengers = Number( req.body.passengers );
+  const distance = Number( req.body.distance );
+  station2.push( { id: id, code: code, name: name, change: change, passengers: passengers, distance: distance } );
+  console.log( station2 );
+  res.redirect('/keiyo2');
+});
+
+// Edit（編集フォーム）
+app.get("/keiyo2/edit/:number", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  const number = req.params.number;
+  if( !isValidNumber( number ) ) return res.redirect('/keiyo2');
+  const detail = station2[ number ];
+  res.render('keiyo2_edit', {id: number, data: detail} );
+});
+
+// Update（更新の処理）
+app.post("/keiyo2/update/:number", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  const number = req.params.number;
+  if( !isValidNumber( number ) ) return res.redirect('/keiyo2');
+  station2[number].code = req.body.code;
+  station2[number].name = req.body.name;
+  station2[number].change = req.body.change;
+  station2[number].passengers = Number( req.body.passengers );
+  station2[number].distance = Number( req.body.distance );
+  console.log( station2 );
+  res.redirect('/keiyo2');
 });
 
 // ===== 第8回 やってみよう(2)(3)：アニメ一覧 =====
