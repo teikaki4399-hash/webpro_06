@@ -24,7 +24,11 @@ function isValidNumber( list, number ) {
 
 // 新しいIDを決める（削除後に length + 1 を使うとIDが重複するので，最大のID + 1 にする）
 function nextId( list ) {
-  return list.reduce( (max, row) => Math.max( max, row.id ), 0 ) + 1;
+  let max = 0;
+  for( let row of list ) {
+    if( row.id > max ) max = row.id;
+  }
+  return max + 1;
 }
 
 // ===== システム1：アニメ視聴記録管理システム =====
