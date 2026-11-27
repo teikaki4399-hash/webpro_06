@@ -26,14 +26,14 @@
 
 ```mermaid
 stateDiagram-v2
-    [*] --> 一覧 : /anime
-    一覧 --> 詳細 : /anime/:number
+    [*] --> 一覧 : GET /anime
+    一覧 --> 詳細 : GET /anime/:number
     詳細 --> 一覧 : 一覧に戻る
-    一覧 --> 追加フォーム : 追加する
-    追加フォーム --> 一覧 : 登録
-    詳細 --> 編集フォーム : 編集する
-    編集フォーム --> 詳細 : 更新
-    詳細 --> 一覧 : 削除
+    一覧 --> 新規登録フォーム : GET /anime/create
+    新規登録フォーム --> 一覧 : 登録（POST /anime）
+    詳細 --> 編集フォーム : GET /anime/edit/:number
+    編集フォーム --> 一覧 : 更新（POST /anime/update/:number）
+    詳細 --> 一覧 : 削除（GET /anime/delete/:number）
 ```
 
 ---
@@ -58,14 +58,14 @@ stateDiagram-v2
 
 ```mermaid
 stateDiagram-v2
-    [*] --> 一覧 : /game
-    一覧 --> 詳細 : /game/:number
+    [*] --> 一覧 : GET /game
+    一覧 --> 詳細 : GET /game/:number
     詳細 --> 一覧 : 一覧に戻る
-    一覧 --> 追加フォーム : 追加する
-    追加フォーム --> 一覧 : 登録
-    詳細 --> 編集フォーム : 編集する
-    編集フォーム --> 詳細 : 更新
-    詳細 --> 一覧 : 削除
+    一覧 --> 新規登録フォーム : GET /game/create
+    新規登録フォーム --> 一覧 : 登録（POST /game）
+    詳細 --> 編集フォーム : GET /game/edit/:number
+    編集フォーム --> 一覧 : 更新（POST /game/update/:number）
+    詳細 --> 一覧 : 削除（GET /game/delete/:number）
 ```
 
 ---
@@ -90,18 +90,33 @@ stateDiagram-v2
 
 ```mermaid
 stateDiagram-v2
-    [*] --> 一覧 : /training
-    一覧 --> 詳細 : /training/:number
+    [*] --> 一覧 : GET /training
+    一覧 --> 詳細 : GET /training/:number
     詳細 --> 一覧 : 一覧に戻る
-    一覧 --> 追加フォーム : 追加する
-    追加フォーム --> 一覧 : 登録
-    詳細 --> 編集フォーム : 編集する
-    編集フォーム --> 詳細 : 更新
-    詳細 --> 一覧 : 削除
+    一覧 --> 新規登録フォーム : GET /training/create
+    新規登録フォーム --> 一覧 : 登録（POST /training）
+    詳細 --> 編集フォーム : GET /training/edit/:number
+    編集フォーム --> 一覧 : 更新（POST /training/update/:number）
+    詳細 --> 一覧 : 削除（GET /training/delete/:number）
 ```
 
 ---
 
+## リソース名（3システムで統一）
+
+`〇〇` には `anime`，`game`，`training` が入る．京葉線（keiyo2）と同じ形にしている．
+
+| メソッド | リソース名 | 機能 |
+| --- | --- | --- |
+| GET | /〇〇 | 一覧 |
+| GET | /〇〇/create | 新規登録フォーム |
+| POST | /〇〇 | 新規登録の処理 |
+| GET | /〇〇/:number | 詳細 |
+| GET | /〇〇/edit/:number | 編集フォーム |
+| POST | /〇〇/update/:number | 更新の処理 |
+| GET | /〇〇/delete/:number | 削除の処理 |
+
+ページ遷移図は `docs/transition.pdf`（京葉線は `docs/transition_keiyo2.pdf`）にもある．
+
 ## 備考
-- 削除・変更のURLやHTTPメソッドは，REST APIの説明（次回以降の授業）を受けてから決める．
 - 3つのシステムのJSファイルの先頭には `"use strict";` を付ける．
