@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <title><%= data.title %></title>
+  <link rel="stylesheet" href="/public/report/report.css">
 </head>
 <body>
   <h2><%= data.title %>の詳細</h2>
@@ -17,7 +18,7 @@
   </table>
   <p>
     <a href="/game/edit/<%= id %>">編集</a>
-    <a href="/game/delete/<%= id %>" onclick="return confirm('このデータを削除しますか？');">削除</a>
+    <a href="/game/delete/<%= id %>" class="delete" onclick="return confirm('このデータを削除しますか？');">削除</a>
   </p>
   <a href="/game">ゲーム一覧に戻る</a>
 </body>
