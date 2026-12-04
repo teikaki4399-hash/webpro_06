@@ -31,7 +31,7 @@ function nextId( list ) {
   return max + 1;
 }
 
-// フォームの文字列を受け取る（送られていないときは空文字にし，前後の空白を取る）
+// フォームの文字列を受け取る（送られていないときは空文字にし，前後の空白を取り除く）
 function toText( value ) {
   if( value === undefined ) return "";
   return String( value ).trim();
