@@ -79,7 +79,7 @@ app.get("/keiyo2/create", (req, res) => {
 // Read（詳細表示）
 app.get("/keiyo2/:number", (req, res) => {
   // 本来ならここにDBとのやり取りが入る
-  const number = req.params.number;
+  const number = Number( req.params.number );
   if( !isValidNumber( number ) ) return res.redirect('/keiyo2');
   const detail = station2[ number ];
   res.render('keiyo2_detail', {number: number, data: detail} );
@@ -88,8 +88,9 @@ app.get("/keiyo2/:number", (req, res) => {
 // Delete（詳細ページの「削除」から実行する）
 app.get("/keiyo2/delete/:number", (req, res) => {
   // 本来ならここにDBとのやり取りが入る
-  if( isValidNumber( req.params.number ) ) {
-    station2.splice( req.params.number, 1 );
+  const number = Number( req.params.number );
+  if( isValidNumber( number ) ) {
+    station2.splice( number, 1 );
   }
   res.redirect('/keiyo2');
 });
@@ -112,7 +113,7 @@ app.post("/keiyo2", (req, res) => {
 // Edit（編集フォーム）
 app.get("/keiyo2/edit/:number", (req, res) => {
   // 本来ならここにDBとのやり取りが入る
-  const number = req.params.number;
+  const number = Number( req.params.number );
   if( !isValidNumber( number ) ) return res.redirect('/keiyo2');
   const detail = station2[ number ];
   res.render('keiyo2_edit', {number: number, data: detail} );
@@ -121,7 +122,7 @@ app.get("/keiyo2/edit/:number", (req, res) => {
 // Update（更新の処理）
 app.post("/keiyo2/update/:number", (req, res) => {
   // 本来ならここにDBとのやり取りが入る
-  const number = req.params.number;
+  const number = Number( req.params.number );
   if( !isValidNumber( number ) ) return res.redirect('/keiyo2');
   station2[number].code = req.body.code;
   station2[number].name = req.body.name;

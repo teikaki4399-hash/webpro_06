@@ -105,15 +105,16 @@ app.get("/anime/create", (req, res) => {
 
 // Read（詳細表示）
 app.get("/anime/:number", (req, res) => {
-  const number = req.params.number;
+  const number = Number( req.params.number );   // "01" などを数値の 1 にそろえる
   if( !isValidNumber( anime, number ) ) return res.redirect('/anime');
   res.render('report/anime_detail', { number: number, data: anime[ number ] });
 });
 
 // Delete（詳細ページの「削除」から実行する）
 app.get("/anime/delete/:number", (req, res) => {
-  if( isValidNumber( anime, req.params.number ) ) {
-    anime.splice( req.params.number, 1 );
+  const number = Number( req.params.number );
+  if( isValidNumber( anime, number ) ) {
+    anime.splice( number, 1 );
   }
   res.redirect('/anime');
 });
@@ -130,14 +131,14 @@ app.post("/anime", (req, res) => {
 
 // Edit（編集フォーム）
 app.get("/anime/edit/:number", (req, res) => {
-  const number = req.params.number;
+  const number = Number( req.params.number );
   if( !isValidNumber( anime, number ) ) return res.redirect('/anime');
   res.render('report/anime_edit', { number: number, data: anime[ number ] });
 });
 
 // Update（更新の処理）※IDは変更しない
 app.post("/anime/update/:number", (req, res) => {
-  const number = req.params.number;
+  const number = Number( req.params.number );
   if( !isValidNumber( anime, number ) ) return res.redirect('/anime');
   const newdata = animeFromBody( req.body );
   const errors = checkAnime( newdata );
@@ -190,15 +191,16 @@ app.get("/game/create", (req, res) => {
 
 // Read（詳細表示）
 app.get("/game/:number", (req, res) => {
-  const number = req.params.number;
+  const number = Number( req.params.number );   // "01" などを数値の 1 にそろえる
   if( !isValidNumber( game, number ) ) return res.redirect('/game');
   res.render('report/game_detail', { number: number, data: game[ number ] });
 });
 
 // Delete（詳細ページの「削除」から実行する）
 app.get("/game/delete/:number", (req, res) => {
-  if( isValidNumber( game, req.params.number ) ) {
-    game.splice( req.params.number, 1 );
+  const number = Number( req.params.number );
+  if( isValidNumber( game, number ) ) {
+    game.splice( number, 1 );
   }
   res.redirect('/game');
 });
@@ -215,14 +217,14 @@ app.post("/game", (req, res) => {
 
 // Edit（編集フォーム）
 app.get("/game/edit/:number", (req, res) => {
-  const number = req.params.number;
+  const number = Number( req.params.number );
   if( !isValidNumber( game, number ) ) return res.redirect('/game');
   res.render('report/game_edit', { number: number, data: game[ number ] });
 });
 
 // Update（更新の処理）※IDは変更しない
 app.post("/game/update/:number", (req, res) => {
-  const number = req.params.number;
+  const number = Number( req.params.number );
   if( !isValidNumber( game, number ) ) return res.redirect('/game');
   const newdata = gameFromBody( req.body );
   const errors = checkGame( newdata );
@@ -276,15 +278,16 @@ app.get("/training/create", (req, res) => {
 
 // Read（詳細表示）
 app.get("/training/:number", (req, res) => {
-  const number = req.params.number;
+  const number = Number( req.params.number );   // "01" などを数値の 1 にそろえる
   if( !isValidNumber( training, number ) ) return res.redirect('/training');
   res.render('report/training_detail', { number: number, data: training[ number ] });
 });
 
 // Delete（詳細ページの「削除」から実行する）
 app.get("/training/delete/:number", (req, res) => {
-  if( isValidNumber( training, req.params.number ) ) {
-    training.splice( req.params.number, 1 );
+  const number = Number( req.params.number );
+  if( isValidNumber( training, number ) ) {
+    training.splice( number, 1 );
   }
   res.redirect('/training');
 });
@@ -301,14 +304,14 @@ app.post("/training", (req, res) => {
 
 // Edit（編集フォーム）
 app.get("/training/edit/:number", (req, res) => {
-  const number = req.params.number;
+  const number = Number( req.params.number );
   if( !isValidNumber( training, number ) ) return res.redirect('/training');
   res.render('report/training_edit', { number: number, data: training[ number ] });
 });
 
 // Update（更新の処理）※IDは変更しない
 app.post("/training/update/:number", (req, res) => {
-  const number = req.params.number;
+  const number = Number( req.params.number );
   if( !isValidNumber( training, number ) ) return res.redirect('/training');
   const newdata = trainingFromBody( req.body );
   const errors = checkTraining( newdata );
