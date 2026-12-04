@@ -15,7 +15,13 @@
     <tr><td>重量</td><td><%= data.weight %> kg</td></tr>
     <tr><td>回数</td><td><%= data.reps %>回</td></tr>
     <tr><td>セット数</td><td><%= data.sets %>セット</td></tr>
+    <tr><td>今日</td><td><%= data.doneToday ? "やった" : "まだ" %></td></tr>
+    <tr><td>調子</td><td><%= data.condition %></td></tr>
+    <tr><td>次回の予定</td><td><%= data.next %></td></tr>
   </table>
+  <% if( data.condition === "悪い" && data.next === "予定通り" ) { %>
+    <p class="advice">調子が悪かったので，次回は「もう一度同じ内容」か「セット数を減らす」にするのがおすすめです．</p>
+  <% } %>
   <p>
     <a href="/training/edit/<%= number %>">編集</a>
     <a href="/training/delete/<%= number %>" class="delete" onclick="return confirm('このデータを削除しますか？');">削除</a>

@@ -19,6 +19,23 @@
       <input type="number" name="reps" id="reps" value="<%= data.reps %>" min="1" max="1000" required></p>
       <p><label for="sets">セット数</label>
       <input type="number" name="sets" id="sets" value="<%= data.sets %>" min="1" max="100" required></p>
+
+      <p><input type="checkbox" name="doneToday" id="doneToday" <%= data.doneToday ? "checked" : "" %>>
+      <label for="doneToday">今日やった</label></p>
+
+      <p><label for="condition">調子</label>
+      <select name="condition" id="condition">
+        <option value="良い"<%= data.condition === "良い" ? " selected" : "" %>>良い</option>
+        <option value="普通"<%= data.condition === "普通" ? " selected" : "" %>>普通</option>
+        <option value="悪い"<%= data.condition === "悪い" ? " selected" : "" %>>悪い</option>
+      </select></p>
+
+      <p><label for="next">次回の予定</label>
+      <select name="next" id="next">
+        <option value="予定通り"<%= data.next === "予定通り" ? " selected" : "" %>>予定通り</option>
+        <option value="もう一度同じ内容"<%= data.next === "もう一度同じ内容" ? " selected" : "" %>>もう一度同じ内容</option>
+        <option value="セット数を減らす"<%= data.next === "セット数を減らす" ? " selected" : "" %>>セット数を減らす</option>
+      </select></p>
       <input type="submit" value="更新">
   </form>
   <a href="/training">筋トレメニュー一覧に戻る</a>

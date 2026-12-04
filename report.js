@@ -260,12 +260,16 @@ app.post("/game/update/:number", (req, res) => {
 });
 
 // ===== システム3：筋トレメニュー管理システム =====
+// 調子と次回の予定として選べるもの
+const CONDITIONS = ["良い", "普通", "悪い"];
+const NEXT_PLANS = ["予定通り", "もう一度同じ内容", "セット数を減らす"];
+
 let training = [
-  { id:1, name:"ベンチプレス", part:"胸", weight:40, reps:10, sets:3 },
-  { id:2, name:"スクワット", part:"脚", weight:50, reps:10, sets:3 },
-  { id:3, name:"ラットプルダウン", part:"背中", weight:35, reps:12, sets:3 },
-  { id:4, name:"ショルダープレス", part:"肩", weight:10, reps:12, sets:3 },
-  { id:5, name:"アームカール", part:"腕", weight:8, reps:12, sets:3 },
+  { id:1, name:"ベンチプレス", part:"胸", weight:40, reps:10, sets:3, doneToday:true, condition:"良い", next:"予定通り" },
+  { id:2, name:"スクワット", part:"脚", weight:50, reps:10, sets:3, doneToday:true, condition:"悪い", next:"セット数を減らす" },
+  { id:3, name:"ラットプルダウン", part:"背中", weight:35, reps:12, sets:3, doneToday:false, condition:"普通", next:"予定通り" },
+  { id:4, name:"ショルダープレス", part:"肩", weight:10, reps:12, sets:3, doneToday:false, condition:"悪い", next:"もう一度同じ内容" },
+  { id:5, name:"アームカール", part:"腕", weight:8, reps:12, sets:3, doneToday:true, condition:"普通", next:"予定通り" },
 ];
 
 // フォームの入力からデータを作る（数値の項目は数値に変換する）
@@ -276,6 +280,9 @@ function trainingFromBody( body ) {
     weight: toNumber( body.weight ),
     reps: toNumber( body.reps ),
     sets: toNumber( body.sets ),
+    doneToday: body.doneToday === "on",    // 今日やったか
+    condition: toText( body.condition ),   // 調子（良い・普通・悪い）
+    next: toText( body.next ),             // 次回の予定
   };
 }
 
@@ -287,6 +294,8 @@ function checkTraining( data ) {
   if( !isNumberAtLeast( data.weight, 0 ) ) errors.push("重量は0以上の数で入力してください．");
   if( !isIntInRange( data.reps, 1, 1000 ) ) errors.push("回数は1〜1000の整数で入力してください．");
   if( !isIntInRange( data.sets, 1, 100 ) ) errors.push("セット数は1〜100の整数で入力してください．");
+  if( !CONDITIONS.includes( data.condition ) ) errors.push("調子を選んでください．");
+  if( !NEXT_PLANS.includes( data.next ) ) errors.push("次回の予定を選んでください．");
   return errors;
 }
 

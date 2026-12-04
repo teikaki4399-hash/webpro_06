@@ -8,10 +8,10 @@
 <body>
   <h2>筋トレメニュー一覧</h2>
   <table>
-    <tr><th>ID</th><th>種目名</th><th>部位</th></tr>
+    <tr><th>ID</th><th>種目名</th><th>部位</th><th>今日</th><th>調子</th><th>次回</th></tr>
       <% let number = 0 %>
       <% for( let row of data ) { %>
-        <tr><td><%= row.id %></td><td><a href="/training/<%= number %>"><%= row.name %></a></td><td><%= row.part %></td></tr>
+        <tr><td><%= row.id %></td><td><a href="/training/<%= number %>"><%= row.name %></a></td><td><%= row.part %></td><td><%= row.doneToday ? "やった" : "まだ" %></td><td><%= row.condition %></td><td><%= row.next %></td></tr>
         <% number += 1 %>
       <% } %>
   </table>

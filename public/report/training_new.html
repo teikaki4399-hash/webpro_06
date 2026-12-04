@@ -23,6 +23,23 @@
         <p><label for="sets">セット数</label>
         <input type="number" name="sets" id="sets" min="1" max="100" required></p>
 
+        <p><input type="checkbox" name="doneToday" id="doneToday">
+        <label for="doneToday">今日やった</label></p>
+
+        <p><label for="condition">調子</label>
+        <select name="condition" id="condition">
+          <option value="良い" selected>良い</option>
+          <option value="普通">普通</option>
+          <option value="悪い">悪い</option>
+        </select></p>
+
+        <p><label for="next">次回の予定</label>
+        <select name="next" id="next">
+          <option value="予定通り" selected>予定通り</option>
+          <option value="もう一度同じ内容">もう一度同じ内容</option>
+          <option value="セット数を減らす">セット数を減らす</option>
+        </select></p>
+
         <input type="submit" value="登録">
     </form>
     <p><a href="/training">筋トレメニュー一覧に戻る</a></p>

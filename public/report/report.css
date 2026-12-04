@@ -67,3 +67,10 @@ a.delete {
 ul.errors {
   color: #c0392b;
 }
+
+/* 筋トレの次回へのアドバイス */
+p.advice {
+  background: #fff4e5;
+  border-left: 4px solid #e69500;
+  padding: 6px 10px;
+}
