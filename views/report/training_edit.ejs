@@ -16,9 +16,9 @@
       <p><label for="weight">重量（kg）</label>
       <input type="number" name="weight" id="weight" value="<%= data.weight %>" min="0" step="0.5" required></p>
       <p><label for="reps">回数</label>
-      <input type="number" name="reps" id="reps" value="<%= data.reps %>" min="1" required></p>
+      <input type="number" name="reps" id="reps" value="<%= data.reps %>" min="1" max="1000" required></p>
       <p><label for="sets">セット数</label>
-      <input type="number" name="sets" id="sets" value="<%= data.sets %>" min="1" required></p>
+      <input type="number" name="sets" id="sets" value="<%= data.sets %>" min="1" max="100" required></p>
       <input type="submit" value="更新">
   </form>
   <a href="/training">筋トレメニュー一覧に戻る</a>

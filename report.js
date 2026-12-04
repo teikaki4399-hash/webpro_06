@@ -87,7 +87,7 @@ function checkAnime( data ) {
   if( data.title === "" ) errors.push("作品名を入力してください．");
   if( !isIntInRange( data.year, 1900, 2100 ) ) errors.push("放送開始年は1900〜2100の整数で入力してください．");
   if( data.studio === "" ) errors.push("制作会社を入力してください．");
-  if( !isIntInRange( data.episodes, 1, 10000 ) ) errors.push("話数は1以上の整数で入力してください．");
+  if( !isIntInRange( data.episodes, 1, 10000 ) ) errors.push("話数は1〜10000の整数で入力してください．");
   if( !isIntInRange( data.rating, 1, 5 ) ) errors.push("評価は1〜5の整数で入力してください．");
   return errors;
 }
@@ -258,8 +258,8 @@ function checkTraining( data ) {
   if( data.name === "" ) errors.push("種目名を入力してください．");
   if( data.part === "" ) errors.push("鍛える部位を入力してください．");
   if( !isNumberAtLeast( data.weight, 0 ) ) errors.push("重量は0以上の数で入力してください．");
-  if( !isIntInRange( data.reps, 1, 1000 ) ) errors.push("回数は1以上の整数で入力してください．");
-  if( !isIntInRange( data.sets, 1, 100 ) ) errors.push("セット数は1以上の整数で入力してください．");
+  if( !isIntInRange( data.reps, 1, 1000 ) ) errors.push("回数は1〜1000の整数で入力してください．");
+  if( !isIntInRange( data.sets, 1, 100 ) ) errors.push("セット数は1〜100の整数で入力してください．");
   return errors;
 }
 

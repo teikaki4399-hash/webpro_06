@@ -16,7 +16,7 @@
       <p><label for="platform">対応機種</label>
       <input type="text" name="platform" id="platform" value="<%= data.platform %>" required></p>
       <p><label for="hours">プレイ時間（時間）</label>
-      <input type="number" name="hours" id="hours" value="<%= data.hours %>" min="0" required></p>
+      <input type="number" name="hours" id="hours" value="<%= data.hours %>" min="0" step="0.1" required></p>
       <p><input type="checkbox" name="cleared" id="cleared" <%= data.cleared ? "checked" : "" %>>
       <label for="cleared">クリアした</label></p>
       <input type="submit" value="更新">
