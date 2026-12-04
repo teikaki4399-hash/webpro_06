@@ -15,6 +15,9 @@
         <% number += 1 %>
       <% } %>
   </table>
+  <% if( data.length === 0 ) { %>
+    <p>まだ種目が登録されていません．「種目を追加する」から追加してください．</p>
+  <% } %>
   <p><a href="/training/create">種目を追加する</a></p>
   <p><a href="/">トップに戻る</a></p>
 </body>
