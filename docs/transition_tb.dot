@@ -25,7 +25,7 @@ digraph transition {
   detail -> list   [label="一覧に戻る"];
   list   -> newf   [label="追加する"];
   newf   -> create [label="登録"];
-  newf   -> list   [label="一覧を見る"];
+  newf   -> list   [label="一覧に戻る"];
   create -> list   [label="リダイレクト", style=dashed];
   detail -> edit   [label="編集"];
   edit   -> update [label="更新"];
