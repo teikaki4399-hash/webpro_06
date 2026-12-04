@@ -10,7 +10,7 @@
 
 ### (3) input要素の type，name，id の働き
 - **type**：入力欄の種類を指定する．例えば text なら文字入力，radio ならラジオボタン，number なら数字のみ，submit なら送信ボタンになる．
-- **name**：フォームを送信したときのパラメータ名になる．サーバ側では `req.query.name の値` で入力内容を受け取る．ラジオボタンは同じ name を付けることで1つのグループになり，その中から1つだけ選べるようになる．
+- **name**：フォームを送信したときのパラメータ名になる．サーバ側では `req.query.name`（name の部分は name 属性の値）で入力内容を受け取る．ラジオボタンは同じ name を付けることで1つのグループになり，その中から1つだけ選べるようになる．
 - **id**：ページ内でその要素を区別するための名前である．`<label for="id名">` と組み合わせることで，ラベルと入力欄が対応し，ラベルをクリックしても選択できるようになる．
 
 ### (4) htmlファイルとejsファイルの使い分け
@@ -38,7 +38,7 @@ ejsファイルは，じゃんけんの結果や勝ち数のように，サー�
 ### やってみよう(1) CRUのCRU（作成・表示・更新）
 - `app5.js`：`express.urlencoded` を追加し，`req.body` でPOSTのパラメータを受け取れるようにした
 - `/keiyo2/create`（新規登録フォーム），`POST /keiyo2`（新規登録），`/keiyo2/edit/:number`（編集フォーム），`POST /keiyo2/update/:number`（更新）を追加
-- `/keiyo2/create` は `/keiyo2/:number` より前に書いた（逆にすると create が :number として扱われる）
+- `/keiyo2/create` は `/keiyo2/:number` より前に書いた（逆にすると `create` が `:number` として扱われる）
 - `public/keiyo2_new.html`：新規登録フォーム，`views/keiyo2_edit.ejs`：編集フォーム
 - スライドの例から変えたところ
   - 詳細ページの「ID」の行に `data.code` が表示されていたので，「ID」は `data.id`，「駅コード」は `data.code` と分けて表示するようにした
