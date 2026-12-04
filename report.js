@@ -55,6 +55,14 @@ function isNumberAtLeast( value, min ) {
   return Number.isFinite( value ) && value >= min;
 }
 
+// 今日の日付を「2026-12-04」の形の文字列で返す（サーバのパソコンの時計を使う）
+function today() {
+  const d = new Date();
+  const month = String( d.getMonth() + 1 ).padStart( 2, "0" );
+  const day = String( d.getDate() ).padStart( 2, "0" );
+  return d.getFullYear() + "-" + month + "-" + day;
+}
+
 // 入力にエラーがあったときのページを表示する
 function showErrors( res, errors, back ) {
   res.status(400).render('report/error', { errors: errors, back: back });
@@ -170,12 +178,24 @@ app.post("/anime/update/:number", (req, res) => {
 
 // ===== システム2：ゲームプレイ記録管理システム =====
 let game = [
-  { id:1, title:"ゼルダの伝説 ティアーズ オブ ザ キングダム", genre:"アクションアドベンチャー", platform:"Nintendo Switch", hours:120, cleared:true, todayMin:0, daily:false, memo:"" },
-  { id:2, title:"スプラトゥーン3", genre:"シューティング", platform:"Nintendo Switch", hours:200, cleared:false, todayMin:45, daily:true, memo:"バトルを5回" },
-  { id:3, title:"原神", genre:"RPG", platform:"PC / スマートフォン", hours:300, cleared:false, todayMin:30, daily:true, memo:"デイリー任務と樹脂消費" },
-  { id:4, title:"マインクラフト", genre:"サンドボックス", platform:"PC", hours:150, cleared:false, todayMin:0, daily:false, memo:"" },
-  { id:5, title:"ELDEN RING", genre:"アクションRPG", platform:"PlayStation 5", hours:90, cleared:true, todayMin:0, daily:false, memo:"" },
+  { id:1, title:"ゼルダの伝説 ティアーズ オブ ザ キングダム", genre:"アクションアドベンチャー", platform:"Nintendo Switch", hours:120, cleared:true, todayMin:0, daily:false, memo:"", date:today() },
+  { id:2, title:"スプラトゥーン3", genre:"シューティング", platform:"Nintendo Switch", hours:200, cleared:false, todayMin:45, daily:true, memo:"バトルを5回", date:today() },
+  { id:3, title:"原神", genre:"RPG", platform:"PC / スマートフォン", hours:300, cleared:false, todayMin:30, daily:true, memo:"デイリー任務と樹脂消費", date:today() },
+  { id:4, title:"マインクラフト", genre:"サンドボックス", platform:"PC", hours:150, cleared:false, todayMin:0, daily:false, memo:"", date:today() },
+  { id:5, title:"ELDEN RING", genre:"アクションRPG", platform:"PlayStation 5", hours:90, cleared:true, todayMin:0, daily:false, memo:"", date:today() },
 ];
+
+// 日付が変わっていたら，「今日」の記録（遊んだ時間・デイリー・やったこと）を元に戻す
+function resetGameIfNewDay() {
+  for( let row of game ) {
+    if( row.date !== today() ) {
+      row.todayMin = 0;
+      row.daily = false;
+      row.memo = "";
+      row.date = today();
+    }
+  }
+}
 
 // フォームの入力からデータを作る（数値の項目は数値に変換する）
 function gameFromBody( body ) {
@@ -188,6 +208,7 @@ function gameFromBody( body ) {
     todayMin: toNumber( body.todayMin ),   // 今日遊んだ時間（分）
     daily: body.daily === "on",            // 今日のデイリー（毎日の任務）をやったか
     memo: toText( body.memo ),             // 今日やったこと（なくてもよい）
+    date: today(),                         // いつの記録か
   };
 }
 
@@ -205,6 +226,7 @@ function checkGame( data ) {
 
 // 一覧
 app.get("/game", (req, res) => {
+  resetGameIfNewDay();
   // 本来ならここにDBとのやり取りが入る
   res.render('report/game', { data: game });
 });
@@ -216,6 +238,7 @@ app.get("/game/create", (req, res) => {
 
 // Read（詳細表示）
 app.get("/game/:number", (req, res) => {
+  resetGameIfNewDay();
   const number = Number( req.params.number );   // "01" などを数値の 1 にそろえる
   if( !isValidNumber( game, number ) ) return res.redirect('/game');
   res.render('report/game_detail', { number: number, data: game[ number ] });
@@ -242,6 +265,7 @@ app.post("/game", (req, res) => {
 
 // Edit（編集フォーム）
 app.get("/game/edit/:number", (req, res) => {
+  resetGameIfNewDay();
   const number = Number( req.params.number );
   if( !isValidNumber( game, number ) ) return res.redirect('/game');
   res.render('report/game_edit', { number: number, data: game[ number ] });
@@ -265,12 +289,22 @@ const CONDITIONS = ["良い", "普通", "悪い"];
 const NEXT_PLANS = ["予定通り", "もう一度同じ内容", "セット数を減らす"];
 
 let training = [
-  { id:1, name:"ベンチプレス", part:"胸", weight:40, reps:10, sets:3, doneToday:true, condition:"良い", next:"予定通り" },
-  { id:2, name:"スクワット", part:"脚", weight:50, reps:10, sets:3, doneToday:true, condition:"悪い", next:"セット数を減らす" },
-  { id:3, name:"ラットプルダウン", part:"背中", weight:35, reps:12, sets:3, doneToday:false, condition:"普通", next:"予定通り" },
-  { id:4, name:"ショルダープレス", part:"肩", weight:10, reps:12, sets:3, doneToday:false, condition:"悪い", next:"もう一度同じ内容" },
-  { id:5, name:"アームカール", part:"腕", weight:8, reps:12, sets:3, doneToday:true, condition:"普通", next:"予定通り" },
+  { id:1, name:"ベンチプレス", part:"胸", weight:40, reps:10, sets:3, doneToday:true, condition:"良い", next:"予定通り", date:today() },
+  { id:2, name:"スクワット", part:"脚", weight:50, reps:10, sets:3, doneToday:true, condition:"悪い", next:"セット数を減らす", date:today() },
+  { id:3, name:"ラットプルダウン", part:"背中", weight:35, reps:12, sets:3, doneToday:false, condition:"普通", next:"予定通り", date:today() },
+  { id:4, name:"ショルダープレス", part:"肩", weight:10, reps:12, sets:3, doneToday:false, condition:"悪い", next:"もう一度同じ内容", date:today() },
+  { id:5, name:"アームカール", part:"腕", weight:8, reps:12, sets:3, doneToday:true, condition:"普通", next:"予定通り", date:today() },
 ];
+
+// 日付が変わっていたら，「今日やった」を元に戻す（調子と次回の予定は残す）
+function resetTrainingIfNewDay() {
+  for( let row of training ) {
+    if( row.date !== today() ) {
+      row.doneToday = false;
+      row.date = today();
+    }
+  }
+}
 
 // フォームの入力からデータを作る（数値の項目は数値に変換する）
 function trainingFromBody( body ) {
@@ -283,6 +317,7 @@ function trainingFromBody( body ) {
     doneToday: body.doneToday === "on",    // 今日やったか
     condition: toText( body.condition ),   // 調子（良い・普通・悪い）
     next: toText( body.next ),             // 次回の予定
+    date: today(),                         // いつの記録か
   };
 }
 
@@ -301,6 +336,7 @@ function checkTraining( data ) {
 
 // 一覧
 app.get("/training", (req, res) => {
+  resetTrainingIfNewDay();
   // 本来ならここにDBとのやり取りが入る
   res.render('report/training', { data: training });
 });
@@ -312,6 +348,7 @@ app.get("/training/create", (req, res) => {
 
 // Read（詳細表示）
 app.get("/training/:number", (req, res) => {
+  resetTrainingIfNewDay();
   const number = Number( req.params.number );   // "01" などを数値の 1 にそろえる
   if( !isValidNumber( training, number ) ) return res.redirect('/training');
   res.render('report/training_detail', { number: number, data: training[ number ] });
@@ -338,6 +375,7 @@ app.post("/training", (req, res) => {
 
 // Edit（編集フォーム）
 app.get("/training/edit/:number", (req, res) => {
+  resetTrainingIfNewDay();
   const number = Number( req.params.number );
   if( !isValidNumber( training, number ) ) return res.redirect('/training');
   res.render('report/training_edit', { number: number, data: training[ number ] });
