@@ -23,6 +23,31 @@
         <p><label for="rating">評価（1〜5）</label>
         <input type="number" name="rating" id="rating" min="1" max="5" required></p>
 
+        <p><label for="watchedEp">見た話数（第何話まで）</label>
+        <input type="number" name="watchedEp" id="watchedEp" value="0" min="0" max="10000" required></p>
+
+        <p><label for="watchedMin">その話の何分まで</label>
+        <input type="number" name="watchedMin" id="watchedMin" value="0" min="0" max="180" required>
+        <small>（ちょうど見終わったときは0）</small></p>
+
+        <p><input type="checkbox" name="airing" id="airing">
+        <label for="airing">放送中（新番）</label></p>
+
+        <p><label for="weekday">更新される曜日</label>
+        <select name="weekday" id="weekday">
+          <option value="">（放送中のときに選ぶ）</option>
+          <option value="月">月</option>
+          <option value="火">火</option>
+          <option value="水">水</option>
+          <option value="木">木</option>
+          <option value="金">金</option>
+          <option value="土">土</option>
+          <option value="日">日</option>
+        </select></p>
+
+        <p><label for="time">更新される時刻</label>
+        <input type="time" name="time" id="time"></p>
+
         <input type="submit" value="登録">
     </form>
     <p><a href="/anime">アニメ一覧に戻る</a></p>

@@ -1,0 +1,2 @@
+<%# 見たところの表示（一覧と詳細で同じものを使う） %>
+<% if( row.watchedEp === 0 && row.watchedMin === 0 ) { %>まだ見ていない<% } else if( row.watchedEp >= row.episodes && row.watchedMin === 0 ) { %>全話見終わった<% } else if( row.watchedMin === 0 ) { %>第<%= row.watchedEp %>話まで<% } else { %>第<%= row.watchedEp %>話の<%= row.watchedMin %>分まで<% } %>

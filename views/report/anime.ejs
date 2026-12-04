@@ -8,10 +8,10 @@
 <body>
   <h2>アニメ一覧</h2>
   <table>
-    <tr><th>ID</th><th>作品名</th><th>放送開始年</th></tr>
+    <tr><th>ID</th><th>作品名</th><th>見たところ</th><th>更新</th></tr>
       <% let number = 0 %>
       <% for( let row of data ) { %>
-        <tr><td><%= row.id %></td><td><a href="/anime/<%= number %>"><%= row.title %></a></td><td><%= row.year %></td></tr>
+        <tr><td><%= row.id %></td><td><a href="/anime/<%= number %>"><%= row.title %></a></td><td><%- include('anime_progress', { row: row }) %></td><td><%= row.airing ? "毎週" + row.weekday + "曜 " + row.time : "―" %></td></tr>
         <% number += 1 %>
       <% } %>
   </table>

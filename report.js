@@ -61,24 +61,38 @@ function showErrors( res, errors, back ) {
 }
 
 // ===== システム1：アニメ視聴記録管理システム =====
+// 新番の更新曜日として選べるもの
+const WEEKDAYS = ["月", "火", "水", "木", "金", "土", "日"];
+
 let anime = [
-  { id:1, title:"鬼滅の刃", year:2019, studio:"ufotable", episodes:26, rating:5 },
-  { id:2, title:"進撃の巨人", year:2013, studio:"WIT STUDIO", episodes:25, rating:5 },
-  { id:3, title:"呪術廻戦", year:2020, studio:"MAPPA", episodes:24, rating:4 },
-  { id:4, title:"SPY×FAMILY", year:2022, studio:"WIT STUDIO / CloverWorks", episodes:25, rating:4 },
-  { id:5, title:"ぼっち・ざ・ろっく！", year:2022, studio:"CloverWorks", episodes:12, rating:5 },
-  { id:6, title:"葬送のフリーレン", year:2023, studio:"マッドハウス", episodes:28, rating:5 },
+  { id:1, title:"鬼滅の刃", year:2019, studio:"ufotable", episodes:26, rating:5, watchedEp:26, watchedMin:0, airing:false, weekday:"", time:"" },
+  { id:2, title:"進撃の巨人", year:2013, studio:"WIT STUDIO", episodes:25, rating:5, watchedEp:12, watchedMin:15, airing:false, weekday:"", time:"" },
+  { id:3, title:"呪術廻戦", year:2020, studio:"MAPPA", episodes:24, rating:4, watchedEp:24, watchedMin:0, airing:false, weekday:"", time:"" },
+  { id:4, title:"SPY×FAMILY", year:2022, studio:"WIT STUDIO / CloverWorks", episodes:25, rating:4, watchedEp:8, watchedMin:3, airing:false, weekday:"", time:"" },
+  { id:5, title:"ぼっち・ざ・ろっく！", year:2022, studio:"CloverWorks", episodes:12, rating:5, watchedEp:12, watchedMin:0, airing:false, weekday:"", time:"" },
+  { id:6, title:"葬送のフリーレン", year:2023, studio:"マッドハウス", episodes:28, rating:5, watchedEp:5, watchedMin:20, airing:true, weekday:"金", time:"23:00" },
 ];
 
 // フォームの入力からデータを作る（数値の項目は数値に変換する）
 function animeFromBody( body ) {
-  return {
+  const data = {
     title: toText( body.title ),
     year: toNumber( body.year ),
     studio: toText( body.studio ),
     episodes: toNumber( body.episodes ),
     rating: toNumber( body.rating ),
+    watchedEp: toNumber( body.watchedEp ),      // 何話まで見たか
+    watchedMin: toNumber( body.watchedMin ),    // その話の何分まで見たか
+    airing: body.airing === "on",               // 放送中（新番）ならチェック
+    weekday: toText( body.weekday ),
+    time: toText( body.time ),
   };
+  // 放送中でなければ，更新日時は記録しない
+  if( !data.airing ) {
+    data.weekday = "";
+    data.time = "";
+  }
+  return data;
 }
 
 // 入力チェック（問題があればエラーメッセージの配列を返す）
@@ -89,6 +103,12 @@ function checkAnime( data ) {
   if( data.studio === "" ) errors.push("制作会社を入力してください．");
   if( !isIntInRange( data.episodes, 1, 10000 ) ) errors.push("話数は1〜10000の整数で入力してください．");
   if( !isIntInRange( data.rating, 1, 5 ) ) errors.push("評価は1〜5の整数で入力してください．");
+  if( !isIntInRange( data.watchedEp, 0, data.episodes ) ) errors.push("見た話数は0〜全話数の整数で入力してください．");
+  if( !isIntInRange( data.watchedMin, 0, 180 ) ) errors.push("何分まで見たかは0〜180の整数で入力してください．");
+  if( data.airing ) {
+    if( !WEEKDAYS.includes( data.weekday ) ) errors.push("放送中の作品は，更新される曜日を選んでください．");
+    if( data.time.length !== 5 || data.time[2] !== ":" ) errors.push("放送中の作品は，更新される時刻を「23:00」の形で入力してください．");
+  }
   return errors;
 }
 
