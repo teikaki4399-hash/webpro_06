@@ -170,11 +170,11 @@ app.post("/anime/update/:number", (req, res) => {
 
 // ===== システム2：ゲームプレイ記録管理システム =====
 let game = [
-  { id:1, title:"ゼルダの伝説 ティアーズ オブ ザ キングダム", genre:"アクションアドベンチャー", platform:"Nintendo Switch", hours:120, cleared:true },
-  { id:2, title:"スプラトゥーン3", genre:"シューティング", platform:"Nintendo Switch", hours:200, cleared:false },
-  { id:3, title:"原神", genre:"RPG", platform:"PC / スマートフォン", hours:300, cleared:false },
-  { id:4, title:"マインクラフト", genre:"サンドボックス", platform:"PC", hours:150, cleared:false },
-  { id:5, title:"ELDEN RING", genre:"アクションRPG", platform:"PlayStation 5", hours:90, cleared:true },
+  { id:1, title:"ゼルダの伝説 ティアーズ オブ ザ キングダム", genre:"アクションアドベンチャー", platform:"Nintendo Switch", hours:120, cleared:true, todayMin:0, daily:false, memo:"" },
+  { id:2, title:"スプラトゥーン3", genre:"シューティング", platform:"Nintendo Switch", hours:200, cleared:false, todayMin:45, daily:true, memo:"バトルを5回" },
+  { id:3, title:"原神", genre:"RPG", platform:"PC / スマートフォン", hours:300, cleared:false, todayMin:30, daily:true, memo:"デイリー任務と樹脂消費" },
+  { id:4, title:"マインクラフト", genre:"サンドボックス", platform:"PC", hours:150, cleared:false, todayMin:0, daily:false, memo:"" },
+  { id:5, title:"ELDEN RING", genre:"アクションRPG", platform:"PlayStation 5", hours:90, cleared:true, todayMin:0, daily:false, memo:"" },
 ];
 
 // フォームの入力からデータを作る（数値の項目は数値に変換する）
@@ -185,6 +185,9 @@ function gameFromBody( body ) {
     platform: toText( body.platform ),
     hours: toNumber( body.hours ),
     cleared: body.cleared === "on",   // チェックボックスはチェックされたときだけ "on" が送られる
+    todayMin: toNumber( body.todayMin ),   // 今日遊んだ時間（分）
+    daily: body.daily === "on",            // 今日のデイリー（毎日の任務）をやったか
+    memo: toText( body.memo ),             // 今日やったこと（なくてもよい）
   };
 }
 
@@ -195,6 +198,8 @@ function checkGame( data ) {
   if( data.genre === "" ) errors.push("ジャンルを入力してください．");
   if( data.platform === "" ) errors.push("対応機種を入力してください．");
   if( !isNumberAtLeast( data.hours, 0 ) ) errors.push("プレイ時間は0以上の数で入力してください．");
+  if( !isIntInRange( data.todayMin, 0, 1440 ) ) errors.push("今日遊んだ時間は0〜1440（分）の整数で入力してください．");
+  if( data.memo.length > 100 ) errors.push("今日やったことは100文字以内で入力してください．");
   return errors;
 }
 

@@ -23,6 +23,15 @@
         <p><input type="checkbox" name="cleared" id="cleared">
         <label for="cleared">クリアした</label></p>
 
+        <p><label for="todayMin">今日遊んだ時間（分）</label>
+        <input type="number" name="todayMin" id="todayMin" value="0" min="0" max="1440" required></p>
+
+        <p><input type="checkbox" name="daily" id="daily">
+        <label for="daily">今日のデイリーをやった</label></p>
+
+        <p><label for="memo">今日やったこと</label>
+        <input type="text" name="memo" id="memo" maxlength="100" placeholder="例：ボスを1体倒した"></p>
+
         <input type="submit" value="登録">
     </form>
     <p><a href="/game">ゲーム一覧に戻る</a></p>

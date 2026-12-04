@@ -15,6 +15,9 @@
     <tr><td>対応機種</td><td><%= data.platform %></td></tr>
     <tr><td>プレイ時間</td><td><%= data.hours %>時間</td></tr>
     <tr><td>クリア状況</td><td><%= data.cleared ? "クリア済み" : "未クリア" %></td></tr>
+    <tr><td>今日遊んだ時間</td><td><%= data.todayMin %>分</td></tr>
+    <tr><td>今日のデイリー</td><td><%= data.daily ? "済み" : "まだ" %></td></tr>
+    <tr><td>今日やったこと</td><td><%= data.memo === "" ? "―" : data.memo %></td></tr>
   </table>
   <p>
     <a href="/game/edit/<%= number %>">編集</a>

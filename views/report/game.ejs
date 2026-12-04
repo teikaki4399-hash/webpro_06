@@ -8,10 +8,10 @@
 <body>
   <h2>ゲーム一覧</h2>
   <table>
-    <tr><th>ID</th><th>タイトル</th><th>対応機種</th></tr>
+    <tr><th>ID</th><th>タイトル</th><th>対応機種</th><th>今日</th><th>デイリー</th></tr>
       <% let number = 0 %>
       <% for( let row of data ) { %>
-        <tr><td><%= row.id %></td><td><a href="/game/<%= number %>"><%= row.title %></a></td><td><%= row.platform %></td></tr>
+        <tr><td><%= row.id %></td><td><a href="/game/<%= number %>"><%= row.title %></a></td><td><%= row.platform %></td><td><%= row.todayMin %>分</td><td><%= row.daily ? "済み" : "まだ" %></td></tr>
         <% number += 1 %>
       <% } %>
   </table>
