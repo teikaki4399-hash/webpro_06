@@ -15,12 +15,22 @@
     <tr><td>制作会社</td><td><%= data.studio %></td></tr>
     <tr><td>話数</td><td><%= data.episodes %>話</td></tr>
     <tr><td>評価</td><td><%= data.rating %> / 5</td></tr>
-    <tr><td>見たところ</td><td><%- include('anime_progress', { row: data }) %></td></tr>
-    <tr><td>放送</td><td><%= data.airing ? "放送中（毎週" + data.weekday + "曜 " + data.time + " 更新）" : "放送中ではない" %></td></tr>
+    <tr><td>見たところ</td><td>
+      <% if( data.watchedEp === 0 && data.watchedMin === 0 ) { %>
+        まだ見ていない
+      <% } else if( data.watchedEp >= data.episodes && data.watchedMin === 0 ) { %>
+        全話見終わった
+      <% } else if( data.watchedMin === 0 ) { %>
+        第<%= data.watchedEp %>話まで
+      <% } else { %>
+        第<%= data.watchedEp %>話の<%= data.watchedMin %>分まで
+      <% } %>
+    </td></tr>
+    <tr><td>放送</td><td><% if( data.airing ) { %>放送中（毎週<%= data.weekday %>曜 <%= data.time %> 更新）<% } else { %>放送中ではない<% } %></td></tr>
   </table>
   <p>
     <a href="/anime/edit/<%= number %>">編集</a>
-    <a href="/anime/delete/<%= number %>" class="delete" onclick="return confirm('このデータを削除しますか？');">削除</a>
+    <a href="/anime/delete/<%= number %>" class="delete">削除</a>
   </p>
   <a href="/anime">アニメ一覧に戻る</a>
 </body>

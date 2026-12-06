@@ -79,3 +79,8 @@ p.advice {
   border-left: 4px solid #e69500;
   padding: 6px 10px;
 }
+
+/* 削除の確認ページのボタン */
+input[type="submit"].delete {
+  background: #c0392b;
+}

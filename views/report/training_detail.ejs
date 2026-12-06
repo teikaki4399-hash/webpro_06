@@ -15,7 +15,7 @@
     <tr><td>重量</td><td><%= data.weight %> kg</td></tr>
     <tr><td>回数</td><td><%= data.reps %>回</td></tr>
     <tr><td>セット数</td><td><%= data.sets %>セット</td></tr>
-    <tr><td>今日</td><td><%= data.doneToday ? "やった" : "まだ" %></td></tr>
+    <tr><td>今日</td><td><% if( data.doneToday ) { %>やった<% } else { %>まだ<% } %></td></tr>
     <tr><td>調子</td><td><%= data.condition %></td></tr>
     <tr><td>次回の予定</td><td><%= data.next %></td></tr>
   </table>
@@ -24,7 +24,7 @@
   <% } %>
   <p>
     <a href="/training/edit/<%= number %>">編集</a>
-    <a href="/training/delete/<%= number %>" class="delete" onclick="return confirm('このデータを削除しますか？');">削除</a>
+    <a href="/training/delete/<%= number %>" class="delete">削除</a>
   </p>
   <a href="/training">筋トレメニュー一覧に戻る</a>
 </body>

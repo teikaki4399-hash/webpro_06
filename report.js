@@ -17,8 +17,7 @@ app.get("/", (req, res) => {
 // ---- 共通 ----
 // 添字が正しいか
 function isValidNumber( list, number ) {
-  const n = Number( number );
-  return Number.isInteger( n ) && n >= 0 && n < list.length;
+  return number >= 0 && number < list.length && Math.floor( number ) === number;
 }
 
 // 新しいID（削除してもかぶらないように一番大きいID+1）
@@ -30,39 +29,45 @@ function nextId( list ) {
   return max + 1;
 }
 
-// 文字列で受け取る（前後の空白は消す）
+// 文字列で受け取る（送られてこなかったら空文字）
 function toText( value ) {
   if( value === undefined ) return "";
-  return String( value ).trim();
+  return value;
 }
 
 // 数値で受け取る（空欄だと Number("") が0になるのでNaNにする）
 function toNumber( value ) {
-  const text = toText( value );
-  if( text === "" ) return NaN;
-  return Number( text );
+  if( value === undefined || value === "" ) return NaN;
+  return Number( value );
 }
 
-// 入力チェック用
+// 入力チェック用（整数で min〜max か）
 function isIntInRange( value, min, max ) {
-  return Number.isInteger( value ) && value >= min && value <= max;
+  return value >= min && value <= max && Math.floor( value ) === value;
 }
 
-function isNumberAtLeast( value, min ) {
-  return Number.isFinite( value ) && value >= min;
+// 入力チェック用（小数もOKで min〜max か）
+function isNumberInRange( value, min, max ) {
+  return value >= min && value <= max;
 }
 
-// 今日の日付（2026-12-04 の形）
+// 選択肢の中にあるか
+function inList( list, value ) {
+  for( let item of list ) {
+    if( item === value ) return true;
+  }
+  return false;
+}
+
+// 今日の日付（例：2026/12/6）
 function today() {
   const d = new Date();
-  const month = String( d.getMonth() + 1 ).padStart( 2, "0" );
-  const day = String( d.getDate() ).padStart( 2, "0" );
-  return d.getFullYear() + "-" + month + "-" + day;
+  return d.getFullYear() + "/" + ( d.getMonth() + 1 ) + "/" + d.getDate();
 }
 
-// エラーページ
-function showErrors( res, errors, back ) {
-  res.status(400).render('report/error', { errors: errors, back: back });
+// エラーページ（back：入力画面，list：一覧）
+function showErrors( res, errors, back, list ) {
+  res.status(400).render('report/error', { errors: errors, back: back, list: list });
 }
 
 // ---- アニメ ----
@@ -111,7 +116,7 @@ function checkAnime( data ) {
   if( !isIntInRange( data.watchedEp, 0, data.episodes ) ) errors.push("見た話数は0〜全話数の整数で入力してください．");
   if( !isIntInRange( data.watchedMin, 0, 180 ) ) errors.push("何分まで見たかは0〜180の整数で入力してください．");
   if( data.airing ) {
-    if( !WEEKDAYS.includes( data.weekday ) ) errors.push("放送中の作品は，更新される曜日を選んでください．");
+    if( !inList( WEEKDAYS, data.weekday ) ) errors.push("放送中の作品は，更新される曜日を選んでください．");
     if( data.time.length !== 5 || data.time[2] !== ":" ) errors.push("放送中の作品は，更新される時刻を「23:00」の形で入力してください．");
   }
   return errors;
@@ -135,8 +140,15 @@ app.get("/anime/:number", (req, res) => {
   res.render('report/anime_detail', { number: number, data: anime[ number ] });
 });
 
-// 削除
+// 削除の確認
 app.get("/anime/delete/:number", (req, res) => {
+  const number = Number( req.params.number );
+  if( !isValidNumber( anime, number ) ) return res.redirect('/anime');
+  res.render('report/delete', { name: anime[ number ].title, action: '/anime/delete/' + number, cancel: '/anime/' + number });
+});
+
+// 削除
+app.post("/anime/delete/:number", (req, res) => {
   const number = Number( req.params.number );
   if( isValidNumber( anime, number ) ) {
     anime.splice( number, 1 );
@@ -148,7 +160,7 @@ app.get("/anime/delete/:number", (req, res) => {
 app.post("/anime", (req, res) => {
   const newdata = animeFromBody( req.body );
   const errors = checkAnime( newdata );
-  if( errors.length > 0 ) return showErrors( res, errors, '/anime' );
+  if( errors.length > 0 ) return showErrors( res, errors, '/anime/create', '/anime' );
   newdata.id = nextId( anime );
   anime.push( newdata );
   res.redirect('/anime');
@@ -167,7 +179,7 @@ app.post("/anime/update/:number", (req, res) => {
   if( !isValidNumber( anime, number ) ) return res.redirect('/anime');
   const newdata = animeFromBody( req.body );
   const errors = checkAnime( newdata );
-  if( errors.length > 0 ) return showErrors( res, errors, '/anime' );
+  if( errors.length > 0 ) return showErrors( res, errors, '/anime/edit/' + number, '/anime' );
   newdata.id = anime[ number ].id;
   anime[ number ] = newdata;
   res.redirect('/anime');
@@ -215,7 +227,7 @@ function checkGame( data ) {
   if( data.title === "" ) errors.push("タイトルを入力してください．");
   if( data.genre === "" ) errors.push("ジャンルを入力してください．");
   if( data.platform === "" ) errors.push("対応機種を入力してください．");
-  if( !isNumberAtLeast( data.hours, 0 ) ) errors.push("プレイ時間は0以上の数で入力してください．");
+  if( !isNumberInRange( data.hours, 0, 100000 ) ) errors.push("プレイ時間は0〜100000の数で入力してください．");
   if( !isIntInRange( data.todayMin, 0, 1440 ) ) errors.push("今日遊んだ時間は0〜1440（分）の整数で入力してください．");
   if( data.memo.length > 100 ) errors.push("今日やったことは100文字以内で入力してください．");
   return errors;
@@ -241,8 +253,15 @@ app.get("/game/:number", (req, res) => {
   res.render('report/game_detail', { number: number, data: game[ number ] });
 });
 
-// 削除
+// 削除の確認
 app.get("/game/delete/:number", (req, res) => {
+  const number = Number( req.params.number );
+  if( !isValidNumber( game, number ) ) return res.redirect('/game');
+  res.render('report/delete', { name: game[ number ].title, action: '/game/delete/' + number, cancel: '/game/' + number });
+});
+
+// 削除
+app.post("/game/delete/:number", (req, res) => {
   const number = Number( req.params.number );
   if( isValidNumber( game, number ) ) {
     game.splice( number, 1 );
@@ -254,7 +273,7 @@ app.get("/game/delete/:number", (req, res) => {
 app.post("/game", (req, res) => {
   const newdata = gameFromBody( req.body );
   const errors = checkGame( newdata );
-  if( errors.length > 0 ) return showErrors( res, errors, '/game' );
+  if( errors.length > 0 ) return showErrors( res, errors, '/game/create', '/game' );
   newdata.id = nextId( game );
   game.push( newdata );
   res.redirect('/game');
@@ -274,7 +293,7 @@ app.post("/game/update/:number", (req, res) => {
   if( !isValidNumber( game, number ) ) return res.redirect('/game');
   const newdata = gameFromBody( req.body );
   const errors = checkGame( newdata );
-  if( errors.length > 0 ) return showErrors( res, errors, '/game' );
+  if( errors.length > 0 ) return showErrors( res, errors, '/game/edit/' + number, '/game' );
   newdata.id = game[ number ].id;
   game[ number ] = newdata;
   res.redirect('/game');
@@ -323,11 +342,11 @@ function checkTraining( data ) {
   const errors = [];
   if( data.name === "" ) errors.push("種目名を入力してください．");
   if( data.part === "" ) errors.push("鍛える部位を入力してください．");
-  if( !isNumberAtLeast( data.weight, 0 ) ) errors.push("重量は0以上の数で入力してください．");
+  if( !isNumberInRange( data.weight, 0, 1000 ) ) errors.push("重量は0〜1000の数で入力してください．");
   if( !isIntInRange( data.reps, 1, 1000 ) ) errors.push("回数は1〜1000の整数で入力してください．");
   if( !isIntInRange( data.sets, 1, 100 ) ) errors.push("セット数は1〜100の整数で入力してください．");
-  if( !CONDITIONS.includes( data.condition ) ) errors.push("調子を選んでください．");
-  if( !NEXT_PLANS.includes( data.next ) ) errors.push("次回の予定を選んでください．");
+  if( !inList( CONDITIONS, data.condition ) ) errors.push("調子を選んでください．");
+  if( !inList( NEXT_PLANS, data.next ) ) errors.push("次回の予定を選んでください．");
   return errors;
 }
 
@@ -351,8 +370,15 @@ app.get("/training/:number", (req, res) => {
   res.render('report/training_detail', { number: number, data: training[ number ] });
 });
 
-// 削除
+// 削除の確認
 app.get("/training/delete/:number", (req, res) => {
+  const number = Number( req.params.number );
+  if( !isValidNumber( training, number ) ) return res.redirect('/training');
+  res.render('report/delete', { name: training[ number ].name, action: '/training/delete/' + number, cancel: '/training/' + number });
+});
+
+// 削除
+app.post("/training/delete/:number", (req, res) => {
   const number = Number( req.params.number );
   if( isValidNumber( training, number ) ) {
     training.splice( number, 1 );
@@ -364,7 +390,7 @@ app.get("/training/delete/:number", (req, res) => {
 app.post("/training", (req, res) => {
   const newdata = trainingFromBody( req.body );
   const errors = checkTraining( newdata );
-  if( errors.length > 0 ) return showErrors( res, errors, '/training' );
+  if( errors.length > 0 ) return showErrors( res, errors, '/training/create', '/training' );
   newdata.id = nextId( training );
   training.push( newdata );
   res.redirect('/training');
@@ -384,7 +410,7 @@ app.post("/training/update/:number", (req, res) => {
   if( !isValidNumber( training, number ) ) return res.redirect('/training');
   const newdata = trainingFromBody( req.body );
   const errors = checkTraining( newdata );
-  if( errors.length > 0 ) return showErrors( res, errors, '/training' );
+  if( errors.length > 0 ) return showErrors( res, errors, '/training/edit/' + number, '/training' );
   newdata.id = training[ number ].id;
   training[ number ] = newdata;
   res.redirect('/training');

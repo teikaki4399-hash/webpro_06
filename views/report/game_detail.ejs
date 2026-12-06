@@ -14,14 +14,14 @@
     <tr><td>ジャンル</td><td><%= data.genre %></td></tr>
     <tr><td>対応機種</td><td><%= data.platform %></td></tr>
     <tr><td>プレイ時間</td><td><%= data.hours %>時間</td></tr>
-    <tr><td>クリア状況</td><td><%= data.cleared ? "クリア済み" : "未クリア" %></td></tr>
+    <tr><td>クリア状況</td><td><% if( data.cleared ) { %>クリア済み<% } else { %>未クリア<% } %></td></tr>
     <tr><td>今日遊んだ時間</td><td><%= data.todayMin %>分</td></tr>
-    <tr><td>今日のデイリー</td><td><%= data.daily ? "済み" : "まだ" %></td></tr>
-    <tr><td>今日やったこと</td><td><%= data.memo === "" ? "―" : data.memo %></td></tr>
+    <tr><td>今日のデイリー</td><td><% if( data.daily ) { %>済み<% } else { %>まだ<% } %></td></tr>
+    <tr><td>今日やったこと</td><td><% if( data.memo === "" ) { %>―<% } else { %><%= data.memo %><% } %></td></tr>
   </table>
   <p>
     <a href="/game/edit/<%= number %>">編集</a>
-    <a href="/game/delete/<%= number %>" class="delete" onclick="return confirm('このデータを削除しますか？');">削除</a>
+    <a href="/game/delete/<%= number %>" class="delete">削除</a>
   </p>
   <a href="/game">ゲーム一覧に戻る</a>
 </body>
