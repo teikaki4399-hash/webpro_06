@@ -27,6 +27,6 @@ digraph transition {
   edit   -> update [label="更新"];
   edit   -> list   [label="駅一覧に戻る"];
   update -> list   [label="リダイレクト", style=dashed];
-  detail -> delete [label="削除（確認あり）"];
+  detail -> delete [label="削除"];
   delete -> list   [label="リダイレクト", style=dashed];
 }

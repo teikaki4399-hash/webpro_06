@@ -12,12 +12,13 @@ digraph transition {
   detail [label="詳細\nGET /〇〇/:number"];
   newf   [label="新規登録フォーム\nGET /〇〇/create\n→ /public/report/〇〇_new.html"];
   edit   [label="編集フォーム\nGET /〇〇/edit/:number"];
+  delconf [label="削除の確認\nGET /〇〇/delete/:number"];
 
   // 処理（画面はなく，終わったら一覧にリダイレクト）
   node [shape=ellipse, style="dashed"];
   create [label="新規登録処理\nPOST /〇〇"];
   update [label="更新処理\nPOST /〇〇/update/:number"];
-  delete [label="削除処理\nGET /〇〇/delete/:number"];
+  delete [label="削除処理\nPOST /〇〇/delete/:number"];
 
   top    -> list   [label="システムを選ぶ"];
   list   -> top    [label="トップに戻る"];
@@ -31,6 +32,8 @@ digraph transition {
   edit   -> update [label="更新"];
   edit   -> list   [label="一覧に戻る"];
   update -> list   [label="リダイレクト", style=dashed];
-  detail -> delete [label="削除（確認あり）"];
+  detail -> delconf [label="削除"];
+  delconf -> delete [label="削除する"];
+  delconf -> detail [label="やめる"];
   delete -> list   [label="リダイレクト", style=dashed];
 }
