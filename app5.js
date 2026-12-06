@@ -63,20 +63,19 @@ app.get("/keiyo2_add", (req, res) => {
   res.redirect('/keiyo2');                   // 登録後は一覧を表示する
 });
 
-// ===== 第10回：keiyo2のCRUD =====
-// 番号（配列の添字）が正しいか確認する
+// 第10回 keiyo2のCRUD
+// 添字が正しいか
 function isValidNumber( number ) {
   const n = Number( number );
   return Number.isInteger( n ) && n >= 0 && n < station2.length;
 }
 
-// Create（新規登録フォーム）
-// /keiyo2/:number より前に書く（逆にすると "create" が :number として扱われる）
+// 新規登録フォーム（/keiyo2/:number より前に書く）
 app.get("/keiyo2/create", (req, res) => {
   res.redirect('/public/keiyo2_new.html');
 });
 
-// Read（詳細表示）
+// 詳細
 app.get("/keiyo2/:number", (req, res) => {
   // 本来ならここにDBとのやり取りが入る
   const number = Number( req.params.number );
@@ -85,7 +84,7 @@ app.get("/keiyo2/:number", (req, res) => {
   res.render('keiyo2_detail', {number: number, data: detail} );
 });
 
-// Delete（詳細ページの「削除」から実行する）
+// 削除
 app.get("/keiyo2/delete/:number", (req, res) => {
   // 本来ならここにDBとのやり取りが入る
   const number = Number( req.params.number );
@@ -95,10 +94,10 @@ app.get("/keiyo2/delete/:number", (req, res) => {
   res.redirect('/keiyo2');
 });
 
-// Create（新規登録の処理）
+// 新規登録
 app.post("/keiyo2", (req, res) => {
   // 本来ならここにDBとのやり取りが入る
-  // 削除後に length + 1 を使うとIDが重複するので，最大のID + 1 にする
+  // 削除してもかぶらないように一番大きいID+1
   const id = station2.reduce( (max, row) => Math.max( max, row.id ), 0 ) + 1;
   const code = req.body.code;
   const name = req.body.name;
@@ -110,7 +109,7 @@ app.post("/keiyo2", (req, res) => {
   res.redirect('/keiyo2');
 });
 
-// Edit（編集フォーム）
+// 編集フォーム
 app.get("/keiyo2/edit/:number", (req, res) => {
   // 本来ならここにDBとのやり取りが入る
   const number = Number( req.params.number );
@@ -119,7 +118,7 @@ app.get("/keiyo2/edit/:number", (req, res) => {
   res.render('keiyo2_edit', {number: number, data: detail} );
 });
 
-// Update（更新の処理）
+// 更新
 app.post("/keiyo2/update/:number", (req, res) => {
   // 本来ならここにDBとのやり取りが入る
   const number = Number( req.params.number );
