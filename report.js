@@ -84,6 +84,8 @@ function messageOf( code ) {
   if( code === "update" ) return "更新しました．";
   if( code === "delete" ) return "削除しました．";
   if( code === "watched" ) return "1話進めました．";
+  if( code === "finished" ) return "全話見終わりました．おつかれさまでした．";
+  if( code === "play" ) return "30分を記録しました（プレイ時間の合計にも足しました）．";
   if( code === "daily" ) return "デイリーを済みにしました．";
   if( code === "done" ) return "今日やったにしました．";
   return "";
@@ -196,14 +198,17 @@ app.post("/anime/delete/:number", (req, res) => {
 // 1話見た（一覧のボタン）
 app.post("/anime/watched/:number", (req, res) => {
   const number = Number( req.params.number );
-  if( isValidNumber( anime, number ) ) {
-    const row = anime[ number ];
-    if( row.watchedMin > 0 ) {
-      // 途中まで見ていた話を見終わった
-      row.watchedMin = 0;
-    } else if( row.watchedEp < row.episodes ) {
-      row.watchedEp = row.watchedEp + 1;
-    }
+  if( !isValidNumber( anime, number ) ) return res.redirect('/anime');
+  const row = anime[ number ];
+  if( row.watchedMin > 0 ) {
+    // 途中まで見ていた話を見終わった
+    row.watchedMin = 0;
+  } else if( row.watchedEp < row.episodes ) {
+    row.watchedEp = row.watchedEp + 1;
+  }
+  // 最後の話まで見終わったら，特別なメッセージにする
+  if( row.watchedEp >= row.episodes && row.watchedMin === 0 ) {
+    return res.redirect('/anime?msg=finished');
   }
   res.redirect('/anime?msg=watched');
 });
@@ -324,13 +329,25 @@ app.post("/game/delete/:number", (req, res) => {
   res.redirect('/game?msg=delete');
 });
 
+// +30分（一覧のボタン）：今日遊んだ時間と，プレイ時間の合計の両方に足す
+app.post("/game/play/:number", (req, res) => {
+  resetGameIfNewDay();
+  const number = Number( req.params.number );
+  if( !isValidNumber( game, number ) ) return res.redirect('/game');
+  const row = game[ number ];
+  row.todayMin = row.todayMin + 30;
+  if( row.todayMin > 1440 ) row.todayMin = 1440;
+  // 0.5時間を足す（小数の誤差が出ないように，0.1時間の単位にそろえる）
+  row.hours = Math.floor( ( row.hours + 0.5 ) * 10 + 0.5 ) / 10;
+  res.redirect('/game?msg=play');
+});
+
 // デイリー済みにする（一覧のボタン）
 app.post("/game/daily/:number", (req, res) => {
   resetGameIfNewDay();
   const number = Number( req.params.number );
-  if( isValidNumber( game, number ) ) {
-    game[ number ].daily = true;
-  }
+  if( !isValidNumber( game, number ) ) return res.redirect('/game');
+  game[ number ].daily = true;
   res.redirect('/game?msg=daily');
 });
 
@@ -458,9 +475,8 @@ app.post("/training/delete/:number", (req, res) => {
 app.post("/training/done/:number", (req, res) => {
   resetTrainingIfNewDay();
   const number = Number( req.params.number );
-  if( isValidNumber( training, number ) ) {
-    training[ number ].doneToday = true;
-  }
+  if( !isValidNumber( training, number ) ) return res.redirect('/training');
+  training[ number ].doneToday = true;
   res.redirect('/training?msg=done');
 });
 
