@@ -2,11 +2,15 @@
 <html lang="ja">
 <head>
   <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>アニメ一覧</title>
   <link rel="stylesheet" href="/public/report/report.css">
 </head>
 <body>
   <h2>アニメ一覧</h2>
+  <% if( msg !== "" ) { %>
+    <p class="message"><%= msg %></p>
+  <% } %>
   <table>
     <tr><th>ID</th><th>作品名</th><th>見たところ</th><th>更新</th><th></th></tr>
       <% let number = 0 %>
@@ -24,7 +28,7 @@
           <% let left = row.episodes - row.watchedEp %>
           <% if( row.watchedMin > 0 ) { left = left + 1 } %>
           <% if( left > 0 ) { %>（あと<%= left %>話）<% } %>
-        </td><td><% if( row.airing ) { %>毎週<%= row.weekday %>曜 <%= row.time %><% } else { %>―<% } %></td>
+        </td><td><% if( row.airing ) { %>毎週<%= row.weekday %>曜 <%= row.time %><% let d = daysUntil( row.weekday ) %><% if( d === 0 ) { %>（今日）<% } else if( d === 1 ) { %>（明日）<% } else { %>（あと<%= d %>日）<% } %><% } else { %>―<% } %></td>
         <td><% if( left > 0 ) { %><form action="/anime/watched/<%= number %>" method="POST" class="quick"><input type="submit" value="1話見た"></form><% } %></td></tr>
         <% number += 1 %>
       <% } %>

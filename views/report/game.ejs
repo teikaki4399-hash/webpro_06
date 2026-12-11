@@ -2,11 +2,15 @@
 <html lang="ja">
 <head>
   <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ゲーム一覧</title>
   <link rel="stylesheet" href="/public/report/report.css">
 </head>
 <body>
   <h2>ゲーム一覧</h2>
+  <% if( msg !== "" ) { %>
+    <p class="message"><%= msg %></p>
+  <% } %>
   <table>
     <tr><th>ID</th><th>タイトル</th><th>対応機種</th><th>今日のプレイ</th><th>デイリー</th><th></th></tr>
       <% let number = 0 %>

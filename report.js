@@ -13,8 +13,7 @@ app.use(express.urlencoded({ extended: true }));
 app.get("/", (req, res) => {
   resetGameIfNewDay();
   resetTrainingIfNewDay();
-  const week = ["日", "月", "火", "水", "木", "金", "土"];
-  const todayWeek = week[ new Date().getDay() ];   // 今日の曜日
+  const todayWeek = WEEK[ new Date().getDay() ];   // 今日の曜日
 
   // 今日更新される新番
   const airingToday = [];
@@ -79,6 +78,29 @@ function inList( list, value ) {
   return false;
 }
 
+// 操作のあとに一覧の上に出すメッセージ（URLの ?msg= で受け取る）
+function messageOf( code ) {
+  if( code === "add" ) return "登録しました．";
+  if( code === "update" ) return "更新しました．";
+  if( code === "delete" ) return "削除しました．";
+  if( code === "watched" ) return "1話進めました．";
+  if( code === "daily" ) return "デイリーを済みにしました．";
+  if( code === "done" ) return "今日やったにしました．";
+  return "";
+}
+
+// 曜日（日〜土）
+const WEEK = ["日", "月", "火", "水", "木", "金", "土"];
+
+// その曜日まであと何日か（今日なら0）
+function daysUntil( weekday ) {
+  let target = 0;
+  for( let i = 0; i < WEEK.length; i++ ) {
+    if( WEEK[i] === weekday ) target = i;
+  }
+  return ( target - new Date().getDay() + 7 ) % 7;
+}
+
 // 今日の日付（例：2026/12/6）
 function today() {
   const d = new Date();
@@ -141,7 +163,7 @@ function checkAnime( data ) {
 // 一覧
 app.get("/anime", (req, res) => {
   // 本来ならここにDBとのやり取りが入る
-  res.render('report/anime', { data: anime });
+  res.render('report/anime', { data: anime, msg: messageOf( req.query.msg ), daysUntil: daysUntil });
 });
 
 // 新規登録フォーム（/:number より前に書く）
@@ -166,10 +188,9 @@ app.get("/anime/delete/:number", (req, res) => {
 // 削除
 app.post("/anime/delete/:number", (req, res) => {
   const number = Number( req.params.number );
-  if( isValidNumber( anime, number ) ) {
-    anime.splice( number, 1 );
-  }
-  res.redirect('/anime');
+  if( !isValidNumber( anime, number ) ) return res.redirect('/anime');
+  anime.splice( number, 1 );
+  res.redirect('/anime?msg=delete');
 });
 
 // 1話見た（一覧のボタン）
@@ -184,7 +205,7 @@ app.post("/anime/watched/:number", (req, res) => {
       row.watchedEp = row.watchedEp + 1;
     }
   }
-  res.redirect('/anime');
+  res.redirect('/anime?msg=watched');
 });
 
 // 新規登録
@@ -194,7 +215,7 @@ app.post("/anime", (req, res) => {
   if( errors.length > 0 ) return res.status(400).render('report/anime_new', { data: req.body, errors: errors });
   newdata.id = nextId( anime );
   anime.push( newdata );
-  res.redirect('/anime');
+  res.redirect('/anime?msg=add');
 });
 
 // 編集フォーム
@@ -217,7 +238,7 @@ app.post("/anime/update/:number", (req, res) => {
   }
   newdata.id = anime[ number ].id;
   anime[ number ] = newdata;
-  res.redirect('/anime');
+  res.redirect('/anime?msg=update');
 });
 
 // ---- ゲーム ----
@@ -272,7 +293,7 @@ function checkGame( data ) {
 app.get("/game", (req, res) => {
   resetGameIfNewDay();
   // 本来ならここにDBとのやり取りが入る
-  res.render('report/game', { data: game });
+  res.render('report/game', { data: game, msg: messageOf( req.query.msg ) });
 });
 
 // 新規登録フォーム（/:number より前に書く）
@@ -298,10 +319,9 @@ app.get("/game/delete/:number", (req, res) => {
 // 削除
 app.post("/game/delete/:number", (req, res) => {
   const number = Number( req.params.number );
-  if( isValidNumber( game, number ) ) {
-    game.splice( number, 1 );
-  }
-  res.redirect('/game');
+  if( !isValidNumber( game, number ) ) return res.redirect('/game');
+  game.splice( number, 1 );
+  res.redirect('/game?msg=delete');
 });
 
 // デイリー済みにする（一覧のボタン）
@@ -311,7 +331,7 @@ app.post("/game/daily/:number", (req, res) => {
   if( isValidNumber( game, number ) ) {
     game[ number ].daily = true;
   }
-  res.redirect('/game');
+  res.redirect('/game?msg=daily');
 });
 
 // 新規登録
@@ -321,7 +341,7 @@ app.post("/game", (req, res) => {
   if( errors.length > 0 ) return res.status(400).render('report/game_new', { data: req.body, errors: errors });
   newdata.id = nextId( game );
   game.push( newdata );
-  res.redirect('/game');
+  res.redirect('/game?msg=add');
 });
 
 // 編集フォーム
@@ -345,7 +365,7 @@ app.post("/game/update/:number", (req, res) => {
   }
   newdata.id = game[ number ].id;
   game[ number ] = newdata;
-  res.redirect('/game');
+  res.redirect('/game?msg=update');
 });
 
 // ---- 筋トレ ----
@@ -403,7 +423,7 @@ function checkTraining( data ) {
 app.get("/training", (req, res) => {
   resetTrainingIfNewDay();
   // 本来ならここにDBとのやり取りが入る
-  res.render('report/training', { data: training });
+  res.render('report/training', { data: training, msg: messageOf( req.query.msg ) });
 });
 
 // 新規登録フォーム（/:number より前に書く）
@@ -429,10 +449,9 @@ app.get("/training/delete/:number", (req, res) => {
 // 削除
 app.post("/training/delete/:number", (req, res) => {
   const number = Number( req.params.number );
-  if( isValidNumber( training, number ) ) {
-    training.splice( number, 1 );
-  }
-  res.redirect('/training');
+  if( !isValidNumber( training, number ) ) return res.redirect('/training');
+  training.splice( number, 1 );
+  res.redirect('/training?msg=delete');
 });
 
 // 今日やった（一覧のボタン）
@@ -442,7 +461,7 @@ app.post("/training/done/:number", (req, res) => {
   if( isValidNumber( training, number ) ) {
     training[ number ].doneToday = true;
   }
-  res.redirect('/training');
+  res.redirect('/training?msg=done');
 });
 
 // 新規登録
@@ -452,7 +471,7 @@ app.post("/training", (req, res) => {
   if( errors.length > 0 ) return res.status(400).render('report/training_new', { data: req.body, errors: errors });
   newdata.id = nextId( training );
   training.push( newdata );
-  res.redirect('/training');
+  res.redirect('/training?msg=add');
 });
 
 // 編集フォーム
@@ -476,7 +495,7 @@ app.post("/training/update/:number", (req, res) => {
   }
   newdata.id = training[ number ].id;
   training[ number ] = newdata;
-  res.redirect('/training');
+  res.redirect('/training?msg=update');
 });
 
 app.listen(8080, () => console.log("Report app listening on port 8080!"));

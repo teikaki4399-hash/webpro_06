@@ -2,11 +2,15 @@
 <html lang="ja">
 <head>
   <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>筋トレメニュー一覧</title>
   <link rel="stylesheet" href="/public/report/report.css">
 </head>
 <body>
   <h2>筋トレメニュー一覧</h2>
+  <% if( msg !== "" ) { %>
+    <p class="message"><%= msg %></p>
+  <% } %>
   <table>
     <tr><th>ID</th><th>種目名</th><th>部位</th><th>今日</th><th>調子</th><th>次回</th><th></th></tr>
       <% let number = 0 %>
