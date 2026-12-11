@@ -8,6 +8,9 @@
 </head>
 <body>
   <h2><%= data.title %>の詳細</h2>
+  <% if( msg !== "" ) { %>
+    <p class="message"><%= msg %></p>
+  <% } %>
   <table>
     <tr><th>項目</th><th>データ</th></tr>
     <tr><td>ID</td><td><%= data.id %></td></tr>
@@ -20,6 +23,10 @@
     <tr><td>今日のデイリー</td><td><% if( data.daily ) { %>済み<% } else { %>まだ<% } %></td></tr>
     <tr><td>今日やったこと</td><td><% if( data.memo === "" ) { %>―<% } else { %><%= data.memo %><% } %></td></tr>
   </table>
+  <div class="actions">
+    <form action="/game/play/<%= number %>?from=detail" method="POST" class="quick inline"><input type="submit" value="+30分"></form>
+    <% if( !data.daily ) { %><form action="/game/daily/<%= number %>?from=detail" method="POST" class="quick inline"><input type="submit" value="デイリー済み"></form><% } %>
+  </div>
   <p>
     <a href="/game/edit/<%= number %>">編集</a>
     <a href="/game/delete/<%= number %>" class="delete">削除</a>

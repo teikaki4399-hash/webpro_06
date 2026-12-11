@@ -8,6 +8,9 @@
 </head>
 <body>
   <h2><%= data.name %>の詳細</h2>
+  <% if( msg !== "" ) { %>
+    <p class="message"><%= msg %></p>
+  <% } %>
   <table>
     <tr><th>項目</th><th>データ</th></tr>
     <tr><td>ID</td><td><%= data.id %></td></tr>
@@ -22,6 +25,9 @@
   </table>
   <% if( data.condition === "悪い" && data.next === "予定通り" ) { %>
     <p class="advice">調子が悪かったので，次回は「もう一度同じ内容」か「セット数を減らす」にするのがおすすめです．</p>
+  <% } %>
+  <% if( !data.doneToday ) { %>
+    <div class="actions"><form action="/training/done/<%= number %>?from=detail" method="POST" class="quick inline"><input type="submit" value="今日やった"></form></div>
   <% } %>
   <p>
     <a href="/training/edit/<%= number %>">編集</a>

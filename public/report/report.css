@@ -170,3 +170,12 @@ div.summary li {
 p.filter strong {
   color: #3b6ea5;
 }
+
+/* 詳細ページのボタン */
+div.actions {
+  margin: 12px 0;
+}
+div.actions form.quick.inline {
+  margin-left: 0;
+  margin-right: 6px;
+}

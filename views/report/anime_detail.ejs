@@ -8,6 +8,9 @@
 </head>
 <body>
   <h2><%= data.title %>の詳細</h2>
+  <% if( msg !== "" ) { %>
+    <p class="message"><%= msg %></p>
+  <% } %>
   <table>
     <tr><th>項目</th><th>データ</th></tr>
     <tr><td>ID</td><td><%= data.id %></td></tr>
@@ -29,6 +32,11 @@
     </td></tr>
     <tr><td>放送</td><td><% if( data.airing ) { %>放送中（毎週<%= data.weekday %>曜 <%= data.time %> 更新）<% } else { %>放送中ではない<% } %></td></tr>
   </table>
+  <% let left = data.episodes - data.watchedEp %>
+  <% if( data.watchedMin > 0 ) { left = left + 1 } %>
+  <% if( left > 0 ) { %>
+    <div class="actions"><form action="/anime/watched/<%= number %>?from=detail" method="POST" class="quick inline"><input type="submit" value="1話見た"></form></div>
+  <% } %>
   <p>
     <a href="/anime/edit/<%= number %>">編集</a>
     <a href="/anime/delete/<%= number %>" class="delete">削除</a>
