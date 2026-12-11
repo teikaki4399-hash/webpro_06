@@ -11,12 +11,21 @@
   <% if( msg !== "" ) { %>
     <p class="message"><%= msg %></p>
   <% } %>
+  <p class="filter">
+    表示：
+    <% if( show === "all" ) { %><strong>すべて</strong><% } else { %><a href="/anime">すべて</a><% } %> ／
+    <% if( show === "watching" ) { %><strong>見ている途中</strong><% } else { %><a href="/anime?show=watching">見ている途中</a><% } %> ／
+    <% if( show === "finished" ) { %><strong>見終わった</strong><% } else { %><a href="/anime?show=finished">見終わった</a><% } %>
+  </p>
   <table>
     <tr><th>ID</th><th>作品名</th><th>見たところ</th><th>更新</th><th></th></tr>
       <% let number = 0 %>
+      <% let shown = 0 %>
       <% for( let row of data ) { %>
         <% let left = row.episodes - row.watchedEp %>
         <% if( row.watchedMin > 0 ) { left = left + 1 } %>
+        <% if( show === "all" || ( show === "watching" && left > 0 ) || ( show === "finished" && left <= 0 ) ) { %>
+        <% shown += 1 %>
         <tr<% if( left <= 0 ) { %> class="done"<% } %>><td><%= row.id %></td><td><a href="/anime/<%= number %>"><%= row.title %></a></td><td>
           <% if( row.watchedEp === 0 && row.watchedMin === 0 ) { %>
             まだ見ていない
@@ -30,9 +39,13 @@
           <% if( left > 0 ) { %>（あと<%= left %>話）<% } %>
         </td><td><% if( row.airing ) { %>毎週<%= row.weekday %>曜 <%= row.time %><% let d = daysUntil( row.weekday ) %><% if( d === 0 ) { %>（今日）<% } else if( d === 1 ) { %>（明日）<% } else { %>（あと<%= d %>日）<% } %><% } else { %>―<% } %></td>
         <td><% if( left > 0 ) { %><form action="/anime/watched/<%= number %>" method="POST" class="quick"><input type="submit" value="1話見た"></form><% } %></td></tr>
+        <% } %>
         <% number += 1 %>
       <% } %>
   </table>
+  <% if( data.length > 0 && shown === 0 ) { %>
+    <p>この条件に合う作品はありません．</p>
+  <% } %>
   <% if( data.length === 0 ) { %>
     <p>まだ作品が登録されていません．「作品を追加する」から追加してください．</p>
   <% } %>

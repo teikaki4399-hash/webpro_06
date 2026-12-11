@@ -156,3 +156,17 @@ td.buttons form.quick {
   display: inline-block;
   margin-right: 4px;
 }
+
+/* トップページのまとめの中のボタン（文字の横に並べる） */
+form.quick.inline {
+  display: inline-block;
+  margin-left: 8px;
+}
+div.summary li {
+  margin: 4px 0;
+}
+
+/* アニメ一覧の絞り込み */
+p.filter strong {
+  color: #3b6ea5;
+}
