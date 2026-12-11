@@ -2,11 +2,19 @@
 <html lang="ja">
 <head>
   <meta charset="utf-8">
-  <title><%= data.title %>の編集</title>
+  <title><%= name %>の編集</title>
   <link rel="stylesheet" href="/public/report/report.css">
 </head>
 <body>
-  <h2><%= data.title %>の編集</h2>
+  <h2><%= name %>の編集</h2>
+  <% if( errors.length > 0 ) { %>
+    <p>入力に誤りがあります．直してからもう一度送ってください．</p>
+    <ul class="errors">
+      <% for( let message of errors ) { %>
+        <li><%= message %></li>
+      <% } %>
+    </ul>
+  <% } %>
   <p>ID：<%= data.id %>（IDは変更できません）</p>
   <form action="/anime/update/<%= number %>" method="POST">
       <p><label for="title">作品名</label>

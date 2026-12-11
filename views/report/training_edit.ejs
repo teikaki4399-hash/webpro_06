@@ -2,11 +2,19 @@
 <html lang="ja">
 <head>
   <meta charset="utf-8">
-  <title><%= data.name %>の編集</title>
+  <title><%= name %>の編集</title>
   <link rel="stylesheet" href="/public/report/report.css">
 </head>
 <body>
-  <h2><%= data.name %>の編集</h2>
+  <h2><%= name %>の編集</h2>
+  <% if( errors.length > 0 ) { %>
+    <p>入力に誤りがあります．直してからもう一度送ってください．</p>
+    <ul class="errors">
+      <% for( let message of errors ) { %>
+        <li><%= message %></li>
+      <% } %>
+    </ul>
+  <% } %>
   <p>ID：<%= data.id %>（IDは変更できません）</p>
   <form action="/training/update/<%= number %>" method="POST">
       <p><label for="name">種目名</label>

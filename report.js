@@ -65,10 +65,6 @@ function today() {
   return d.getFullYear() + "/" + ( d.getMonth() + 1 ) + "/" + d.getDate();
 }
 
-// エラーページ（back：入力画面，list：一覧）
-function showErrors( res, errors, back, list ) {
-  res.status(400).render('report/error', { errors: errors, back: back, list: list });
-}
 
 // ---- アニメ ----
 // 曜日の選択肢
@@ -130,7 +126,7 @@ app.get("/anime", (req, res) => {
 
 // 新規登録フォーム（/:number より前に書く）
 app.get("/anime/create", (req, res) => {
-  res.redirect('/public/report/anime_new.html');
+  res.render('report/anime_new', { data: { watchedEp: 0, watchedMin: 0 }, errors: [] });
 });
 
 // 詳細
@@ -160,7 +156,7 @@ app.post("/anime/delete/:number", (req, res) => {
 app.post("/anime", (req, res) => {
   const newdata = animeFromBody( req.body );
   const errors = checkAnime( newdata );
-  if( errors.length > 0 ) return showErrors( res, errors, '/anime/create', '/anime' );
+  if( errors.length > 0 ) return res.status(400).render('report/anime_new', { data: req.body, errors: errors });
   newdata.id = nextId( anime );
   anime.push( newdata );
   res.redirect('/anime');
@@ -170,7 +166,7 @@ app.post("/anime", (req, res) => {
 app.get("/anime/edit/:number", (req, res) => {
   const number = Number( req.params.number );
   if( !isValidNumber( anime, number ) ) return res.redirect('/anime');
-  res.render('report/anime_edit', { number: number, data: anime[ number ] });
+  res.render('report/anime_edit', { number: number, name: anime[ number ].title, data: anime[ number ], errors: [] });
 });
 
 // 更新（IDはそのまま）
@@ -179,7 +175,11 @@ app.post("/anime/update/:number", (req, res) => {
   if( !isValidNumber( anime, number ) ) return res.redirect('/anime');
   const newdata = animeFromBody( req.body );
   const errors = checkAnime( newdata );
-  if( errors.length > 0 ) return showErrors( res, errors, '/anime/edit/' + number, '/anime' );
+  if( errors.length > 0 ) {
+    const input = req.body;   // 入力した値をそのままフォームに戻す
+    input.id = anime[ number ].id;
+    return res.status(400).render('report/anime_edit', { number: number, name: anime[ number ].title, data: input, errors: errors });
+  }
   newdata.id = anime[ number ].id;
   anime[ number ] = newdata;
   res.redirect('/anime');
@@ -242,7 +242,7 @@ app.get("/game", (req, res) => {
 
 // 新規登録フォーム（/:number より前に書く）
 app.get("/game/create", (req, res) => {
-  res.redirect('/public/report/game_new.html');
+  res.render('report/game_new', { data: { todayMin: 0 }, errors: [] });
 });
 
 // 詳細
@@ -273,7 +273,7 @@ app.post("/game/delete/:number", (req, res) => {
 app.post("/game", (req, res) => {
   const newdata = gameFromBody( req.body );
   const errors = checkGame( newdata );
-  if( errors.length > 0 ) return showErrors( res, errors, '/game/create', '/game' );
+  if( errors.length > 0 ) return res.status(400).render('report/game_new', { data: req.body, errors: errors });
   newdata.id = nextId( game );
   game.push( newdata );
   res.redirect('/game');
@@ -284,7 +284,7 @@ app.get("/game/edit/:number", (req, res) => {
   resetGameIfNewDay();
   const number = Number( req.params.number );
   if( !isValidNumber( game, number ) ) return res.redirect('/game');
-  res.render('report/game_edit', { number: number, data: game[ number ] });
+  res.render('report/game_edit', { number: number, name: game[ number ].title, data: game[ number ], errors: [] });
 });
 
 // 更新（IDはそのまま）
@@ -293,7 +293,11 @@ app.post("/game/update/:number", (req, res) => {
   if( !isValidNumber( game, number ) ) return res.redirect('/game');
   const newdata = gameFromBody( req.body );
   const errors = checkGame( newdata );
-  if( errors.length > 0 ) return showErrors( res, errors, '/game/edit/' + number, '/game' );
+  if( errors.length > 0 ) {
+    const input = req.body;   // 入力した値をそのままフォームに戻す
+    input.id = game[ number ].id;
+    return res.status(400).render('report/game_edit', { number: number, name: game[ number ].title, data: input, errors: errors });
+  }
   newdata.id = game[ number ].id;
   game[ number ] = newdata;
   res.redirect('/game');
@@ -359,7 +363,7 @@ app.get("/training", (req, res) => {
 
 // 新規登録フォーム（/:number より前に書く）
 app.get("/training/create", (req, res) => {
-  res.redirect('/public/report/training_new.html');
+  res.render('report/training_new', { data: {}, errors: [] });
 });
 
 // 詳細
@@ -390,7 +394,7 @@ app.post("/training/delete/:number", (req, res) => {
 app.post("/training", (req, res) => {
   const newdata = trainingFromBody( req.body );
   const errors = checkTraining( newdata );
-  if( errors.length > 0 ) return showErrors( res, errors, '/training/create', '/training' );
+  if( errors.length > 0 ) return res.status(400).render('report/training_new', { data: req.body, errors: errors });
   newdata.id = nextId( training );
   training.push( newdata );
   res.redirect('/training');
@@ -401,7 +405,7 @@ app.get("/training/edit/:number", (req, res) => {
   resetTrainingIfNewDay();
   const number = Number( req.params.number );
   if( !isValidNumber( training, number ) ) return res.redirect('/training');
-  res.render('report/training_edit', { number: number, data: training[ number ] });
+  res.render('report/training_edit', { number: number, name: training[ number ].name, data: training[ number ], errors: [] });
 });
 
 // 更新（IDはそのまま）
@@ -410,7 +414,11 @@ app.post("/training/update/:number", (req, res) => {
   if( !isValidNumber( training, number ) ) return res.redirect('/training');
   const newdata = trainingFromBody( req.body );
   const errors = checkTraining( newdata );
-  if( errors.length > 0 ) return showErrors( res, errors, '/training/edit/' + number, '/training' );
+  if( errors.length > 0 ) {
+    const input = req.body;   // 入力した値をそのままフォームに戻す
+    input.id = training[ number ].id;
+    return res.status(400).render('report/training_edit', { number: number, name: training[ number ].name, data: input, errors: errors });
+  }
   newdata.id = training[ number ].id;
   training[ number ] = newdata;
   res.redirect('/training');
