@@ -12,5 +12,41 @@
     <li><a href="/game">ゲームプレイ記録管理システム</a></li>
     <li><a href="/training">筋トレメニュー管理システム</a></li>
   </ul>
+
+  <h3>今日のまとめ（<%= todayWeek %>曜日）</h3>
+  <div class="summary">
+    <p><strong>今日更新される新番</strong></p>
+    <% if( airingToday.length === 0 ) { %>
+      <p>今日はありません．</p>
+    <% } else { %>
+      <ul>
+        <% for( let row of airingToday ) { %>
+          <li><%= row.time %>　<%= row.title %></li>
+        <% } %>
+      </ul>
+    <% } %>
+
+    <p><strong>デイリーがまだのゲーム</strong></p>
+    <% if( dailyLeft.length === 0 ) { %>
+      <p>全部終わりました．</p>
+    <% } else { %>
+      <ul>
+        <% for( let row of dailyLeft ) { %>
+          <li><%= row.title %></li>
+        <% } %>
+      </ul>
+    <% } %>
+
+    <p><strong>今日まだやっていない筋トレ</strong></p>
+    <% if( trainingLeft.length === 0 ) { %>
+      <p>全部やりました．おつかれさまです．</p>
+    <% } else { %>
+      <ul>
+        <% for( let row of trainingLeft ) { %>
+          <li><%= row.name %>（<%= row.weight %> kg × <%= row.reps %>回 × <%= row.sets %>セット）</li>
+        <% } %>
+      </ul>
+    <% } %>
+  </div>
 </body>
 </html>
