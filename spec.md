@@ -100,8 +100,8 @@
 削除すると一覧に戻ります．**削除した作品は元に戻せません．**
 
 #### 3.6 入力をまちがえたとき
-入力にまちがいがあると，次のような画面に理由が表示され，データは保存されません．
-「入力画面に戻る」を押して，入力し直してください．追加のときは入力した内容が消えているので，もう一度はじめから入力します．
+入力にまちがいがあると，データは保存されず，入力した画面の上に赤い文字で理由が表示されます．
+入力した内容はそのまま残っているので，まちがえたところだけ直して，もう一度「登録」（編集のときは「更新」）を押してください．
 
 ![入力エラー](docs/screenshots/07_error.png)
 
@@ -115,8 +115,10 @@ stateDiagram-v2
     詳細 --> 一覧 : アニメ一覧に戻る
     一覧 --> 追加画面 : 作品を追加する
     追加画面 --> 一覧 : 登録
+    追加画面 --> 追加画面 : 入力にまちがいがあればやり直し
     詳細 --> 編集画面 : 編集
     編集画面 --> 一覧 : 更新
+    編集画面 --> 編集画面 : 入力にまちがいがあればやり直し
     詳細 --> 削除の確認 : 削除
     削除の確認 --> 一覧 : 削除する
     削除の確認 --> 詳細 : やめる
@@ -221,8 +223,7 @@ node report.js
 | `views/report/〇〇_detail.ejs` | 詳細 |
 | `views/report/〇〇_edit.ejs` | 編集フォーム |
 | `views/report/delete.ejs` | 削除の確認ページ（3システム共通） |
-| `public/report/〇〇_new.html` | 新規登録フォーム |
-| `views/report/error.ejs` | 入力エラーのページ（3システム共通） |
+| `views/report/〇〇_new.ejs` | 新規登録フォーム |
 | `public/report/report.css` | 見た目（3システム共通のCSS） |
 | `docs/transition.png`（`.pdf`，`.dot`） | ページ遷移図 |
 
@@ -239,7 +240,7 @@ node report.js
 | メソッド | リソース名 | 機能 |
 | --- | --- | --- |
 | GET | `/〇〇` | 一覧 |
-| GET | `/〇〇/create` | 新規登録フォーム（`〇〇_new.html` にリダイレクト） |
+| GET | `/〇〇/create` | 新規登録フォーム |
 | POST | `/〇〇` | 新規登録の処理 |
 | GET | `/〇〇/:number` | 詳細 |
 | GET | `/〇〇/edit/:number` | 編集フォーム |
@@ -252,15 +253,17 @@ node report.js
 | リソース名 | 受け取る値 | 処理 | 結果 |
 | --- | --- | --- | --- |
 | `GET /〇〇` | なし | 配列全体をテンプレートに渡す | 一覧ページを表示 |
-| `GET /〇〇/create` | なし | なし | 新規登録フォーム（`/public/report/〇〇_new.html`）にリダイレクト |
-| `POST /〇〇` | フォームの各項目（`req.body`） | 値を変換して入力チェック．問題なければ新しいIDを付けて配列の最後に追加 | 一覧にリダイレクト．入力に誤りがあればエラーページ（400） |
+| `GET /〇〇/create` | なし | 空のフォーム用のデータ（見た話数などは0）をテンプレートに渡す | 新規登録フォームを表示 |
+| `POST /〇〇` | フォームの各項目（`req.body`） | 値を変換して入力チェック．問題なければ新しいIDを付けて配列の最後に追加 | 一覧にリダイレクト．入力に誤りがあれば，入力した値とエラーメッセージを付けて新規登録フォームをもう一度表示（400） |
 | `GET /〇〇/:number` | 添字（`req.params.number`） | 添字が正しいか確認し，その要素をテンプレートに渡す | 詳細ページを表示．添字が正しくなければ一覧にリダイレクト |
 | `GET /〇〇/edit/:number` | 添字 | 詳細と同じ | 今の値が入った編集フォームを表示 |
-| `POST /〇〇/update/:number` | 添字，フォームの各項目 | 入力チェック後，IDはそのままで要素を新しい値に置き換える | 一覧にリダイレクト．入力に誤りがあればエラーページ（400） |
+| `POST /〇〇/update/:number` | 添字，フォームの各項目 | 入力チェック後，IDはそのままで要素を新しい値に置き換える | 一覧にリダイレクト．入力に誤りがあれば，入力した値とエラーメッセージを付けて編集フォームをもう一度表示（400）．保存されているデータは変わらない |
 | `GET /〇〇/delete/:number` | 添字 | 添字が正しいか確認し，名前をテンプレートに渡す | 削除の確認ページを表示．添字が正しくなければ一覧にリダイレクト |
 | `POST /〇〇/delete/:number` | 添字 | 添字が正しければ `splice()` で1件削除 | 一覧にリダイレクト |
 
 授業の京葉線（keiyo2）では `GET /keiyo2/delete/:number` を開くとすぐに削除されたが，このレポートのシステムでは，同じURLを開くと削除の確認ページを表示し，そこで「削除する」を押したとき（`POST /〇〇/delete/:number`）に削除するようにした．URLを開いただけで削除されてしまうのを防ぐためで，これがkeiyo2と形が違う理由である．
+
+また，keiyo2では `/keiyo2/create` から静的なHTML（`keiyo2_new.html`）にリダイレクトしていたが，このレポートのシステムでは新規登録フォームもEJSのテンプレート（`〇〇_new.ejs`）にした．入力に誤りがあったときに，入力した値を残したままフォームを表示し直すためである．
 
 `/〇〇/create` は `/〇〇/:number` より前に書いている．
 逆にすると `create` が `:number` として扱われ，新規登録フォームが開けなくなる．
@@ -276,7 +279,6 @@ URLの `:number` は配列の添字（0から始まる）であり，データ�
 - **`toText(value)`，`toNumber(value)`**：フォームの値を文字列・数値として受け取る．送られてこなかった値は空文字にする．`Number("")` は 0 になってしまうため，`toNumber` では空欄を `NaN` にして入力チェックでエラーにする．
 - **`isIntInRange(value, min, max)`，`isNumberInRange(value, min, max)`**：値が min〜max の範囲にあるか（前者は整数かどうかも）を調べる．整数かどうかは `Math.floor(value) === value` で調べている（`Math.floor` は第4回からサイコロなどの例で使っている）．
 - **`inList(list, value)`**：値が選択肢の配列の中にあるかを `for...of` で調べる．
-- **`showErrors(res, errors, back, list)`**：入力エラーのページ（`error.ejs`）をステータスコード400で表示する．`back` は「入力画面に戻る」の行き先（新規登録なら `/〇〇/create`，更新なら `/〇〇/edit/番号`），`list` は「一覧に戻る」の行き先．
 - **`today()`**：今日の日付を「2026/12/6」の形の文字列で返す．ゲームと筋トレの「今日」の記録が今日のものかどうかを比べるのに使う．
 - **`nextId(list)`**：新しいIDとして「配列の中で最大のID ＋ 1」を返す．授業の例では「配列の長さ ＋ 1」だったが，削除のあとに追加するとIDが重複するため変更した．
 
@@ -289,7 +291,7 @@ URLの `:number` は配列の添字（0から始まる）であり，データ�
 #### 入力チェック
 新規登録と更新では，保存する前にサーバ側で入力をチェックする（`checkAnime`，`checkGame`，`checkTraining`）．
 ブラウザ側の `required` などは，curlなどのツールを使えば回避できるため，サーバ側でも確認している．
-問題があればエラーメッセージを配列に入れて返し，1つでもあれば保存せずにエラーページを表示する．
+問題があればエラーメッセージを配列に入れて返し，1つでもあれば保存せずに，フォーム（新規登録なら `〇〇_new.ejs`，更新なら `〇〇_edit.ejs`）をステータスコード400で表示し直す．このとき，フォームには送られてきた値（`req.body`）をそのまま渡すので，入力した内容が消えない．エラーメッセージは，テンプレートの上の方に `for...of` で並べて表示する．
 各項目の条件は，各システムの「データ構造」の表の「入力」の列の通りである．
 
 #### 授業で説明していない技術
@@ -332,7 +334,7 @@ URLの `:number` は配列の添字（0から始まる）であり，データ�
 | メソッド | リソース名 | 表示・リダイレクト先 |
 | --- | --- | --- |
 | GET | `/anime` | `views/report/anime.ejs` |
-| GET | `/anime/create` | `/public/report/anime_new.html` |
+| GET | `/anime/create` | `views/report/anime_new.ejs` |
 | POST | `/anime` | `/anime` |
 | GET | `/anime/:number` | `views/report/anime_detail.ejs` |
 | GET | `/anime/edit/:number` | `views/report/anime_edit.ejs` |
@@ -386,7 +388,7 @@ URLの `:number` は配列の添字（0から始まる）であり，データ�
 | メソッド | リソース名 | 表示・リダイレクト先 |
 | --- | --- | --- |
 | GET | `/game` | `views/report/game.ejs` |
-| GET | `/game/create` | `/public/report/game_new.html` |
+| GET | `/game/create` | `views/report/game_new.ejs` |
 | POST | `/game` | `/game` |
 | GET | `/game/:number` | `views/report/game_detail.ejs` |
 | GET | `/game/edit/:number` | `views/report/game_edit.ejs` |
@@ -439,7 +441,7 @@ URLの `:number` は配列の添字（0から始まる）であり，データ�
 | メソッド | リソース名 | 表示・リダイレクト先 |
 | --- | --- | --- |
 | GET | `/training` | `views/report/training.ejs` |
-| GET | `/training/create` | `/public/report/training_new.html` |
+| GET | `/training/create` | `views/report/training_new.ejs` |
 | POST | `/training` | `/training` |
 | GET | `/training/:number` | `views/report/training_detail.ejs` |
 | GET | `/training/edit/:number` | `views/report/training_edit.ejs` |
