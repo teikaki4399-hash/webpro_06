@@ -15,7 +15,9 @@
     <tr><th>ID</th><th>作品名</th><th>見たところ</th><th>更新</th><th></th></tr>
       <% let number = 0 %>
       <% for( let row of data ) { %>
-        <tr><td><%= row.id %></td><td><a href="/anime/<%= number %>"><%= row.title %></a></td><td>
+        <% let left = row.episodes - row.watchedEp %>
+        <% if( row.watchedMin > 0 ) { left = left + 1 } %>
+        <tr<% if( left <= 0 ) { %> class="done"<% } %>><td><%= row.id %></td><td><a href="/anime/<%= number %>"><%= row.title %></a></td><td>
           <% if( row.watchedEp === 0 && row.watchedMin === 0 ) { %>
             まだ見ていない
           <% } else if( row.watchedEp >= row.episodes && row.watchedMin === 0 ) { %>
@@ -25,8 +27,6 @@
           <% } else { %>
             第<%= row.watchedEp %>話の<%= row.watchedMin %>分まで
           <% } %>
-          <% let left = row.episodes - row.watchedEp %>
-          <% if( row.watchedMin > 0 ) { left = left + 1 } %>
           <% if( left > 0 ) { %>（あと<%= left %>話）<% } %>
         </td><td><% if( row.airing ) { %>毎週<%= row.weekday %>曜 <%= row.time %><% let d = daysUntil( row.weekday ) %><% if( d === 0 ) { %>（今日）<% } else if( d === 1 ) { %>（明日）<% } else { %>（あと<%= d %>日）<% } %><% } else { %>―<% } %></td>
         <td><% if( left > 0 ) { %><form action="/anime/watched/<%= number %>" method="POST" class="quick"><input type="submit" value="1話見た"></form><% } %></td></tr>

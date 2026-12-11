@@ -139,3 +139,20 @@ p.message {
     min-width: 0;
   }
 }
+
+/* 終わったもの（全話見た・デイリー済み・今日やった）の行は薄く表示する */
+tr.done td {
+  color: #999;
+}
+tr.done td a {
+  color: #8aa6c1;
+}
+
+/* ボタンを横に並べる */
+td.buttons {
+  white-space: nowrap;
+}
+td.buttons form.quick {
+  display: inline-block;
+  margin-right: 4px;
+}
