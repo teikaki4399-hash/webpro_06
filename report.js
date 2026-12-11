@@ -16,21 +16,22 @@ app.get("/", (req, res) => {
   const todayWeek = WEEK[ new Date().getDay() ];   // 今日の曜日
 
   // 今日更新される新番
+  // 一覧の何番目か（number）も一緒に入れておき，詳細へのリンクやボタンに使う
   const airingToday = [];
-  for( let row of anime ) {
-    if( row.airing && row.weekday === todayWeek ) airingToday.push( row );
+  for( let i = 0; i < anime.length; i++ ) {
+    if( anime[i].airing && anime[i].weekday === todayWeek ) airingToday.push( { number: i, row: anime[i] } );
   }
   // デイリーがまだのゲーム
   const dailyLeft = [];
-  for( let row of game ) {
-    if( !row.daily ) dailyLeft.push( row );
+  for( let i = 0; i < game.length; i++ ) {
+    if( !game[i].daily ) dailyLeft.push( { number: i, row: game[i] } );
   }
   // 今日まだやっていない筋トレ
   const trainingLeft = [];
-  for( let row of training ) {
-    if( !row.doneToday ) trainingLeft.push( row );
+  for( let i = 0; i < training.length; i++ ) {
+    if( !training[i].doneToday ) trainingLeft.push( { number: i, row: training[i] } );
   }
-  res.render('report/index', { todayWeek: todayWeek, airingToday: airingToday, dailyLeft: dailyLeft, trainingLeft: trainingLeft });
+  res.render('report/index', { todayWeek: todayWeek, airingToday: airingToday, dailyLeft: dailyLeft, trainingLeft: trainingLeft, msg: messageOf( req.query.msg ) });
 });
 
 // ---- 共通 ----
@@ -89,6 +90,12 @@ function messageOf( code ) {
   if( code === "daily" ) return "デイリーを済みにしました．";
   if( code === "done" ) return "今日やったにしました．";
   return "";
+}
+
+// ワンタッチボタンのあとの戻り先（トップページから押したときはトップに戻る）
+function backTo( req, list ) {
+  if( req.query.from === "top" ) return "/";
+  return list;
 }
 
 // 曜日（日〜土）
@@ -165,7 +172,10 @@ function checkAnime( data ) {
 // 一覧
 app.get("/anime", (req, res) => {
   // 本来ならここにDBとのやり取りが入る
-  res.render('report/anime', { data: anime, msg: messageOf( req.query.msg ), daysUntil: daysUntil });
+  // 絞り込み（?show=watching：見ている途中，?show=finished：見終わった）
+  let show = req.query.show;
+  if( show !== "watching" && show !== "finished" ) show = "all";
+  res.render('report/anime', { data: anime, show: show, msg: messageOf( req.query.msg ), daysUntil: daysUntil });
 });
 
 // 新規登録フォーム（/:number より前に書く）
@@ -346,9 +356,9 @@ app.post("/game/play/:number", (req, res) => {
 app.post("/game/daily/:number", (req, res) => {
   resetGameIfNewDay();
   const number = Number( req.params.number );
-  if( !isValidNumber( game, number ) ) return res.redirect('/game');
+  if( !isValidNumber( game, number ) ) return res.redirect( backTo( req, '/game' ) );
   game[ number ].daily = true;
-  res.redirect('/game?msg=daily');
+  res.redirect( backTo( req, '/game' ) + '?msg=daily' );
 });
 
 // 新規登録
@@ -475,9 +485,9 @@ app.post("/training/delete/:number", (req, res) => {
 app.post("/training/done/:number", (req, res) => {
   resetTrainingIfNewDay();
   const number = Number( req.params.number );
-  if( !isValidNumber( training, number ) ) return res.redirect('/training');
+  if( !isValidNumber( training, number ) ) return res.redirect( backTo( req, '/training' ) );
   training[ number ].doneToday = true;
-  res.redirect('/training?msg=done');
+  res.redirect( backTo( req, '/training' ) + '?msg=done' );
 });
 
 // 新規登録

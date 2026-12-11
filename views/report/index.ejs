@@ -8,6 +8,9 @@
 </head>
 <body>
   <h2>記録管理システム</h2>
+  <% if( msg !== "" ) { %>
+    <p class="message"><%= msg %></p>
+  <% } %>
   <ul>
     <li><a href="/anime">アニメ視聴記録管理システム</a></li>
     <li><a href="/game">ゲームプレイ記録管理システム</a></li>
@@ -21,8 +24,8 @@
       <p>今日はありません．</p>
     <% } else { %>
       <ul>
-        <% for( let row of airingToday ) { %>
-          <li><%= row.time %>　<%= row.title %></li>
+        <% for( let item of airingToday ) { %>
+          <li><%= item.row.time %>　<a href="/anime/<%= item.number %>"><%= item.row.title %></a></li>
         <% } %>
       </ul>
     <% } %>
@@ -32,8 +35,11 @@
       <p>全部終わりました．</p>
     <% } else { %>
       <ul>
-        <% for( let row of dailyLeft ) { %>
-          <li><%= row.title %></li>
+        <% for( let item of dailyLeft ) { %>
+          <li>
+            <a href="/game/<%= item.number %>"><%= item.row.title %></a>
+            <form action="/game/daily/<%= item.number %>?from=top" method="POST" class="quick inline"><input type="submit" value="デイリー済み"></form>
+          </li>
         <% } %>
       </ul>
     <% } %>
@@ -43,8 +49,11 @@
       <p>全部やりました．おつかれさまです．</p>
     <% } else { %>
       <ul>
-        <% for( let row of trainingLeft ) { %>
-          <li><%= row.name %>（<%= row.weight %> kg × <%= row.reps %>回 × <%= row.sets %>セット）</li>
+        <% for( let item of trainingLeft ) { %>
+          <li>
+            <a href="/training/<%= item.number %>"><%= item.row.name %></a>（<%= item.row.weight %> kg × <%= item.row.reps %>回 × <%= item.row.sets %>セット）
+            <form action="/training/done/<%= item.number %>?from=top" method="POST" class="quick inline"><input type="submit" value="今日やった"></form>
+          </li>
         <% } %>
       </ul>
     <% } %>
