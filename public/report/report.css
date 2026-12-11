@@ -106,3 +106,36 @@ div.summary {
 th, form.quick input[type="submit"] {
   white-space: nowrap;
 }
+
+/* 操作のあとのメッセージ */
+p.message {
+  background: #e8f5e9;
+  border-left: 4px solid #2e8b57;
+  padding: 6px 10px;
+}
+
+/* スマホなど画面がせまいとき */
+@media (max-width: 600px) {
+  body {
+    margin: 12px auto;
+  }
+  th, td {
+    padding: 4px 6px;
+    font-size: 0.9em;
+  }
+  /* 表が横にはみ出すときは横にスクロールできるようにする */
+  table {
+    display: block;
+    overflow-x: auto;
+  }
+  /* 表の中の文字は折り返さず，横にスクロールして見る */
+  td {
+    white-space: nowrap;
+  }
+  input[type="text"], input[type="number"] {
+    width: 100%;
+  }
+  label {
+    min-width: 0;
+  }
+}
