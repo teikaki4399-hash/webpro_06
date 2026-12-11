@@ -10,7 +10,7 @@ digraph transition {
   top    [label="トップページ\nGET /"];
   list   [label="一覧\nGET /〇〇"];
   detail [label="詳細\nGET /〇〇/:number"];
-  newf   [label="新規登録フォーム\nGET /〇〇/create\n→ /public/report/〇〇_new.html"];
+  newf   [label="新規登録フォーム\nGET /〇〇/create"];
   edit   [label="編集フォーム\nGET /〇〇/edit/:number"];
   delconf [label="削除の確認\nGET /〇〇/delete/:number"];
 
@@ -28,10 +28,12 @@ digraph transition {
   newf   -> create [label="登録"];
   newf   -> list   [label="一覧に戻る"];
   create -> list   [label="リダイレクト", style=dashed];
+  create -> newf   [label="入力に誤り\n（入力を残して表示）", style=dotted, color="#c0392b", fontcolor="#c0392b"];
   detail -> edit   [label="編集"];
   edit   -> update [label="更新"];
   edit   -> list   [label="一覧に戻る"];
   update -> list   [label="リダイレクト", style=dashed];
+  update -> edit   [label="入力に誤り\n（入力を残して表示）", style=dotted, color="#c0392b", fontcolor="#c0392b"];
   detail -> delconf [label="削除"];
   delconf -> delete [label="削除する"];
   delconf -> detail [label="やめる"];
