@@ -9,9 +9,29 @@ app.use("/public", express.static(__dirname + "/public"));
 // req.body を使うため
 app.use(express.urlencoded({ extended: true }));
 
-// トップページ
+// トップページ（今日のまとめも表示する）
 app.get("/", (req, res) => {
-  res.render('report/index');
+  resetGameIfNewDay();
+  resetTrainingIfNewDay();
+  const week = ["日", "月", "火", "水", "木", "金", "土"];
+  const todayWeek = week[ new Date().getDay() ];   // 今日の曜日
+
+  // 今日更新される新番
+  const airingToday = [];
+  for( let row of anime ) {
+    if( row.airing && row.weekday === todayWeek ) airingToday.push( row );
+  }
+  // デイリーがまだのゲーム
+  const dailyLeft = [];
+  for( let row of game ) {
+    if( !row.daily ) dailyLeft.push( row );
+  }
+  // 今日まだやっていない筋トレ
+  const trainingLeft = [];
+  for( let row of training ) {
+    if( !row.doneToday ) trainingLeft.push( row );
+  }
+  res.render('report/index', { todayWeek: todayWeek, airingToday: airingToday, dailyLeft: dailyLeft, trainingLeft: trainingLeft });
 });
 
 // ---- 共通 ----
@@ -152,6 +172,21 @@ app.post("/anime/delete/:number", (req, res) => {
   res.redirect('/anime');
 });
 
+// 1話見た（一覧のボタン）
+app.post("/anime/watched/:number", (req, res) => {
+  const number = Number( req.params.number );
+  if( isValidNumber( anime, number ) ) {
+    const row = anime[ number ];
+    if( row.watchedMin > 0 ) {
+      // 途中まで見ていた話を見終わった
+      row.watchedMin = 0;
+    } else if( row.watchedEp < row.episodes ) {
+      row.watchedEp = row.watchedEp + 1;
+    }
+  }
+  res.redirect('/anime');
+});
+
 // 新規登録
 app.post("/anime", (req, res) => {
   const newdata = animeFromBody( req.body );
@@ -265,6 +300,16 @@ app.post("/game/delete/:number", (req, res) => {
   const number = Number( req.params.number );
   if( isValidNumber( game, number ) ) {
     game.splice( number, 1 );
+  }
+  res.redirect('/game');
+});
+
+// デイリー済みにする（一覧のボタン）
+app.post("/game/daily/:number", (req, res) => {
+  resetGameIfNewDay();
+  const number = Number( req.params.number );
+  if( isValidNumber( game, number ) ) {
+    game[ number ].daily = true;
   }
   res.redirect('/game');
 });
@@ -386,6 +431,16 @@ app.post("/training/delete/:number", (req, res) => {
   const number = Number( req.params.number );
   if( isValidNumber( training, number ) ) {
     training.splice( number, 1 );
+  }
+  res.redirect('/training');
+});
+
+// 今日やった（一覧のボタン）
+app.post("/training/done/:number", (req, res) => {
+  resetTrainingIfNewDay();
+  const number = Number( req.params.number );
+  if( isValidNumber( training, number ) ) {
+    training[ number ].doneToday = true;
   }
   res.redirect('/training');
 });

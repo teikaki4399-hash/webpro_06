@@ -8,7 +8,7 @@
 <body>
   <h2>アニメ一覧</h2>
   <table>
-    <tr><th>ID</th><th>作品名</th><th>見たところ</th><th>更新</th></tr>
+    <tr><th>ID</th><th>作品名</th><th>見たところ</th><th>更新</th><th></th></tr>
       <% let number = 0 %>
       <% for( let row of data ) { %>
         <tr><td><%= row.id %></td><td><a href="/anime/<%= number %>"><%= row.title %></a></td><td>
@@ -21,7 +21,11 @@
           <% } else { %>
             第<%= row.watchedEp %>話の<%= row.watchedMin %>分まで
           <% } %>
-        </td><td><% if( row.airing ) { %>毎週<%= row.weekday %>曜 <%= row.time %><% } else { %>―<% } %></td></tr>
+          <% let left = row.episodes - row.watchedEp %>
+          <% if( row.watchedMin > 0 ) { left = left + 1 } %>
+          <% if( left > 0 ) { %>（あと<%= left %>話）<% } %>
+        </td><td><% if( row.airing ) { %>毎週<%= row.weekday %>曜 <%= row.time %><% } else { %>―<% } %></td>
+        <td><% if( left > 0 ) { %><form action="/anime/watched/<%= number %>" method="POST" class="quick"><input type="submit" value="1話見た"></form><% } %></td></tr>
         <% number += 1 %>
       <% } %>
   </table>
