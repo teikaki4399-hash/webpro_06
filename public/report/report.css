@@ -132,6 +132,11 @@ p.message {
   td {
     white-space: nowrap;
   }
+  /* 名前は長いことがあるので折り返す（ボタンが画面の外に出ないように） */
+  td.name {
+    white-space: normal;
+    min-width: 7em;
+  }
   input[type="text"], input[type="number"] {
     width: 100%;
   }
