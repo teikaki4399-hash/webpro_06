@@ -61,6 +61,11 @@ function toNumber( value ) {
   return Number( value );
 }
 
+// 空欄か（送られてこなかったときも空欄とする）
+function isEmpty( value ) {
+  return value === undefined || value === "";
+}
+
 // 入力チェック用（整数で min〜max か）
 function isIntInRange( value, min, max ) {
   return value >= min && value <= max && Math.floor( value ) === value;
@@ -155,18 +160,23 @@ function animeFromBody( body ) {
 }
 
 // 入力チェック
-function checkAnime( data ) {
+function checkAnime( data, body, bad ) {
   const errors = [];
-  if( data.title === "" ) errors.push("作品名を入力してください．");
-  if( !isIntInRange( data.year, 1900, 2100 ) ) errors.push("放送開始年は1900〜2100の整数で入力してください．");
-  if( data.studio === "" ) errors.push("制作会社を入力してください．");
-  if( !isIntInRange( data.episodes, 1, 10000 ) ) errors.push("話数は1〜10000の整数で入力してください．");
-  if( !isIntInRange( data.rating, 1, 5 ) ) errors.push("評価は1〜5の整数で入力してください．");
-  if( !isIntInRange( data.watchedEp, 0, data.episodes ) ) errors.push("見た話数は0〜全話数の整数で入力してください．");
-  if( !isIntInRange( data.watchedMin, 0, 180 ) ) errors.push("何分まで見たかは0〜180の整数で入力してください．");
+  if( data.title === "" ) { errors.push("作品名を入力してください．"); bad.title = true; }
+  if( isEmpty( body.year ) ) { errors.push("放送開始年を入力してください．"); bad.year = true; }
+  else if( !isIntInRange( data.year, 1900, 2100 ) ) { errors.push("放送開始年は1900〜2100の整数で入力してください．"); bad.year = true; }
+  if( data.studio === "" ) { errors.push("制作会社を入力してください．"); bad.studio = true; }
+  if( isEmpty( body.episodes ) ) { errors.push("話数を入力してください．"); bad.episodes = true; }
+  else if( !isIntInRange( data.episodes, 1, 10000 ) ) { errors.push("話数は1〜10000の整数で入力してください．"); bad.episodes = true; }
+  if( isEmpty( body.rating ) ) { errors.push("評価を入力してください．"); bad.rating = true; }
+  else if( !isIntInRange( data.rating, 1, 5 ) ) { errors.push("評価は1〜5の整数で入力してください．"); bad.rating = true; }
+  if( isEmpty( body.watchedEp ) ) { errors.push("見た話数を入力してください．"); bad.watchedEp = true; }
+  else if( !isIntInRange( data.watchedEp, 0, data.episodes ) ) { errors.push("見た話数は0〜全話数の整数で入力してください．"); bad.watchedEp = true; }
+  if( isEmpty( body.watchedMin ) ) { errors.push("何分まで見たかを入力してください．"); bad.watchedMin = true; }
+  else if( !isIntInRange( data.watchedMin, 0, 180 ) ) { errors.push("何分まで見たかは0〜180の整数で入力してください．"); bad.watchedMin = true; }
   if( data.airing ) {
-    if( !inList( WEEKDAYS, data.weekday ) ) errors.push("放送中の作品は，更新される曜日を選んでください．");
-    if( data.time.length !== 5 || data.time[2] !== ":" ) errors.push("放送中の作品は，更新される時刻を「23:00」の形で入力してください．");
+    if( !inList( WEEKDAYS, data.weekday ) ) { errors.push("放送中の作品は，更新される曜日を選んでください．"); bad.weekday = true; }
+    if( data.time.length !== 5 || data.time[2] !== ":" ) { errors.push("放送中の作品は，更新される時刻を「23:00」の形で入力してください．"); bad.time = true; }
   }
   return errors;
 }
@@ -182,7 +192,7 @@ app.get("/anime", (req, res) => {
 
 // 新規登録フォーム（/:number より前に書く）
 app.get("/anime/create", (req, res) => {
-  res.render('report/anime_new', { data: { watchedEp: 0, watchedMin: 0 }, errors: [] });
+  res.render('report/anime_new', { data: { watchedEp: 0, watchedMin: 0 }, errors: [], bad: {} });
 });
 
 // 詳細
@@ -228,8 +238,9 @@ app.post("/anime/watched/:number", (req, res) => {
 // 新規登録
 app.post("/anime", (req, res) => {
   const newdata = animeFromBody( req.body );
-  const errors = checkAnime( newdata );
-  if( errors.length > 0 ) return res.status(400).render('report/anime_new', { data: req.body, errors: errors });
+  const bad = {};   // 間違っている項目に印をつける
+  const errors = checkAnime( newdata, req.body, bad );
+  if( errors.length > 0 ) return res.status(400).render('report/anime_new', { data: req.body, errors: errors, bad: bad });
   newdata.id = nextId( anime );
   anime.push( newdata );
   res.redirect('/anime?msg=add');
@@ -239,7 +250,7 @@ app.post("/anime", (req, res) => {
 app.get("/anime/edit/:number", (req, res) => {
   const number = Number( req.params.number );
   if( !isValidNumber( anime, number ) ) return res.redirect('/anime');
-  res.render('report/anime_edit', { number: number, name: anime[ number ].title, data: anime[ number ], errors: [] });
+  res.render('report/anime_edit', { number: number, name: anime[ number ].title, data: anime[ number ], errors: [], bad: {} });
 });
 
 // 更新（IDはそのまま）
@@ -247,11 +258,12 @@ app.post("/anime/update/:number", (req, res) => {
   const number = Number( req.params.number );
   if( !isValidNumber( anime, number ) ) return res.redirect('/anime');
   const newdata = animeFromBody( req.body );
-  const errors = checkAnime( newdata );
+  const bad = {};   // 間違っている項目に印をつける
+  const errors = checkAnime( newdata, req.body, bad );
   if( errors.length > 0 ) {
     const input = req.body;   // 入力した値をそのままフォームに戻す
     input.id = anime[ number ].id;
-    return res.status(400).render('report/anime_edit', { number: number, name: anime[ number ].title, data: input, errors: errors });
+    return res.status(400).render('report/anime_edit', { number: number, name: anime[ number ].title, data: input, errors: errors, bad: bad });
   }
   newdata.id = anime[ number ].id;
   anime[ number ] = newdata;
@@ -295,14 +307,16 @@ function gameFromBody( body ) {
 }
 
 // 入力チェック
-function checkGame( data ) {
+function checkGame( data, body, bad ) {
   const errors = [];
-  if( data.title === "" ) errors.push("タイトルを入力してください．");
-  if( data.genre === "" ) errors.push("ジャンルを入力してください．");
-  if( data.platform === "" ) errors.push("対応機種を入力してください．");
-  if( !isNumberInRange( data.hours, 0, 100000 ) ) errors.push("プレイ時間は0〜100000の数で入力してください．");
-  if( !isIntInRange( data.todayMin, 0, 1440 ) ) errors.push("今日遊んだ時間は0〜1440（分）の整数で入力してください．");
-  if( data.memo.length > 100 ) errors.push("今日やったことは100文字以内で入力してください．");
+  if( data.title === "" ) { errors.push("タイトルを入力してください．"); bad.title = true; }
+  if( data.genre === "" ) { errors.push("ジャンルを入力してください．"); bad.genre = true; }
+  if( data.platform === "" ) { errors.push("対応機種を入力してください．"); bad.platform = true; }
+  if( isEmpty( body.hours ) ) { errors.push("プレイ時間を入力してください．"); bad.hours = true; }
+  else if( !isNumberInRange( data.hours, 0, 100000 ) ) { errors.push("プレイ時間は0〜100000の数で入力してください．"); bad.hours = true; }
+  if( isEmpty( body.todayMin ) ) { errors.push("今日遊んだ時間を入力してください．"); bad.todayMin = true; }
+  else if( !isIntInRange( data.todayMin, 0, 1440 ) ) { errors.push("今日遊んだ時間は0〜1440（分）の整数で入力してください．"); bad.todayMin = true; }
+  if( data.memo.length > 100 ) { errors.push("今日やったことは100文字以内で入力してください．"); bad.memo = true; }
   return errors;
 }
 
@@ -315,7 +329,7 @@ app.get("/game", (req, res) => {
 
 // 新規登録フォーム（/:number より前に書く）
 app.get("/game/create", (req, res) => {
-  res.render('report/game_new', { data: { todayMin: 0 }, errors: [] });
+  res.render('report/game_new', { data: { todayMin: 0 }, errors: [], bad: {} });
 });
 
 // 詳細
@@ -366,8 +380,9 @@ app.post("/game/daily/:number", (req, res) => {
 // 新規登録
 app.post("/game", (req, res) => {
   const newdata = gameFromBody( req.body );
-  const errors = checkGame( newdata );
-  if( errors.length > 0 ) return res.status(400).render('report/game_new', { data: req.body, errors: errors });
+  const bad = {};   // 間違っている項目に印をつける
+  const errors = checkGame( newdata, req.body, bad );
+  if( errors.length > 0 ) return res.status(400).render('report/game_new', { data: req.body, errors: errors, bad: bad });
   newdata.id = nextId( game );
   game.push( newdata );
   res.redirect('/game?msg=add');
@@ -378,7 +393,7 @@ app.get("/game/edit/:number", (req, res) => {
   resetGameIfNewDay();
   const number = Number( req.params.number );
   if( !isValidNumber( game, number ) ) return res.redirect('/game');
-  res.render('report/game_edit', { number: number, name: game[ number ].title, data: game[ number ], errors: [] });
+  res.render('report/game_edit', { number: number, name: game[ number ].title, data: game[ number ], errors: [], bad: {} });
 });
 
 // 更新（IDはそのまま）
@@ -386,11 +401,12 @@ app.post("/game/update/:number", (req, res) => {
   const number = Number( req.params.number );
   if( !isValidNumber( game, number ) ) return res.redirect('/game');
   const newdata = gameFromBody( req.body );
-  const errors = checkGame( newdata );
+  const bad = {};   // 間違っている項目に印をつける
+  const errors = checkGame( newdata, req.body, bad );
   if( errors.length > 0 ) {
     const input = req.body;   // 入力した値をそのままフォームに戻す
     input.id = game[ number ].id;
-    return res.status(400).render('report/game_edit', { number: number, name: game[ number ].title, data: input, errors: errors });
+    return res.status(400).render('report/game_edit', { number: number, name: game[ number ].title, data: input, errors: errors, bad: bad });
   }
   newdata.id = game[ number ].id;
   game[ number ] = newdata;
@@ -436,15 +452,18 @@ function trainingFromBody( body ) {
 }
 
 // 入力チェック
-function checkTraining( data ) {
+function checkTraining( data, body, bad ) {
   const errors = [];
-  if( data.name === "" ) errors.push("種目名を入力してください．");
-  if( data.part === "" ) errors.push("鍛える部位を入力してください．");
-  if( !isNumberInRange( data.weight, 0, 1000 ) ) errors.push("重量は0〜1000の数で入力してください．");
-  if( !isIntInRange( data.reps, 1, 1000 ) ) errors.push("回数は1〜1000の整数で入力してください．");
-  if( !isIntInRange( data.sets, 1, 100 ) ) errors.push("セット数は1〜100の整数で入力してください．");
-  if( !inList( CONDITIONS, data.condition ) ) errors.push("調子を選んでください．");
-  if( !inList( NEXT_PLANS, data.next ) ) errors.push("次回の予定を選んでください．");
+  if( data.name === "" ) { errors.push("種目名を入力してください．"); bad.name = true; }
+  if( data.part === "" ) { errors.push("鍛える部位を入力してください．"); bad.part = true; }
+  if( isEmpty( body.weight ) ) { errors.push("重量を入力してください．"); bad.weight = true; }
+  else if( !isNumberInRange( data.weight, 0, 1000 ) ) { errors.push("重量は0〜1000の数で入力してください．"); bad.weight = true; }
+  if( isEmpty( body.reps ) ) { errors.push("回数を入力してください．"); bad.reps = true; }
+  else if( !isIntInRange( data.reps, 1, 1000 ) ) { errors.push("回数は1〜1000の整数で入力してください．"); bad.reps = true; }
+  if( isEmpty( body.sets ) ) { errors.push("セット数を入力してください．"); bad.sets = true; }
+  else if( !isIntInRange( data.sets, 1, 100 ) ) { errors.push("セット数は1〜100の整数で入力してください．"); bad.sets = true; }
+  if( !inList( CONDITIONS, data.condition ) ) { errors.push("調子を選んでください．"); bad.condition = true; }
+  if( !inList( NEXT_PLANS, data.next ) ) { errors.push("次回の予定を選んでください．"); bad.next = true; }
   return errors;
 }
 
@@ -457,7 +476,7 @@ app.get("/training", (req, res) => {
 
 // 新規登録フォーム（/:number より前に書く）
 app.get("/training/create", (req, res) => {
-  res.render('report/training_new', { data: {}, errors: [] });
+  res.render('report/training_new', { data: {}, errors: [], bad: {} });
 });
 
 // 詳細
@@ -495,8 +514,9 @@ app.post("/training/done/:number", (req, res) => {
 // 新規登録
 app.post("/training", (req, res) => {
   const newdata = trainingFromBody( req.body );
-  const errors = checkTraining( newdata );
-  if( errors.length > 0 ) return res.status(400).render('report/training_new', { data: req.body, errors: errors });
+  const bad = {};   // 間違っている項目に印をつける
+  const errors = checkTraining( newdata, req.body, bad );
+  if( errors.length > 0 ) return res.status(400).render('report/training_new', { data: req.body, errors: errors, bad: bad });
   newdata.id = nextId( training );
   training.push( newdata );
   res.redirect('/training?msg=add');
@@ -507,7 +527,7 @@ app.get("/training/edit/:number", (req, res) => {
   resetTrainingIfNewDay();
   const number = Number( req.params.number );
   if( !isValidNumber( training, number ) ) return res.redirect('/training');
-  res.render('report/training_edit', { number: number, name: training[ number ].name, data: training[ number ], errors: [] });
+  res.render('report/training_edit', { number: number, name: training[ number ].name, data: training[ number ], errors: [], bad: {} });
 });
 
 // 更新（IDはそのまま）
@@ -515,11 +535,12 @@ app.post("/training/update/:number", (req, res) => {
   const number = Number( req.params.number );
   if( !isValidNumber( training, number ) ) return res.redirect('/training');
   const newdata = trainingFromBody( req.body );
-  const errors = checkTraining( newdata );
+  const bad = {};   // 間違っている項目に印をつける
+  const errors = checkTraining( newdata, req.body, bad );
   if( errors.length > 0 ) {
     const input = req.body;   // 入力した値をそのままフォームに戻す
     input.id = training[ number ].id;
-    return res.status(400).render('report/training_edit', { number: number, name: training[ number ].name, data: input, errors: errors });
+    return res.status(400).render('report/training_edit', { number: number, name: training[ number ].name, data: input, errors: errors, bad: bad });
   }
   newdata.id = training[ number ].id;
   training[ number ] = newdata;

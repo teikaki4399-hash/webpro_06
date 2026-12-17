@@ -18,27 +18,27 @@
   <% } %>
   <form action="/anime" method="POST">
       <p><label for="title">作品名</label>
-      <input type="text" name="title" id="title" value="<%= data.title %>" required></p>
+      <input type="text" <% if( bad.title ) { %>class="error" <% } %>name="title" id="title" value="<%= data.title %>" required></p>
       <p><label for="year">放送開始年</label>
-      <input type="number" name="year" id="year" value="<%= data.year %>" min="1900" max="2100" required></p>
+      <input type="number" <% if( bad.year ) { %>class="error" <% } %>name="year" id="year" value="<%= data.year %>" min="1900" max="2100" required></p>
       <p><label for="studio">制作会社</label>
-      <input type="text" name="studio" id="studio" value="<%= data.studio %>" required></p>
+      <input type="text" <% if( bad.studio ) { %>class="error" <% } %>name="studio" id="studio" value="<%= data.studio %>" required></p>
       <p><label for="episodes">話数</label>
-      <input type="number" name="episodes" id="episodes" value="<%= data.episodes %>" min="1" max="10000" required></p>
+      <input type="number" <% if( bad.episodes ) { %>class="error" <% } %>name="episodes" id="episodes" value="<%= data.episodes %>" min="1" max="10000" required></p>
       <p><label for="rating">評価（1〜5）</label>
-      <input type="number" name="rating" id="rating" value="<%= data.rating %>" min="1" max="5" required></p>
+      <input type="number" <% if( bad.rating ) { %>class="error" <% } %>name="rating" id="rating" value="<%= data.rating %>" min="1" max="5" required></p>
 
       <p><label for="watchedEp">見た話数（第何話まで）</label>
-      <input type="number" name="watchedEp" id="watchedEp" value="<%= data.watchedEp %>" min="0" max="10000" required></p>
+      <input type="number" <% if( bad.watchedEp ) { %>class="error" <% } %>name="watchedEp" id="watchedEp" value="<%= data.watchedEp %>" min="0" max="10000" required></p>
 
       <p><label for="watchedMin">その話の何分まで</label>
-      <input type="number" name="watchedMin" id="watchedMin" value="<%= data.watchedMin %>" min="0" max="180" required>（見終わったら0）</p>
+      <input type="number" <% if( bad.watchedMin ) { %>class="error" <% } %>name="watchedMin" id="watchedMin" value="<%= data.watchedMin %>" min="0" max="180" required>（見終わったら0）</p>
 
       <p><input type="checkbox" name="airing" id="airing" <% if( data.airing ) { %>checked<% } %>>
       <label for="airing">放送中（新番）</label></p>
 
       <p><label for="weekday">更新される曜日</label>
-      <select name="weekday" id="weekday">
+      <select <% if( bad.weekday ) { %>class="error" <% } %>name="weekday" id="weekday">
         <option value="">（放送中のときに選ぶ）</option>
         <option value="月"<% if( data.weekday === "月" ) { %> selected<% } %>>月</option>
         <option value="火"<% if( data.weekday === "火" ) { %> selected<% } %>>火</option>
@@ -50,7 +50,7 @@
       </select></p>
 
       <p><label for="time">更新される時刻</label>
-      <input type="time" name="time" id="time" value="<%= data.time %>"></p>
+      <input type="time" <% if( bad.time ) { %>class="error" <% } %>name="time" id="time" value="<%= data.time %>"></p>
       <input type="submit" value="登録">
   </form>
   <a href="/anime">アニメ一覧に戻る</a>

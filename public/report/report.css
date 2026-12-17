@@ -198,3 +198,9 @@ div.actions form.quick.inline {
   margin-left: 0;
   margin-right: 6px;
 }
+
+/* 入力に誤りがある欄 */
+input.error, select.error {
+  border: 2px solid #c0392b;
+  background: #fdecea;
+}
