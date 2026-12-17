@@ -143,6 +143,20 @@ p.message {
   label {
     min-width: 0;
   }
+  /* ボタンを指で押しやすい大きさにする */
+  input[type="submit"],
+  form.quick input[type="submit"] {
+    padding: 10px 14px;
+    font-size: 1em;
+  }
+  input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+  }
+  select, input[type="time"] {
+    font-size: 1em;
+    padding: 6px;
+  }
 }
 
 /* 終わったもの（全話見た・デイリー済み・今日やった）の行は薄く表示する */
