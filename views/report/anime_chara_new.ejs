@@ -1,0 +1,28 @@
+<!Doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>キャラクターを追加する</title>
+  <link rel="stylesheet" href="/public/report/report.css">
+</head>
+<body>
+  <h2><%= title %>のキャラクターを追加する</h2>
+  <% if( errors.length > 0 ) { %>
+    <p>入力に誤りがあります．直してからもう一度送ってください．</p>
+    <ul class="errors">
+      <% for( let message of errors ) { %>
+        <li><%= message %></li>
+      <% } %>
+    </ul>
+  <% } %>
+  <form action="/anime/chara/<%= number %>" method="POST">
+      <p><label for="name">キャラクター名</label>
+      <input type="text" <% if( bad.name ) { %>class="error" <% } %>name="name" id="name" value="<%= data.name %>" required></p>
+      <p><label for="cv">声優</label>
+      <input type="text" <% if( bad.cv ) { %>class="error" <% } %>name="cv" id="cv" value="<%= data.cv %>" required></p>
+      <input type="submit" value="追加">
+  </form>
+  <a href="/anime/<%= number %>">やめる（詳細に戻る）</a>
+</body>
+</html>

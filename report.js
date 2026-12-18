@@ -92,6 +92,7 @@ function messageOf( code ) {
   if( code === "add" ) return "登録しました．";
   if( code === "update" ) return "更新しました．";
   if( code === "delete" ) return "削除しました．";
+  if( code === "chara_add" ) return "キャラクターを追加しました．";
   if( code === "watched" ) return "1話進めました．";
   if( code === "finished" ) return "全話見終わりました．おつかれさまでした．";
   if( code === "play" ) return "30分を記録しました（プレイ時間の合計にも足しました）．";
@@ -276,6 +277,54 @@ app.get("/anime", (req, res) => {
 // 新規登録フォーム（/:number より前に書く）
 app.get("/anime/create", (req, res) => {
   res.render('report/anime_new', { data: { watchedEp: 0, watchedMin: 0 }, errors: [], bad: {} });
+});
+
+// キャラクターの入力チェック
+function checkChara( data, bad ) {
+  const errors = [];
+  if( data.name === "" ) {
+    errors.push("キャラクター名を入力してください．");
+    bad.name = true;
+  } else if( data.name.length > 100 ) {
+    errors.push("キャラクター名は100文字以内で入力してください．");
+    bad.name = true;
+  }
+  if( data.cv === "" ) {
+    errors.push("声優を入力してください．");
+    bad.cv = true;
+  } else if( data.cv.length > 100 ) {
+    errors.push("声優は100文字以内で入力してください．");
+    bad.cv = true;
+  }
+  return errors;
+}
+
+// キャラクターの追加フォーム
+app.get("/anime/chara/create/:number", (req, res) => {
+  const number = Number( req.params.number );
+  if( !isValidNumber( anime, number ) ) return res.redirect('/anime');
+  res.render('report/anime_chara_new', {
+    number: number, title: anime[ number ].title, data: {}, errors: [], bad: {}
+  });
+});
+
+// キャラクターの追加
+app.post("/anime/chara/:number", (req, res) => {
+  const number = Number( req.params.number );
+  if( !isValidNumber( anime, number ) ) return res.redirect('/anime');
+  const newdata = {
+    id: nextId( chara ), animeId: anime[ number ].id,
+    name: toText( req.body.name ), cv: toText( req.body.cv )
+  };
+  const bad = {};
+  const errors = checkChara( newdata, bad );
+  if( errors.length > 0 ) {
+    return res.status(400).render('report/anime_chara_new', {
+      number: number, title: anime[ number ].title, data: req.body, errors: errors, bad: bad
+    });
+  }
+  chara.push( newdata );
+  res.redirect('/anime/' + number + '?msg=chara_add');
 });
 
 // 声優ページ（そのキャラクターの声優が演じたキャラクターを，登録した全作品から集める）
