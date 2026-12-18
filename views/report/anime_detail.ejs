@@ -42,9 +42,9 @@
     <p>まだ登録されていません．</p>
   <% } else { %>
     <table>
-      <tr><th>キャラクター名</th><th>声優</th></tr>
+      <tr><th>キャラクター名</th><th>声優</th><th></th></tr>
       <% for( let item of charas ) { %>
-        <tr><td><%= item.row.name %></td><td><a href="/anime/voice/<%= item.number %>"><%= item.row.cv %></a></td></tr>
+        <tr><td><%= item.row.name %></td><td><a href="/anime/voice/<%= item.number %>"><%= item.row.cv %></a></td><td><a href="/anime/chara/delete/<%= item.number %>" class="delete">削除</a></td></tr>
       <% } %>
     </table>
   <% } %>

@@ -93,6 +93,7 @@ function messageOf( code ) {
   if( code === "update" ) return "更新しました．";
   if( code === "delete" ) return "削除しました．";
   if( code === "chara_add" ) return "キャラクターを追加しました．";
+  if( code === "chara_delete" ) return "キャラクターを削除しました．";
   if( code === "watched" ) return "1話進めました．";
   if( code === "finished" ) return "全話見終わりました．おつかれさまでした．";
   if( code === "play" ) return "30分を記録しました（プレイ時間の合計にも足しました）．";
@@ -325,6 +326,27 @@ app.post("/anime/chara/:number", (req, res) => {
   }
   chara.push( newdata );
   res.redirect('/anime/' + number + '?msg=chara_add');
+});
+
+// キャラクターの削除の確認
+app.get("/anime/chara/delete/:cnumber", (req, res) => {
+  const cnumber = Number( req.params.cnumber );
+  if( !isValidNumber( chara, cnumber ) ) return res.redirect('/anime');
+  res.render('report/delete', {
+    name: chara[ cnumber ].name, id: chara[ cnumber ].id, action: '/anime/chara/delete/' + cnumber,
+    cancel: '/anime/' + animeNumberOf( chara[ cnumber ].animeId )
+  });
+});
+
+// キャラクターの削除
+app.post("/anime/chara/delete/:cnumber", (req, res) => {
+  const cnumber = Number( req.params.cnumber );
+  if( !isValidNumber( chara, cnumber ) ) return res.redirect('/anime');
+  // 2回押されたときなどに別のキャラクターを消さないように，IDも同じか確かめる
+  if( Number( req.body.id ) !== chara[ cnumber ].id ) return res.redirect('/anime');
+  const n = animeNumberOf( chara[ cnumber ].animeId );
+  chara.splice( cnumber, 1 );
+  res.redirect('/anime/' + n + '?msg=chara_delete');
 });
 
 // 声優ページ（そのキャラクターの声優が演じたキャラクターを，登録した全作品から集める）
