@@ -390,6 +390,10 @@ app.post("/anime/delete/:number", (req, res) => {
   if( !isValidNumber( anime, number ) ) return res.redirect('/anime');
   // 2回押されたときなどに別のデータを消さないように，IDも同じか確かめる
   if( Number( req.body.id ) !== anime[ number ].id ) return res.redirect('/anime');
+  // その作品のキャラクターも消す（後ろから見ていくと，splice しても添字がずれない）
+  for( let i = chara.length - 1; i >= 0; i-- ) {
+    if( chara[i].animeId === anime[ number ].id ) chara.splice( i, 1 );
+  }
   anime.splice( number, 1 );
   res.redirect('/anime?msg=delete');
 });
