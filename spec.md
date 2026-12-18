@@ -287,7 +287,7 @@ node report.js
 | POST | `/game/daily/:number` | 今日のデイリーを済みにする |
 | POST | `/training/done/:number` | 今日やったにする |
 
-いずれも添字が正しくなければ何もせずに一覧に戻る．ワンタッチボタンは一覧のほかに，詳細ページ（4つとも）とトップページのまとめ（デイリー済み・今日やった）にも置いている．押した画面に戻れるように，詳細からは `?from=detail`，トップからは `?from=top` を付けて送り，`backTo(req, list, number)` 関数で戻り先（詳細なら `/〇〇/番号`，トップなら `/`，それ以外は一覧）を決める．メッセージは戻った先の画面の上に表示する．処理が終わったら，一覧に `?msg=watched`（`play`，`daily`，`done`）を付けてリダイレクトする．「1話見た」で最後の話まで見終わったときは `?msg=finished` にして，「全話見終わりました．」と表示する．
+いずれも添字が正しくなければ何もせずに一覧に戻る．ワンタッチボタンは一覧のほかに，詳細ページ（4つとも）とトップページのまとめ（デイリー済み・今日やった）にも置いている．押した画面に戻れるように，詳細からは `?from=detail`，トップからは `?from=top` を付けて送り，`backTo(req, list, number)` 関数で戻り先（詳細なら `/〇〇/番号`，トップなら `/`，それ以外は一覧）を決める．処理が終わったら，戻り先のURLに `?msg=watched`（`play`，`daily`，`done`）を付けてリダイレクトし，メッセージは戻った先の画面の上に表示する．「1話見た」で最後の話まで見終わったときは `?msg=finished` にして，「全話見終わりました．」と表示する．
 `+30分` でプレイ時間の合計（`hours`）に0.5を足すときは，小数の計算の誤差（例：0.1 + 0.2 が 0.30000000000000004 になる）が出ないように，`Math.floor( ( hours + 0.5 ) * 10 + 0.5 ) / 10` で0.1時間の単位にそろえている．今日遊んだ時間は1440分（24時間）を超えないようにしている．
 トップページ（`GET /`）では，今日の曜日を求め，今日更新される放送中のアニメ，デイリーがまだのゲーム，今日まだやっていない筋トレを `for` 文で集めて表示する．詳細へのリンクやボタンに使うため，何番目のデータか（添字）も一緒に `{ number: 添字, row: データ }` の形で入れている．
 
@@ -375,7 +375,7 @@ URLの `:number` は配列の添字（0から始まる）であり，データ�
 | POST | `/anime/update/:number` | `/anime` |
 | GET | `/anime/delete/:number` | `views/report/delete.ejs` |
 | POST | `/anime/delete/:number` | `/anime` |
-| POST | `/anime/watched/:number` | `/anime` |
+| POST | `/anime/watched/:number` | 押した画面（`/anime` または `/anime/:number`） |
 
 #### テンプレートに渡す値
 - 一覧：`data`（配列 `anime` 全体）
@@ -431,8 +431,8 @@ URLの `:number` は配列の添字（0から始まる）であり，データ�
 | POST | `/game/update/:number` | `/game` |
 | GET | `/game/delete/:number` | `views/report/delete.ejs` |
 | POST | `/game/delete/:number` | `/game` |
-| POST | `/game/play/:number` | `/game` |
-| POST | `/game/daily/:number` | `/game` |
+| POST | `/game/play/:number` | 押した画面（`/game` または `/game/:number`） |
+| POST | `/game/daily/:number` | 押した画面（`/game`，`/game/:number` または `/`） |
 
 #### テンプレートに渡す値
 - 一覧：`data`（配列 `game` 全体）
@@ -486,7 +486,7 @@ URLの `:number` は配列の添字（0から始まる）であり，データ�
 | POST | `/training/update/:number` | `/training` |
 | GET | `/training/delete/:number` | `views/report/delete.ejs` |
 | POST | `/training/delete/:number` | `/training` |
-| POST | `/training/done/:number` | `/training` |
+| POST | `/training/done/:number` | 押した画面（`/training`，`/training/:number` または `/`） |
 
 #### テンプレートに渡す値
 - 一覧：`data`（配列 `training` 全体）
