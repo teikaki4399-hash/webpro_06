@@ -44,7 +44,7 @@
     <table>
       <tr><th>キャラクター名</th><th>声優</th></tr>
       <% for( let item of charas ) { %>
-        <tr><td><%= item.row.name %></td><td><%= item.row.cv %></td></tr>
+        <tr><td><%= item.row.name %></td><td><a href="/anime/voice/<%= item.number %>"><%= item.row.cv %></a></td></tr>
       <% } %>
     </table>
   <% } %>

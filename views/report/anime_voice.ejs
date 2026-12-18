@@ -1,0 +1,23 @@
+<!Doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= cv %></title>
+  <link rel="stylesheet" href="/public/report/report.css">
+</head>
+<body>
+  <h2><%= cv %>さんが演じたキャラクター</h2>
+  <p>登録したアニメの中から探しています．</p>
+  <table>
+    <tr><th>作品名</th><th>キャラクター名</th></tr>
+    <% for( let item of list ) { %>
+      <tr><td><a href="/anime/<%= item.animeNumber %>"><%= item.title %></a></td><td><%= item.name %></td></tr>
+    <% } %>
+  </table>
+  <% if( from !== -1 ) { %>
+    <p><a href="/anime/<%= from %>">前の作品の詳細に戻る</a></p>
+  <% } %>
+  <a href="/anime">アニメ一覧に戻る</a>
+</body>
+</html>

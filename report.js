@@ -157,6 +157,14 @@ let chara = [
   { id:13, animeId:6, name:"シュタルク", cv:"小林千晃" },
 ];
 
+// IDから，その作品が anime の何番目かを探す（見つからなければ -1）
+function animeNumberOf( id ) {
+  for( let i = 0; i < anime.length; i++ ) {
+    if( anime[i].id === id ) return i;
+  }
+  return -1;
+}
+
 // その作品のキャラクターを集める（chara の添字も一緒に覚えておく）
 function charaOf( animeId ) {
   const result = [];
@@ -268,6 +276,21 @@ app.get("/anime", (req, res) => {
 // 新規登録フォーム（/:number より前に書く）
 app.get("/anime/create", (req, res) => {
   res.render('report/anime_new', { data: { watchedEp: 0, watchedMin: 0 }, errors: [], bad: {} });
+});
+
+// 声優ページ（そのキャラクターの声優が演じたキャラクターを，登録した全作品から集める）
+app.get("/anime/voice/:cnumber", (req, res) => {
+  const cnumber = Number( req.params.cnumber );
+  if( !isValidNumber( chara, cnumber ) ) return res.redirect('/anime');
+  const cv = chara[ cnumber ].cv;
+  const list = [];
+  for( let i = 0; i < chara.length; i++ ) {
+    if( chara[i].cv !== cv ) continue;
+    const n = animeNumberOf( chara[i].animeId );
+    if( n === -1 ) continue;
+    list.push( { animeNumber: n, title: anime[ n ].title, name: chara[i].name } );
+  }
+  res.render('report/anime_voice', { cv: cv, list: list, from: animeNumberOf( chara[ cnumber ].animeId ) });
 });
 
 // 詳細
