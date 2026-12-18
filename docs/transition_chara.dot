@@ -1,0 +1,35 @@
+// アニメ視聴記録管理システムだけにある，キャラクター・声優のページ遷移
+// 3システム共通の部分は transition.dot を参照
+digraph transition_chara {
+  graph [rankdir=LR, fontname="Noto Sans CJK JP", nodesep=0.5, ranksep=0.9, label="アニメのキャラクター・声優のページ遷移", labelloc=t, fontsize=16];
+  node  [fontname="Noto Sans CJK JP", fontsize=12];
+  edge  [fontname="Noto Sans CJK JP", fontsize=10];
+
+  // ページ（画面）
+  node [shape=box, style="rounded,filled", fillcolor="#ffffff"];
+  list     [label="アニメ一覧\nGET /anime"];
+  detail   [label="アニメの詳細\nGET /anime/:number\n（キャラクター・声優の表）"];
+  charanew [label="キャラクターの追加\nGET /anime/chara/create/:number"];
+  charadel [label="キャラクターの削除の確認\nGET /anime/chara/delete/:cnumber"];
+  voice    [label="声優のページ\nGET /anime/voice/:cnumber"];
+
+  // 処理（画面はなく，終わったら詳細にリダイレクト）
+  node [shape=ellipse, style="dashed"];
+  charaadd  [label="キャラクターの追加処理\nPOST /anime/chara/:number"];
+  charadelp [label="キャラクターの削除処理\nPOST /anime/chara/delete/:cnumber"];
+
+  list     -> detail   [label="作品名を押す"];
+  detail   -> list     [label="アニメ一覧に戻る"];
+  detail   -> charanew [label="キャラクターを追加する"];
+  charanew -> charaadd [label="追加"];
+  charanew -> detail   [label="やめる"];
+  charaadd -> detail   [label="リダイレクト", style=dashed];
+  charaadd -> charanew [label="入力に誤り\n（入力を残して表示）", style=dotted, color="#c0392b", fontcolor="#c0392b"];
+  detail   -> charadel [label="キャラクターの「削除」"];
+  charadel -> charadelp [label="削除する"];
+  charadel -> detail   [label="やめる"];
+  charadelp -> detail  [label="リダイレクト", style=dashed];
+  detail   -> voice    [label="声優の名前を押す"];
+  voice    -> detail   [label="作品名を押す\n（その作品の詳細）"];
+  voice    -> list     [label="アニメ一覧に戻る"];
+}

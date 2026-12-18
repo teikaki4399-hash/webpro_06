@@ -173,7 +173,7 @@ stateDiagram-v2
 | POST | /anime/chara/delete/:cnumber | キャラクターの削除 |
 | GET | /anime/voice/:cnumber | 声優のページ（その声優が演じたキャラクターの一覧） |
 
-ページ遷移図は `docs/transition.pdf`（京葉線は `docs/transition_keiyo2.pdf`）にもある．
+ページ遷移図は `docs/transition.pdf`（京葉線は `docs/transition_keiyo2.pdf`）にもある．アニメのキャラクター・声優の部分は，線が多くなって見にくくなるので `docs/transition_chara.pdf` に分けた．
 
 ## 備考
 - 3つのシステムのJSファイルの先頭には `"use strict";` を付ける．

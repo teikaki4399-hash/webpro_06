@@ -279,6 +279,7 @@ node report.js
 | `views/report/anime_voice.ejs` | 声優のページ（アニメだけ） |
 | `public/report/report.css` | 見た目（3システム共通のCSS） |
 | `docs/transition.png`（`.pdf`，`.dot`） | ページ遷移図 |
+| `docs/transition_chara.png`（`.pdf`，`.dot`） | アニメのキャラクター・声優のページ遷移図 |
 
 〇〇には `anime`，`game`，`training` が入る．
 
