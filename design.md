@@ -139,6 +139,15 @@ stateDiagram-v2
 | GET | /〇〇/delete/:number | 削除の確認ページ |
 | POST | /〇〇/delete/:number | 削除の処理 |
 
+ワンタッチボタン用に，次のリソース名も追加した．押したあとは押した画面（一覧・詳細・トップ）に戻る．
+
+| メソッド | リソース名 | 機能 |
+| --- | --- | --- |
+| POST | /anime/watched/:number | 1話見た |
+| POST | /game/play/:number | 今日遊んだ時間に30分足す |
+| POST | /game/daily/:number | デイリー済みにする |
+| POST | /training/done/:number | 今日やったにする |
+
 ページ遷移図は `docs/transition.pdf`（京葉線は `docs/transition_keiyo2.pdf`）にもある．
 
 ## 備考
