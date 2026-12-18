@@ -37,6 +37,17 @@
   <% if( left > 0 ) { %>
     <div class="actions"><form action="/anime/watched/<%= number %>?from=detail" method="POST" class="quick inline"><input type="submit" value="1話見た"></form></div>
   <% } %>
+  <h3>キャラクター・声優</h3>
+  <% if( charas.length === 0 ) { %>
+    <p>まだ登録されていません．</p>
+  <% } else { %>
+    <table>
+      <tr><th>キャラクター名</th><th>声優</th></tr>
+      <% for( let item of charas ) { %>
+        <tr><td><%= item.row.name %></td><td><%= item.row.cv %></td></tr>
+      <% } %>
+    </table>
+  <% } %>
   <p>
     <a href="/anime/edit/<%= number %>">編集</a>
     <a href="/anime/delete/<%= number %>" class="delete">削除</a>

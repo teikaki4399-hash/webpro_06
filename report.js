@@ -140,6 +140,32 @@ let anime = [
   { id:6, title:"葬送のフリーレン", year:2023, studio:"マッドハウス", episodes:28, rating:5, watchedEp:5, watchedMin:20, airing:true, weekday:"金", time:"23:00" },
 ];
 
+// アニメのキャラクターと声優（animeId で，どの作品のキャラクターかを表す）
+let chara = [
+  { id:1, animeId:1, name:"竈門炭治郎", cv:"花江夏樹" },
+  { id:2, animeId:1, name:"竈門禰豆子", cv:"鬼頭明里" },
+  { id:3, animeId:1, name:"我妻善逸", cv:"下野紘" },
+  { id:4, animeId:1, name:"胡蝶しのぶ", cv:"早見沙織" },
+  { id:5, animeId:2, name:"エレン・イェーガー", cv:"梶裕貴" },
+  { id:6, animeId:2, name:"コニー・スプリンガー", cv:"下野紘" },
+  { id:7, animeId:2, name:"ファルコ・グライス", cv:"花江夏樹" },
+  { id:8, animeId:4, name:"ロイド・フォージャー", cv:"江口拓也" },
+  { id:9, animeId:4, name:"アーニャ・フォージャー", cv:"種﨑敦美" },
+  { id:10, animeId:4, name:"ヨル・フォージャー", cv:"早見沙織" },
+  { id:11, animeId:6, name:"フリーレン", cv:"種﨑敦美" },
+  { id:12, animeId:6, name:"フェルン", cv:"市ノ瀬加那" },
+  { id:13, animeId:6, name:"シュタルク", cv:"小林千晃" },
+];
+
+// その作品のキャラクターを集める（chara の添字も一緒に覚えておく）
+function charaOf( animeId ) {
+  const result = [];
+  for( let i = 0; i < chara.length; i++ ) {
+    if( chara[i].animeId === animeId ) result.push( { number: i, row: chara[i] } );
+  }
+  return result;
+}
+
 // フォームの値からデータを作る
 function animeFromBody( body ) {
   const data = {
@@ -249,7 +275,8 @@ app.get("/anime/:number", (req, res) => {
   const number = Number( req.params.number );
   if( !isValidNumber( anime, number ) ) return res.redirect('/anime');
   res.render('report/anime_detail', {
-    number: number, data: anime[ number ], msg: messageOf( req.query.msg )
+    number: number, data: anime[ number ], msg: messageOf( req.query.msg ),
+    charas: charaOf( anime[ number ].id )
   });
 });
 
