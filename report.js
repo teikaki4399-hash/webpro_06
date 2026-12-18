@@ -206,13 +206,15 @@ app.get("/anime/:number", (req, res) => {
 app.get("/anime/delete/:number", (req, res) => {
   const number = Number( req.params.number );
   if( !isValidNumber( anime, number ) ) return res.redirect('/anime');
-  res.render('report/delete', { name: anime[ number ].title, action: '/anime/delete/' + number, cancel: '/anime/' + number });
+  res.render('report/delete', { name: anime[ number ].title, id: anime[ number ].id, action: '/anime/delete/' + number, cancel: '/anime/' + number });
 });
 
 // 削除
 app.post("/anime/delete/:number", (req, res) => {
   const number = Number( req.params.number );
   if( !isValidNumber( anime, number ) ) return res.redirect('/anime');
+  // 2回押されたときなどに別のデータを消さないように，IDも同じか確かめる
+  if( Number( req.body.id ) !== anime[ number ].id ) return res.redirect('/anime');
   anime.splice( number, 1 );
   res.redirect('/anime?msg=delete');
 });
@@ -344,13 +346,15 @@ app.get("/game/:number", (req, res) => {
 app.get("/game/delete/:number", (req, res) => {
   const number = Number( req.params.number );
   if( !isValidNumber( game, number ) ) return res.redirect('/game');
-  res.render('report/delete', { name: game[ number ].title, action: '/game/delete/' + number, cancel: '/game/' + number });
+  res.render('report/delete', { name: game[ number ].title, id: game[ number ].id, action: '/game/delete/' + number, cancel: '/game/' + number });
 });
 
 // 削除
 app.post("/game/delete/:number", (req, res) => {
   const number = Number( req.params.number );
   if( !isValidNumber( game, number ) ) return res.redirect('/game');
+  // 2回押されたときなどに別のデータを消さないように，IDも同じか確かめる
+  if( Number( req.body.id ) !== game[ number ].id ) return res.redirect('/game');
   game.splice( number, 1 );
   res.redirect('/game?msg=delete');
 });
@@ -491,13 +495,15 @@ app.get("/training/:number", (req, res) => {
 app.get("/training/delete/:number", (req, res) => {
   const number = Number( req.params.number );
   if( !isValidNumber( training, number ) ) return res.redirect('/training');
-  res.render('report/delete', { name: training[ number ].name, action: '/training/delete/' + number, cancel: '/training/' + number });
+  res.render('report/delete', { name: training[ number ].name, id: training[ number ].id, action: '/training/delete/' + number, cancel: '/training/' + number });
 });
 
 // 削除
 app.post("/training/delete/:number", (req, res) => {
   const number = Number( req.params.number );
   if( !isValidNumber( training, number ) ) return res.redirect('/training');
+  // 2回押されたときなどに別のデータを消さないように，IDも同じか確かめる
+  if( Number( req.body.id ) !== training[ number ].id ) return res.redirect('/training');
   training.splice( number, 1 );
   res.redirect('/training?msg=delete');
 });

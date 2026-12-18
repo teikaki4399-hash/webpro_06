@@ -10,6 +10,7 @@
   <h2>削除の確認</h2>
   <p>「<%= name %>」を削除しますか？削除すると元に戻せません．</p>
   <form action="<%= action %>" method="POST">
+    <input type="hidden" name="id" value="<%= id %>">
     <input type="submit" value="削除する" class="delete">
   </form>
   <p><a href="<%= cancel %>">やめる（詳細に戻る）</a></p>
