@@ -27,6 +27,15 @@
 | weekday | 文字列 | 更新される曜日（月〜日） |
 | time | 文字列 | 更新される時刻（例：23:00） |
 
+作品ごとのキャラクターと声優は，別の配列 `chara` に記録する．
+
+| 項目名 | 型 | 内容 |
+| --- | --- | --- |
+| id | 数値 | キャラクターID |
+| animeId | 数値 | どの作品のキャラクターか（作品の id） |
+| name | 文字列 | キャラクター名 |
+| cv | 文字列 | 声優 |
+
 ### ページ遷移
 
 ```mermaid
@@ -42,6 +51,12 @@ stateDiagram-v2
     詳細 --> 削除の確認 : 削除（GET /anime/delete/:number）
     削除の確認 --> 一覧 : 削除する（POST /anime/delete/:number）
     削除の確認 --> 詳細 : やめる
+    詳細 --> キャラクターの追加 : GET /anime/chara/create/:number
+    キャラクターの追加 --> 詳細 : 追加（POST /anime/chara/:number）
+    詳細 --> キャラクターの削除の確認 : GET /anime/chara/delete/:cnumber
+    キャラクターの削除の確認 --> 詳細 : 削除する（POST /anime/chara/delete/:cnumber）
+    詳細 --> 声優のページ : GET /anime/voice/:cnumber
+    声優のページ --> 詳細 : 作品名
 ```
 
 ---
@@ -147,6 +162,16 @@ stateDiagram-v2
 | POST | /game/play/:number | 今日遊んだ時間に30分足す |
 | POST | /game/daily/:number | デイリー済みにする |
 | POST | /training/done/:number | 今日やったにする |
+
+アニメだけ，キャラクターと声優のために次のリソース名も追加した．`:cnumber` はキャラクター（`chara`）の添字．
+
+| メソッド | リソース名 | 機能 |
+| --- | --- | --- |
+| GET | /anime/chara/create/:number | キャラクターの追加フォーム |
+| POST | /anime/chara/:number | キャラクターの追加 |
+| GET | /anime/chara/delete/:cnumber | キャラクターの削除の確認 |
+| POST | /anime/chara/delete/:cnumber | キャラクターの削除 |
+| GET | /anime/voice/:cnumber | 声優のページ（その声優が演じたキャラクターの一覧） |
 
 ページ遷移図は `docs/transition.pdf`（京葉線は `docs/transition_keiyo2.pdf`）にもある．
 
