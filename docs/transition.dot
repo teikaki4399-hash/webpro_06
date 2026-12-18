@@ -19,6 +19,7 @@ digraph transition {
   create [label="新規登録処理\nPOST /〇〇"];
   update [label="更新処理\nPOST /〇〇/update/:number"];
   delete [label="削除処理\nPOST /〇〇/delete/:number"];
+  quick  [label="ワンタッチボタンの処理\nPOST /anime/watched/:number など\n（1話見た・+30分・デイリー済み・今日やった）"];
 
   top    -> list   [label="システムを選ぶ"];
   list   -> top    [label="トップに戻る"];
@@ -32,10 +33,18 @@ digraph transition {
   detail -> edit   [label="編集"];
   edit   -> update [label="更新"];
   edit   -> list   [label="一覧に戻る"];
+  edit   -> detail [label="やめる"];
   update -> list   [label="リダイレクト", style=dashed];
   update -> edit   [label="入力に誤り\n（入力を残して表示）", style=dotted, color="#c0392b", fontcolor="#c0392b"];
   detail -> delconf [label="削除"];
   delconf -> delete [label="削除する"];
   delconf -> detail [label="やめる"];
   delete -> list   [label="リダイレクト", style=dashed];
+  top    -> detail [label="まとめの名前を押す"];
+  list   -> quick  [label="ボタン"];
+  detail -> quick  [label="ボタン"];
+  top    -> quick  [label="ボタン"];
+  quick  -> list   [label="リダイレクト\n（押した画面に戻る）", style=dashed];
+  quick  -> detail [style=dashed];
+  quick  -> top    [style=dashed];
 }

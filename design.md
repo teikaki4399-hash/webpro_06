@@ -38,6 +38,7 @@ stateDiagram-v2
     新規登録フォーム --> 一覧 : 登録（POST /anime）
     詳細 --> 編集フォーム : GET /anime/edit/:number
     編集フォーム --> 一覧 : 更新（POST /anime/update/:number）
+    編集フォーム --> 詳細 : やめる
     詳細 --> 削除の確認 : 削除（GET /anime/delete/:number）
     削除の確認 --> 一覧 : 削除する（POST /anime/delete/:number）
     削除の確認 --> 詳細 : やめる
@@ -76,6 +77,7 @@ stateDiagram-v2
     新規登録フォーム --> 一覧 : 登録（POST /game）
     詳細 --> 編集フォーム : GET /game/edit/:number
     編集フォーム --> 一覧 : 更新（POST /game/update/:number）
+    編集フォーム --> 詳細 : やめる
     詳細 --> 削除の確認 : 削除（GET /game/delete/:number）
     削除の確認 --> 一覧 : 削除する（POST /game/delete/:number）
     削除の確認 --> 詳細 : やめる
@@ -114,6 +116,7 @@ stateDiagram-v2
     新規登録フォーム --> 一覧 : 登録（POST /training）
     詳細 --> 編集フォーム : GET /training/edit/:number
     編集フォーム --> 一覧 : 更新（POST /training/update/:number）
+    編集フォーム --> 詳細 : やめる
     詳細 --> 削除の確認 : 削除（GET /training/delete/:number）
     削除の確認 --> 一覧 : 削除する（POST /training/delete/:number）
     削除の確認 --> 詳細 : やめる
