@@ -163,9 +163,11 @@ function animeFromBody( body ) {
 function checkAnime( data, body, bad ) {
   const errors = [];
   if( data.title === "" ) { errors.push("作品名を入力してください．"); bad.title = true; }
+  else if( data.title.length > 100 ) { errors.push("作品名は100文字以内で入力してください．"); bad.title = true; }
   if( isEmpty( body.year ) ) { errors.push("放送開始年を入力してください．"); bad.year = true; }
   else if( !isIntInRange( data.year, 1900, 2100 ) ) { errors.push("放送開始年は1900〜2100の整数で入力してください．"); bad.year = true; }
   if( data.studio === "" ) { errors.push("制作会社を入力してください．"); bad.studio = true; }
+  else if( data.studio.length > 100 ) { errors.push("制作会社は100文字以内で入力してください．"); bad.studio = true; }
   if( isEmpty( body.episodes ) ) { errors.push("話数を入力してください．"); bad.episodes = true; }
   else if( !isIntInRange( data.episodes, 1, 10000 ) ) { errors.push("話数は1〜10000の整数で入力してください．"); bad.episodes = true; }
   if( isEmpty( body.rating ) ) { errors.push("評価を入力してください．"); bad.rating = true; }
@@ -312,8 +314,11 @@ function gameFromBody( body ) {
 function checkGame( data, body, bad ) {
   const errors = [];
   if( data.title === "" ) { errors.push("タイトルを入力してください．"); bad.title = true; }
+  else if( data.title.length > 100 ) { errors.push("タイトルは100文字以内で入力してください．"); bad.title = true; }
   if( data.genre === "" ) { errors.push("ジャンルを入力してください．"); bad.genre = true; }
+  else if( data.genre.length > 100 ) { errors.push("ジャンルは100文字以内で入力してください．"); bad.genre = true; }
   if( data.platform === "" ) { errors.push("対応機種を入力してください．"); bad.platform = true; }
+  else if( data.platform.length > 100 ) { errors.push("対応機種は100文字以内で入力してください．"); bad.platform = true; }
   if( isEmpty( body.hours ) ) { errors.push("プレイ時間を入力してください．"); bad.hours = true; }
   else if( !isNumberInRange( data.hours, 0, 100000 ) ) { errors.push("プレイ時間は0〜100000の数で入力してください．"); bad.hours = true; }
   if( isEmpty( body.todayMin ) ) { errors.push("今日遊んだ時間を入力してください．"); bad.todayMin = true; }
@@ -459,7 +464,9 @@ function trainingFromBody( body ) {
 function checkTraining( data, body, bad ) {
   const errors = [];
   if( data.name === "" ) { errors.push("種目名を入力してください．"); bad.name = true; }
+  else if( data.name.length > 100 ) { errors.push("種目名は100文字以内で入力してください．"); bad.name = true; }
   if( data.part === "" ) { errors.push("鍛える部位を入力してください．"); bad.part = true; }
+  else if( data.part.length > 100 ) { errors.push("鍛える部位は100文字以内で入力してください．"); bad.part = true; }
   if( isEmpty( body.weight ) ) { errors.push("重量を入力してください．"); bad.weight = true; }
   else if( !isNumberInRange( data.weight, 0, 1000 ) ) { errors.push("重量は0〜1000の数で入力してください．"); bad.weight = true; }
   if( isEmpty( body.reps ) ) { errors.push("回数を入力してください．"); bad.reps = true; }
