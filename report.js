@@ -6,17 +6,15 @@ const app = express();
 
 app.set('view engine', 'ejs');
 app.use("/public", express.static(__dirname + "/public"));
-// req.body を使うため
 app.use(express.urlencoded({ extended: true }));
 
-// トップページ（今日のまとめも表示する）
+// トップページ
 app.get("/", (req, res) => {
   resetGameIfNewDay();
   resetTrainingIfNewDay();
   const todayWeek = WEEK[ new Date().getDay() ];   // 今日の曜日
 
   // 今日更新される新番
-  // 一覧の何番目か（number）も一緒に入れておき，詳細へのリンクやボタンに使う
   const airingToday = [];
   for( let i = 0; i < anime.length; i++ ) {
     if( anime[i].airing && anime[i].weekday === todayWeek ) airingToday.push( { number: i, row: anime[i] } );
@@ -43,7 +41,7 @@ function isValidNumber( list, number ) {
   return number >= 0 && number < list.length && Math.floor( number ) === number;
 }
 
-// 新しいID（削除してもかぶらないように一番大きいID+1）
+// 新しいID（一番大きいID+1）
 function nextId( list ) {
   let max = 0;
   for( let row of list ) {
@@ -52,29 +50,29 @@ function nextId( list ) {
   return max + 1;
 }
 
-// 文字列で受け取る（送られてこなかったら空文字）
+// 文字列で受け取る
 function toText( value ) {
   if( value === undefined ) return "";
   return value;
 }
 
-// 数値で受け取る（空欄だと Number("") が0になるのでNaNにする）
+// 数値で受け取る（空欄はNaN）
 function toNumber( value ) {
   if( value === undefined || value === "" ) return NaN;
   return Number( value );
 }
 
-// 空欄か（送られてこなかったときも空欄とする）
+// 空欄か
 function isEmpty( value ) {
   return value === undefined || value === "";
 }
 
-// 入力チェック用（整数で min〜max か）
+// 整数で min〜max か
 function isIntInRange( value, min, max ) {
   return value >= min && value <= max && Math.floor( value ) === value;
 }
 
-// 入力チェック用（小数もOKで min〜max か）
+// 数で min〜max か
 function isNumberInRange( value, min, max ) {
   return value >= min && value <= max;
 }
@@ -87,7 +85,7 @@ function inList( list, value ) {
   return false;
 }
 
-// 操作のあとに一覧の上に出すメッセージ（URLの ?msg= で受け取る）
+// 操作のあとに出すメッセージ
 function messageOf( code ) {
   if( code === "add" ) return "登録しました．";
   if( code === "update" ) return "更新しました．";
@@ -103,7 +101,6 @@ function messageOf( code ) {
 }
 
 // ワンタッチボタンのあとの戻り先
-// （?from=top ならトップ，?from=detail なら詳細，それ以外は一覧に戻る）
 function backTo( req, list, number ) {
   if( req.query.from === "top" ) return "/";
   if( req.query.from === "detail" ) return list + "/" + number;
@@ -142,7 +139,7 @@ let anime = [
   { id:6, title:"葬送のフリーレン", year:2023, studio:"マッドハウス", episodes:28, rating:5, watchedEp:5, watchedMin:20, airing:true, weekday:"金", time:"23:00" },
 ];
 
-// アニメのキャラクターと声優（animeId で，どの作品のキャラクターかを表す）
+// キャラクターと声優
 let chara = [
   { id:1, animeId:1, name:"竈門炭治郎", cv:"花江夏樹" },
   { id:2, animeId:1, name:"竈門禰豆子", cv:"鬼頭明里" },
@@ -159,7 +156,7 @@ let chara = [
   { id:13, animeId:6, name:"シュタルク", cv:"小林千晃" },
 ];
 
-// IDから，その作品が anime の何番目かを探す（見つからなければ -1）
+// 作品のIDから何番目かを探す（なければ -1）
 function animeNumberOf( id ) {
   for( let i = 0; i < anime.length; i++ ) {
     if( anime[i].id === id ) return i;
@@ -167,7 +164,7 @@ function animeNumberOf( id ) {
   return -1;
 }
 
-// その作品のキャラクターを集める（chara の添字も一緒に覚えておく）
+// その作品のキャラクターを集める
 function charaOf( animeId ) {
   const result = [];
   for( let i = 0; i < chara.length; i++ ) {
@@ -198,7 +195,7 @@ function animeFromBody( body ) {
   return data;
 }
 
-// 入力チェック（間違っている項目は bad に印をつけて，フォームで赤くする）
+// 入力チェック
 function checkAnime( data, body, bad ) {
   const errors = [];
   if( data.title === "" ) {
@@ -266,7 +263,7 @@ function checkAnime( data, body, bad ) {
 // 一覧
 app.get("/anime", (req, res) => {
   // 本来ならここにDBとのやり取りが入る
-  // 絞り込み（?show=watching：見ている途中，?show=finished：見終わった）
+  // 絞り込み
   let show = req.query.show;
   if( show !== "watching" && show !== "finished" ) show = "all";
   res.render('report/anime', {
@@ -342,14 +339,14 @@ app.get("/anime/chara/delete/:cnumber", (req, res) => {
 app.post("/anime/chara/delete/:cnumber", (req, res) => {
   const cnumber = Number( req.params.cnumber );
   if( !isValidNumber( chara, cnumber ) ) return res.redirect('/anime');
-  // 2回押されたときなどに別のキャラクターを消さないように，IDも同じか確かめる
+  // IDも確かめる
   if( Number( req.body.id ) !== chara[ cnumber ].id ) return res.redirect('/anime');
   const n = animeNumberOf( chara[ cnumber ].animeId );
   chara.splice( cnumber, 1 );
   res.redirect('/anime/' + n + '?msg=chara_delete');
 });
 
-// 声優ページ（そのキャラクターの声優が演じたキャラクターを，登録した全作品から集める）
+// 声優のページ
 app.get("/anime/voice/:cnumber", (req, res) => {
   const cnumber = Number( req.params.cnumber );
   if( !isValidNumber( chara, cnumber ) ) return res.redirect('/anime');
@@ -388,9 +385,9 @@ app.get("/anime/delete/:number", (req, res) => {
 app.post("/anime/delete/:number", (req, res) => {
   const number = Number( req.params.number );
   if( !isValidNumber( anime, number ) ) return res.redirect('/anime');
-  // 2回押されたときなどに別のデータを消さないように，IDも同じか確かめる
+  // IDも確かめる
   if( Number( req.body.id ) !== anime[ number ].id ) return res.redirect('/anime');
-  // その作品のキャラクターも消す（後ろから見ていくと，splice しても添字がずれない）
+  // その作品のキャラクターも消す
   for( let i = chara.length - 1; i >= 0; i-- ) {
     if( chara[i].animeId === anime[ number ].id ) chara.splice( i, 1 );
   }
@@ -398,7 +395,7 @@ app.post("/anime/delete/:number", (req, res) => {
   res.redirect('/anime?msg=delete');
 });
 
-// 1話見た（一覧のボタン）
+// 1話見た
 app.post("/anime/watched/:number", (req, res) => {
   const number = Number( req.params.number );
   if( !isValidNumber( anime, number ) ) return res.redirect('/anime');
@@ -409,7 +406,7 @@ app.post("/anime/watched/:number", (req, res) => {
   } else if( row.watchedEp < row.episodes ) {
     row.watchedEp = row.watchedEp + 1;
   }
-  // 最後の話まで見終わったら，特別なメッセージにする
+  // 全話見終わったとき
   if( row.watchedEp >= row.episodes && row.watchedMin === 0 ) {
     return res.redirect( backTo( req, '/anime', number ) + '?msg=finished' );
   }
@@ -447,7 +444,7 @@ app.post("/anime/update/:number", (req, res) => {
   const bad = {};
   const errors = checkAnime( newdata, req.body, bad );
   if( errors.length > 0 ) {
-    const input = req.body;   // 入力した値をそのままフォームに戻す
+    const input = req.body;
     input.id = anime[ number ].id;
     return res.status(400).render('report/anime_edit', {
       number: number, name: anime[ number ].title, data: input,
@@ -544,7 +541,7 @@ function checkGame( data, body, bad ) {
 app.get("/game", (req, res) => {
   resetGameIfNewDay();
   // 本来ならここにDBとのやり取りが入る
-  // 絞り込み（?show=playing：未クリア，?show=cleared：クリア済み）
+  // 絞り込み
   let show = req.query.show;
   if( show !== "playing" && show !== "cleared" ) show = "all";
   res.render('report/game', { data: game, show: show, msg: messageOf( req.query.msg ) });
@@ -577,13 +574,13 @@ app.get("/game/delete/:number", (req, res) => {
 app.post("/game/delete/:number", (req, res) => {
   const number = Number( req.params.number );
   if( !isValidNumber( game, number ) ) return res.redirect('/game');
-  // 2回押されたときなどに別のデータを消さないように，IDも同じか確かめる
+  // IDも確かめる
   if( Number( req.body.id ) !== game[ number ].id ) return res.redirect('/game');
   game.splice( number, 1 );
   res.redirect('/game?msg=delete');
 });
 
-// +30分（一覧のボタン）：今日遊んだ時間と，プレイ時間の合計の両方に足す
+// +30分
 app.post("/game/play/:number", (req, res) => {
   resetGameIfNewDay();
   const number = Number( req.params.number );
@@ -591,12 +588,12 @@ app.post("/game/play/:number", (req, res) => {
   const row = game[ number ];
   row.todayMin = row.todayMin + 30;
   if( row.todayMin > 1440 ) row.todayMin = 1440;
-  // 0.5時間を足す（小数の誤差が出ないように，0.1時間の単位にそろえる）
+  // 0.5時間足す（0.1時間単位にそろえる）
   row.hours = Math.floor( ( row.hours + 0.5 ) * 10 + 0.5 ) / 10;
   res.redirect( backTo( req, '/game', number ) + '?msg=play' );
 });
 
-// デイリー済みにする（一覧のボタン）
+// デイリー済み
 app.post("/game/daily/:number", (req, res) => {
   resetGameIfNewDay();
   const number = Number( req.params.number );
@@ -637,7 +634,7 @@ app.post("/game/update/:number", (req, res) => {
   const bad = {};
   const errors = checkGame( newdata, req.body, bad );
   if( errors.length > 0 ) {
-    const input = req.body;   // 入力した値をそのままフォームに戻す
+    const input = req.body;
     input.id = game[ number ].id;
     return res.status(400).render('report/game_edit', {
       number: number, name: game[ number ].title, data: input,
@@ -663,7 +660,7 @@ let training = [
   { id:5, name:"アームカール", part:"腕", weight:8, reps:12, sets:3, doneToday:true, condition:"普通", next:"予定通り", date:today() },
 ];
 
-// 日付が変わったら「今日やった」をリセット（調子と次回はそのまま）
+// 日付が変わったら「今日やった」をリセット
 function resetTrainingIfNewDay() {
   for( let row of training ) {
     if( row.date !== today() ) {
@@ -738,7 +735,7 @@ function checkTraining( data, body, bad ) {
 app.get("/training", (req, res) => {
   resetTrainingIfNewDay();
   // 本来ならここにDBとのやり取りが入る
-  // 部位で絞り込み（?part=0 なら PARTS の0番目の「胸」だけ．なければすべて）
+  // 部位で絞り込み
   let part = toNumber( req.query.part );
   if( !isValidNumber( PARTS, part ) ) part = -1;
   res.render('report/training', { data: training, parts: PARTS, part: part, msg: messageOf( req.query.msg ) });
@@ -773,13 +770,13 @@ app.get("/training/delete/:number", (req, res) => {
 app.post("/training/delete/:number", (req, res) => {
   const number = Number( req.params.number );
   if( !isValidNumber( training, number ) ) return res.redirect('/training');
-  // 2回押されたときなどに別のデータを消さないように，IDも同じか確かめる
+  // IDも確かめる
   if( Number( req.body.id ) !== training[ number ].id ) return res.redirect('/training');
   training.splice( number, 1 );
   res.redirect('/training?msg=delete');
 });
 
-// 今日やった（一覧のボタン）
+// 今日やった
 app.post("/training/done/:number", (req, res) => {
   resetTrainingIfNewDay();
   const number = Number( req.params.number );
@@ -820,7 +817,7 @@ app.post("/training/update/:number", (req, res) => {
   const bad = {};
   const errors = checkTraining( newdata, req.body, bad );
   if( errors.length > 0 ) {
-    const input = req.body;   // 入力した値をそのままフォームに戻す
+    const input = req.body;
     input.id = training[ number ].id;
     return res.status(400).render('report/training_edit', {
       number: number, name: training[ number ].name, data: input,

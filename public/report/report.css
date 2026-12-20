@@ -57,12 +57,12 @@ input[type="submit"] {
   cursor: pointer;
 }
 
-/* チェックボックスの後ろのラベルは幅を取らない */
+/* チェックボックスのラベル */
 input[type="checkbox"] + label {
   min-width: 0;
 }
 
-/* 削除のリンクは目立つように赤くする */
+/* 削除のリンク */
 a.delete {
   color: #c0392b;
   margin-left: 1em;
@@ -102,7 +102,7 @@ div.summary {
   padding: 4px 16px;
 }
 
-/* 見出しとボタンの文字を途中で折り返さない */
+/* 見出しとボタンは折り返さない */
 th, form.quick input[type="submit"] {
   white-space: nowrap;
 }
@@ -123,16 +123,15 @@ p.message {
     padding: 4px 6px;
     font-size: 0.9em;
   }
-  /* 表が横にはみ出すときは横にスクロールできるようにする */
+  /* 表は横にスクロール */
   table {
     display: block;
     overflow-x: auto;
   }
-  /* 表の中の文字は折り返さず，横にスクロールして見る */
   td {
     white-space: nowrap;
   }
-  /* 名前は長いことがあるので折り返す（ボタンが画面の外に出ないように） */
+  /* 名前は折り返す */
   td.name {
     white-space: normal;
     min-width: 7em;
@@ -143,7 +142,7 @@ p.message {
   label {
     min-width: 0;
   }
-  /* ボタンを指で押しやすい大きさにする */
+  /* ボタンを大きく */
   input[type="submit"],
   form.quick input[type="submit"] {
     padding: 10px 14px;
@@ -159,7 +158,7 @@ p.message {
   }
 }
 
-/* 終わったもの（全話見た・デイリー済み・今日やった）の行は薄く表示する */
+/* 終わったものの行は薄く */
 tr.done td {
   color: #999;
 }
@@ -176,7 +175,7 @@ td.buttons form.quick {
   margin-right: 4px;
 }
 
-/* トップページのまとめの中のボタン（文字の横に並べる） */
+/* トップページのまとめのボタン */
 form.quick.inline {
   display: inline-block;
   margin-left: 8px;
@@ -185,7 +184,7 @@ div.summary li {
   margin: 4px 0;
 }
 
-/* アニメ一覧の絞り込み */
+/* 一覧の絞り込み */
 p.filter strong {
   color: #3b6ea5;
 }
