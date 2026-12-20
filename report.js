@@ -409,11 +409,9 @@ app.post("/anime/update/:number", (req, res) => {
 
 // ---- ゲーム ----
 let game = [
-  { id:1, title:"ゼルダの伝説 ティアーズ オブ ザ キングダム", genre:"アクションアドベンチャー", platform:"Nintendo Switch", hours:120, cleared:true, todayMin:0, daily:false, memo:"", date:today() },
-  { id:2, title:"スプラトゥーン3", genre:"シューティング", platform:"Nintendo Switch", hours:200, cleared:false, todayMin:45, daily:true, memo:"バトルを5回", date:today() },
-  { id:3, title:"原神", genre:"RPG", platform:"PC / スマートフォン", hours:300, cleared:false, todayMin:30, daily:true, memo:"デイリー任務と樹脂消費", date:today() },
-  { id:4, title:"マインクラフト", genre:"サンドボックス", platform:"PC", hours:150, cleared:false, todayMin:0, daily:false, memo:"", date:today() },
-  { id:5, title:"ELDEN RING", genre:"アクションRPG", platform:"PlayStation 5", hours:90, cleared:true, todayMin:0, daily:false, memo:"", date:today() },
+  { id:1, title:"にゃんこ大戦争", genre:"シミュレーション", platform:"スマートフォン", hours:317, cleared:false, todayMin:0, daily:false, memo:"異界にゃんこ塔", date:today() },
+  { id:2, title:"Pokémon GO", genre:"リアルワールドゲーム", platform:"スマートフォン", hours:0, cleared:false, todayMin:0, daily:false, memo:"レイド・GOバトル", date:today() },
+  { id:3, title:"クラッシュ・ロワイヤル", genre:"リアルタイム対戦カードゲーム", platform:"スマートフォン", hours:0, cleared:false, todayMin:0, daily:false, memo:"", date:today() },
 ];
 
 function resetGameIfNewDay() {
