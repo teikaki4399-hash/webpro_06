@@ -738,7 +738,10 @@ function checkTraining( data, body, bad ) {
 app.get("/training", (req, res) => {
   resetTrainingIfNewDay();
   // 本来ならここにDBとのやり取りが入る
-  res.render('report/training', { data: training, msg: messageOf( req.query.msg ) });
+  // 部位で絞り込み（?part=0 なら PARTS の0番目の「胸」だけ．なければすべて）
+  let part = toNumber( req.query.part );
+  if( !isValidNumber( PARTS, part ) ) part = -1;
+  res.render('report/training', { data: training, parts: PARTS, part: part, msg: messageOf( req.query.msg ) });
 });
 
 // 新規登録フォーム（/:number より前に書く）

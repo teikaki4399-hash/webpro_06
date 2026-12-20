@@ -11,14 +11,28 @@
   <% if( msg !== "" ) { %>
     <p class="message"><%= msg %></p>
   <% } %>
+  <p class="filter">
+    部位：
+    <% if( part === -1 ) { %><strong>すべて</strong><% } else { %><a href="/training">すべて</a><% } %>
+    <% for( let i = 0; i < parts.length; i++ ) { %>
+      ／ <% if( part === i ) { %><strong><%= parts[i] %></strong><% } else { %><a href="/training?part=<%= i %>"><%= parts[i] %></a><% } %>
+    <% } %>
+  </p>
   <table>
     <tr><th>ID</th><th>種目名</th><th></th><th>部位</th><th>今日</th><th>調子</th><th>次回</th></tr>
       <% let number = 0 %>
+      <% let shown = 0 %>
       <% for( let row of data ) { %>
+        <% if( part === -1 || row.part === parts[ part ] ) { %>
+        <% shown += 1 %>
         <tr<% if( row.doneToday ) { %> class="done"<% } %>><td><%= row.id %></td><td class="name"><a href="/training/<%= number %>"><%= row.name %></a></td><td><% if( !row.doneToday ) { %><form action="/training/done/<%= number %>" method="POST" class="quick"><input type="submit" value="今日やった"></form><% } %></td><td><%= row.part %></td><td><% if( row.doneToday ) { %>やった<% } else { %>まだ<% } %></td><td><%= row.condition %></td><td><%= row.next %></td></tr>
+        <% } %>
         <% number += 1 %>
       <% } %>
   </table>
+  <% if( data.length > 0 && shown === 0 ) { %>
+    <p>この部位の種目はありません．</p>
+  <% } %>
   <% if( data.length === 0 ) { %>
     <p>まだ種目が登録されていません．「種目を追加する」から追加してください．</p>
   <% } %>
