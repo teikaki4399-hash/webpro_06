@@ -111,28 +111,26 @@ function today() {
 const WEEKDAYS = ["月", "火", "水", "木", "金", "土", "日"];
 
 let anime = [
-  { id:1, title:"鬼滅の刃", year:2019, studio:"ufotable", episodes:26, rating:5, watchedEp:26, watchedMin:0, airing:false, weekday:"", time:"" },
-  { id:2, title:"進撃の巨人", year:2013, studio:"WIT STUDIO", episodes:25, rating:5, watchedEp:12, watchedMin:15, airing:false, weekday:"", time:"" },
-  { id:3, title:"呪術廻戦", year:2020, studio:"MAPPA", episodes:24, rating:4, watchedEp:24, watchedMin:0, airing:false, weekday:"", time:"" },
-  { id:4, title:"SPY×FAMILY", year:2022, studio:"WIT STUDIO / CloverWorks", episodes:25, rating:4, watchedEp:8, watchedMin:3, airing:false, weekday:"", time:"" },
-  { id:5, title:"ぼっち・ざ・ろっく！", year:2022, studio:"CloverWorks", episodes:12, rating:5, watchedEp:12, watchedMin:0, airing:false, weekday:"", time:"" },
-  { id:6, title:"葬送のフリーレン", year:2023, studio:"マッドハウス", episodes:28, rating:5, watchedEp:5, watchedMin:20, airing:true, weekday:"金", time:"23:00" },
+  { id:1, title:"生徒会にも穴はある！", year:2026, studio:"パッショーネ", episodes:12, rating:4, watchedEp:11, watchedMin:0, airing:true, weekday:"日", time:"00:30" },
+  { id:2, title:"ぐらんぶる", year:2018, studio:"ゼロジー", episodes:12, rating:4, watchedEp:12, watchedMin:0, airing:false, weekday:"", time:"" },
+  { id:3, title:"無職転生 〜異世界行ったら本気だす〜", year:2021, studio:"スタジオバインド", episodes:23, rating:4, watchedEp:23, watchedMin:0, airing:false, weekday:"", time:"" },
 ];
 
 let chara = [
-  { id:1, animeId:1, name:"竈門炭治郎", cv:"花江夏樹" },
-  { id:2, animeId:1, name:"竈門禰豆子", cv:"鬼頭明里" },
-  { id:3, animeId:1, name:"我妻善逸", cv:"下野紘" },
-  { id:4, animeId:1, name:"胡蝶しのぶ", cv:"早見沙織" },
-  { id:5, animeId:2, name:"エレン・イェーガー", cv:"梶裕貴" },
-  { id:6, animeId:2, name:"コニー・スプリンガー", cv:"下野紘" },
-  { id:7, animeId:2, name:"ファルコ・グライス", cv:"花江夏樹" },
-  { id:8, animeId:4, name:"ロイド・フォージャー", cv:"江口拓也" },
-  { id:9, animeId:4, name:"アーニャ・フォージャー", cv:"種﨑敦美" },
-  { id:10, animeId:4, name:"ヨル・フォージャー", cv:"早見沙織" },
-  { id:11, animeId:6, name:"フリーレン", cv:"種﨑敦美" },
-  { id:12, animeId:6, name:"フェルン", cv:"市ノ瀬加那" },
-  { id:13, animeId:6, name:"シュタルク", cv:"小林千晃" },
+  { id:1, animeId:1, name:"水之江梅", cv:"坂田将吾" },
+  { id:2, animeId:1, name:"古都吹寿子", cv:"白石晴香" },
+  { id:3, animeId:1, name:"陸奥こまろ", cv:"富田美憂" },
+  { id:4, animeId:1, name:"尾鳥たん", cv:"河野ひより" },
+  { id:5, animeId:1, name:"照井有栖", cv:"石上静香" },
+  { id:6, animeId:1, name:"平塚敏深", cv:"内山夕実" },
+  { id:7, animeId:2, name:"北原伊織", cv:"内田雄馬" },
+  { id:8, animeId:2, name:"今村耕平", cv:"木村良平" },
+  { id:9, animeId:2, name:"古手川千紗", cv:"安済知佳" },
+  { id:10, animeId:2, name:"古手川奈々華", cv:"内田真礼" },
+  { id:11, animeId:3, name:"ルーデウス・グレイラット", cv:"内山夕実" },
+  { id:12, animeId:3, name:"ロキシー・ミグルディア", cv:"小原好美" },
+  { id:13, animeId:3, name:"エリス・ボレアス・グレイラット", cv:"加隈亜衣" },
+  { id:14, animeId:3, name:"シルフィエット", cv:"茅野愛衣" },
 ];
 
 function animeNumberOf( id ) {
