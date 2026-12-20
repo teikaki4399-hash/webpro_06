@@ -30,7 +30,7 @@
       <label for="cleared">クリアした</label></p>
 
       <p><label for="todayMin">今日遊んだ時間（分）</label>
-      <input type="number" <% if( bad.todayMin ) { %>class="error" <% } %>name="todayMin" id="todayMin" value="<%= data.todayMin %>" min="0" max="1440" required></p>
+      <input type="number" <% if( bad.todayMin ) { %>class="error" <% } %>name="todayMin" id="todayMin" value="<% if( data.todayMin !== -1 ) { %><%= data.todayMin %><% } %>" min="0" max="1440"></p>
 
       <p><input type="checkbox" name="daily" id="daily" <% if( data.daily ) { %>checked<% } %>>
       <label for="daily">今日のデイリーをやった</label></p>

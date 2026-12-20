@@ -24,7 +24,7 @@
       <% for( let row of data ) { %>
         <% if( show === "all" || ( show === "playing" && !row.cleared ) || ( show === "cleared" && row.cleared ) ) { %>
         <% shown += 1 %>
-        <tr<% if( row.daily ) { %> class="done"<% } %>><td><%= row.id %></td><td class="name"><a href="/game/<%= number %>"><%= row.title %></a></td><td class="buttons"><form action="/game/play/<%= number %>" method="POST" class="quick"><input type="submit" value="+30分"></form><% if( !row.daily ) { %><form action="/game/daily/<%= number %>" method="POST" class="quick"><input type="submit" value="デイリー済み"></form><% } %></td><td><%= row.platform %></td><td><%= row.todayMin %>分</td><td><% if( row.daily ) { %>済み<% } else { %>まだ<% } %></td></tr>
+        <tr<% if( row.daily ) { %> class="done"<% } %>><td><%= row.id %></td><td class="name"><a href="/game/<%= number %>"><%= row.title %></a></td><td class="buttons"><form action="/game/play/<%= number %>" method="POST" class="quick"><input type="submit" value="+30分"></form><% if( !row.daily ) { %><form action="/game/daily/<%= number %>" method="POST" class="quick"><input type="submit" value="デイリー済み"></form><% } %></td><td><%= row.platform %></td><td><% if( row.todayMin === -1 ) { %>未入力<% } else { %><%= row.todayMin %>分<% } %></td><td><% if( row.daily ) { %>済み<% } else { %>まだ<% } %></td></tr>
         <% } %>
         <% number += 1 %>
       <% } %>

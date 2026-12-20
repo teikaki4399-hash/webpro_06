@@ -409,15 +409,15 @@ app.post("/anime/update/:number", (req, res) => {
 
 // ---- ゲーム ----
 let game = [
-  { id:1, title:"にゃんこ大戦争", genre:"シミュレーション", platform:"スマートフォン", hours:317, cleared:false, todayMin:0, daily:false, memo:"異界にゃんこ塔", date:today() },
-  { id:2, title:"Pokémon GO", genre:"リアルワールドゲーム", platform:"スマートフォン", hours:0, cleared:false, todayMin:0, daily:false, memo:"レイド・GOバトル", date:today() },
-  { id:3, title:"クラッシュ・ロワイヤル", genre:"リアルタイム対戦カードゲーム", platform:"スマートフォン", hours:0, cleared:false, todayMin:0, daily:false, memo:"", date:today() },
+  { id:1, title:"にゃんこ大戦争", genre:"シミュレーション", platform:"スマートフォン", hours:317, cleared:false, todayMin:-1, daily:false, memo:"", date:today() },
+  { id:2, title:"Pokémon GO", genre:"リアルワールドゲーム", platform:"スマートフォン", hours:0, cleared:false, todayMin:-1, daily:false, memo:"", date:today() },
+  { id:3, title:"クラッシュ・ロワイヤル", genre:"リアルタイム対戦カードゲーム", platform:"スマートフォン", hours:0, cleared:false, todayMin:-1, daily:false, memo:"", date:today() },
 ];
 
 function resetGameIfNewDay() {
   for( let row of game ) {
     if( row.date !== today() ) {
-      row.todayMin = 0;
+      row.todayMin = -1;
       row.daily = false;
       row.memo = "";
       row.date = today();
@@ -426,7 +426,7 @@ function resetGameIfNewDay() {
 }
 
 function gameFromBody( body ) {
-  return {
+  const data = {
     title: toText( body.title ),
     genre: toText( body.genre ),
     platform: toText( body.platform ),
@@ -437,6 +437,8 @@ function gameFromBody( body ) {
     memo: toText( body.memo ),
     date: today(),
   };
+  if( isEmpty( body.todayMin ) ) data.todayMin = -1;
+  return data;
 }
 
 function checkGame( data, body, bad ) {
@@ -469,10 +471,7 @@ function checkGame( data, body, bad ) {
     errors.push("累計プレイ時間は0〜100000の数で入力してください．");
     bad.hours = true;
   }
-  if( isEmpty( body.todayMin ) ) {
-    errors.push("今日遊んだ時間を入力してください．");
-    bad.todayMin = true;
-  } else if( !isIntInRange( data.todayMin, 0, 1440 ) ) {
+  if( !isEmpty( body.todayMin ) && !isIntInRange( data.todayMin, 0, 1440 ) ) {
     errors.push("今日遊んだ時間は0〜1440（分）の整数で入力してください．");
     bad.todayMin = true;
   }
@@ -492,7 +491,7 @@ app.get("/game", (req, res) => {
 });
 
 app.get("/game/create", (req, res) => {
-  res.render('report/game_new', { data: { todayMin: 0 }, errors: [], bad: {} });
+  res.render('report/game_new', { data: {}, errors: [], bad: {} });
 });
 
 app.get("/game/:number", (req, res) => {
@@ -524,6 +523,7 @@ app.post("/game/play/:number", (req, res) => {
   const number = Number( req.params.number );
   if( !isValidNumber( game, number ) ) return res.redirect('/game');
   const row = game[ number ];
+  if( row.todayMin === -1 ) row.todayMin = 0;
   row.todayMin = row.todayMin + 30;
   if( row.todayMin > 1440 ) row.todayMin = 1440;
   row.hours = Math.floor( ( row.hours + 0.5 ) * 10 + 0.5 ) / 10;
