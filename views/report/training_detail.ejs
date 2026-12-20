@@ -19,6 +19,8 @@
     <tr><td>重量</td><td><%= data.weight %> kg</td></tr>
     <tr><td>回数</td><td><%= data.reps %>回</td></tr>
     <tr><td>セット数</td><td><%= data.sets %>セット</td></tr>
+    <% let volume = Math.floor( data.weight * data.reps * data.sets * 10 + 0.5 ) / 10 %>
+    <tr><td>トレーニング量</td><td><% if( data.weight === 0 ) { %>自重のため計算しない<% } else { %><%= data.weight %>kg × <%= data.reps %>回 × <%= data.sets %>セット ＝ <%= volume %>kg<% } %></td></tr>
     <tr><td>今日</td><td><% if( data.doneToday ) { %>やった<% } else { %>まだ<% } %></td></tr>
     <tr><td>調子</td><td><%= data.condition %></td></tr>
     <tr><td>次回の予定</td><td><%= data.next %></td></tr>
