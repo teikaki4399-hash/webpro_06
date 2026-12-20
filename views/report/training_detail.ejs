@@ -16,7 +16,7 @@
     <tr><td>ID</td><td><%= data.id %></td></tr>
     <tr><td>種目名</td><td><%= data.name %></td></tr>
     <tr><td>部位</td><td><%= data.part %></td></tr>
-    <tr><td>重量</td><td><%= data.weight %> kg</td></tr>
+    <tr><td>重量</td><td><%= data.weight %>kg</td></tr>
     <tr><td>回数</td><td><%= data.reps %>回</td></tr>
     <tr><td>セット数</td><td><%= data.sets %>セット</td></tr>
     <% let volume = Math.floor( data.weight * data.reps * data.sets * 10 + 0.5 ) / 10 %>

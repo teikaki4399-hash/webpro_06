@@ -81,8 +81,8 @@ function messageOf( code ) {
   if( code === "watched" ) return "1話進めました．";
   if( code === "finished" ) return "全話見終わりました．おつかれさまでした．";
   if( code === "play" ) return "30分を記録しました（プレイ時間の合計にも足しました）．";
-  if( code === "daily" ) return "デイリーを済みにしました．";
-  if( code === "done" ) return "今日やったにしました．";
+  if( code === "daily" ) return "デイリーを「済み」にしました．";
+  if( code === "done" ) return "「今日やった」にしました．";
   return "";
 }
 

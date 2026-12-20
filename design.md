@@ -160,8 +160,8 @@ stateDiagram-v2
 | --- | --- | --- |
 | POST | /anime/watched/:number | 1話見た |
 | POST | /game/play/:number | 今日遊んだ時間に30分足す |
-| POST | /game/daily/:number | デイリー済みにする |
-| POST | /training/done/:number | 今日やったにする |
+| POST | /game/daily/:number | デイリーを「済み」にする |
+| POST | /training/done/:number | 「今日やった」にする |
 
 アニメだけ，キャラクターと声優のために次のリソース名も追加した．`:cnumber` はキャラクター（`chara`）の添字．
 
