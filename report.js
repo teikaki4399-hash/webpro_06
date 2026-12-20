@@ -587,11 +587,16 @@ const CONDITIONS = ["良い", "普通", "悪い"];
 const NEXT_PLANS = ["予定通り", "もう一度同じ内容", "セット数を減らす"];
 
 let training = [
-  { id:1, name:"ベンチプレス", part:"胸", weight:40, reps:10, sets:3, doneToday:true, condition:"良い", next:"予定通り", date:today() },
-  { id:2, name:"スクワット", part:"脚", weight:50, reps:10, sets:3, doneToday:true, condition:"悪い", next:"セット数を減らす", date:today() },
-  { id:3, name:"ラットプルダウン", part:"背中", weight:35, reps:12, sets:3, doneToday:false, condition:"普通", next:"予定通り", date:today() },
-  { id:4, name:"ショルダープレス", part:"肩", weight:10, reps:12, sets:3, doneToday:false, condition:"悪い", next:"もう一度同じ内容", date:today() },
-  { id:5, name:"アームカール", part:"腕", weight:8, reps:12, sets:3, doneToday:true, condition:"普通", next:"予定通り", date:today() },
+  { id:1, name:"椅子スクワット", part:"脚", weight:0, reps:12, sets:4, doneToday:false, condition:"普通", next:"予定通り", date:today() },
+  { id:2, name:"ブルガリアンスクワット", part:"脚", weight:0, reps:8, sets:3, doneToday:false, condition:"普通", next:"予定通り", date:today() },
+  { id:3, name:"片足ヒップリフト", part:"脚", weight:0, reps:12, sets:3, doneToday:false, condition:"普通", next:"予定通り", date:today() },
+  { id:4, name:"インクラインプッシュアップ（机に手をつく）", part:"胸", weight:0, reps:12, sets:4, doneToday:false, condition:"普通", next:"予定通り", date:today() },
+  { id:5, name:"膝つきパイクプッシュアップ", part:"肩", weight:0, reps:6, sets:3, doneToday:false, condition:"普通", next:"予定通り", date:today() },
+  { id:6, name:"YTWレイズ", part:"肩", weight:0, reps:10, sets:3, doneToday:false, condition:"普通", next:"予定通り", date:today() },
+  { id:7, name:"チェアディップス", part:"腕", weight:0, reps:12, sets:3, doneToday:false, condition:"普通", next:"予定通り", date:today() },
+  { id:8, name:"バックエクステンション", part:"背中", weight:0, reps:15, sets:4, doneToday:false, condition:"普通", next:"予定通り", date:today() },
+  { id:9, name:"ウォールエンジェル", part:"背中", weight:0, reps:15, sets:3, doneToday:false, condition:"普通", next:"予定通り", date:today() },
+  { id:10, name:"アブローラー（膝つき）", part:"腹", weight:0, reps:8, sets:3, doneToday:false, condition:"普通", next:"予定通り", date:today() },
 ];
 
 function resetTrainingIfNewDay() {
