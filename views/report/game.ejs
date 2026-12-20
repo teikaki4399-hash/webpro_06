@@ -11,14 +11,27 @@
   <% if( msg !== "" ) { %>
     <p class="message"><%= msg %></p>
   <% } %>
+  <p class="filter">
+    表示：
+    <% if( show === "all" ) { %><strong>すべて</strong><% } else { %><a href="/game">すべて</a><% } %> ／
+    <% if( show === "playing" ) { %><strong>未クリア</strong><% } else { %><a href="/game?show=playing">未クリア</a><% } %> ／
+    <% if( show === "cleared" ) { %><strong>クリア済み</strong><% } else { %><a href="/game?show=cleared">クリア済み</a><% } %>
+  </p>
   <table>
     <tr><th>ID</th><th>タイトル</th><th></th><th>対応機種</th><th>今日のプレイ</th><th>デイリー</th></tr>
       <% let number = 0 %>
+      <% let shown = 0 %>
       <% for( let row of data ) { %>
+        <% if( show === "all" || ( show === "playing" && !row.cleared ) || ( show === "cleared" && row.cleared ) ) { %>
+        <% shown += 1 %>
         <tr<% if( row.daily ) { %> class="done"<% } %>><td><%= row.id %></td><td class="name"><a href="/game/<%= number %>"><%= row.title %></a></td><td class="buttons"><form action="/game/play/<%= number %>" method="POST" class="quick"><input type="submit" value="+30分"></form><% if( !row.daily ) { %><form action="/game/daily/<%= number %>" method="POST" class="quick"><input type="submit" value="デイリー済み"></form><% } %></td><td><%= row.platform %></td><td><%= row.todayMin %>分</td><td><% if( row.daily ) { %>済み<% } else { %>まだ<% } %></td></tr>
+        <% } %>
         <% number += 1 %>
       <% } %>
   </table>
+  <% if( data.length > 0 && shown === 0 ) { %>
+    <p>この条件に合うゲームはありません．</p>
+  <% } %>
   <% if( data.length === 0 ) { %>
     <p>まだゲームが登録されていません．「ゲームを追加する」から追加してください．</p>
   <% } %>

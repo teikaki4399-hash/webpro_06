@@ -544,7 +544,10 @@ function checkGame( data, body, bad ) {
 app.get("/game", (req, res) => {
   resetGameIfNewDay();
   // 本来ならここにDBとのやり取りが入る
-  res.render('report/game', { data: game, msg: messageOf( req.query.msg ) });
+  // 絞り込み（?show=playing：未クリア，?show=cleared：クリア済み）
+  let show = req.query.show;
+  if( show !== "playing" && show !== "cleared" ) show = "all";
+  res.render('report/game', { data: game, show: show, msg: messageOf( req.query.msg ) });
 });
 
 // 新規登録フォーム（/:number より前に書く）
