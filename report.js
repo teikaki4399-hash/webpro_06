@@ -111,9 +111,9 @@ function today() {
 const WEEKDAYS = ["月", "火", "水", "木", "金", "土", "日"];
 
 let anime = [
-  { id:1, title:"生徒会にも穴はある！", year:2026, studio:"パッショーネ", episodes:12, rating:4, watchedEp:11, watchedMin:0, airing:true, weekday:"日", time:"00:30" },
-  { id:2, title:"ぐらんぶる", year:2018, studio:"ゼロジー", episodes:12, rating:4, watchedEp:12, watchedMin:0, airing:false, weekday:"", time:"" },
-  { id:3, title:"無職転生 〜異世界行ったら本気だす〜", year:2021, studio:"スタジオバインド", episodes:23, rating:4, watchedEp:23, watchedMin:0, airing:false, weekday:"", time:"" },
+  { id:1, title:"生徒会にも穴はある！", year:2026, studio:"パッショーネ", episodes:12, rating:5, watchedEp:11, watchedMin:0, airing:true, weekday:"日", time:"00:30" },
+  { id:2, title:"ぐらんぶる Season 3", year:2026, studio:"ゼロジー×セイバーワークス", episodes:12, rating:5, watchedEp:12, watchedMin:0, airing:false, weekday:"", time:"" },
+  { id:3, title:"無職転生Ⅲ 〜異世界行ったら本気だす〜", year:2026, studio:"スタジオバインド", episodes:14, rating:5, watchedEp:14, watchedMin:0, airing:false, weekday:"", time:"" },
 ];
 
 let chara = [
@@ -128,9 +128,9 @@ let chara = [
   { id:9, animeId:2, name:"古手川千紗", cv:"安済知佳" },
   { id:10, animeId:2, name:"古手川奈々華", cv:"内田真礼" },
   { id:11, animeId:3, name:"ルーデウス・グレイラット", cv:"内山夕実" },
-  { id:12, animeId:3, name:"ロキシー・ミグルディア", cv:"小原好美" },
+  { id:12, animeId:3, name:"ロキシー・ミグルディア・グレイラット", cv:"小原好美" },
   { id:13, animeId:3, name:"エリス・ボレアス・グレイラット", cv:"加隈亜衣" },
-  { id:14, animeId:3, name:"シルフィエット", cv:"茅野愛衣" },
+  { id:14, animeId:3, name:"シルフィエット・グレイラット", cv:"茅野愛衣" },
 ];
 
 function animeNumberOf( id ) {
