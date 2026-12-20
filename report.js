@@ -651,6 +651,7 @@ app.post("/game/update/:number", (req, res) => {
 
 // ---- 筋トレ ----
 // 選択肢
+const PARTS = ["胸", "背中", "脚", "肩", "腕", "腹", "その他"];
 const CONDITIONS = ["良い", "普通", "悪い"];
 const NEXT_PLANS = ["予定通り", "もう一度同じ内容", "セット数を減らす"];
 
@@ -697,11 +698,8 @@ function checkTraining( data, body, bad ) {
     errors.push("種目名は100文字以内で入力してください．");
     bad.name = true;
   }
-  if( data.part === "" ) {
-    errors.push("鍛える部位を入力してください．");
-    bad.part = true;
-  } else if( data.part.length > 100 ) {
-    errors.push("鍛える部位は100文字以内で入力してください．");
+  if( !inList( PARTS, data.part ) ) {
+    errors.push("鍛える部位を選んでください．");
     bad.part = true;
   }
   if( isEmpty( body.weight ) ) {

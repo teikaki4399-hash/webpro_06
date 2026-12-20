@@ -20,7 +20,15 @@
       <p><label for="name">種目名</label>
       <input type="text" <% if( bad.name ) { %>class="error" <% } %>name="name" id="name" value="<%= data.name %>" required></p>
       <p><label for="part">鍛える部位</label>
-      <input type="text" <% if( bad.part ) { %>class="error" <% } %>name="part" id="part" value="<%= data.part %>" required></p>
+      <select <% if( bad.part ) { %>class="error" <% } %>name="part" id="part">
+        <option value="胸"<% if( data.part === "胸" ) { %> selected<% } %>>胸</option>
+        <option value="背中"<% if( data.part === "背中" ) { %> selected<% } %>>背中</option>
+        <option value="脚"<% if( data.part === "脚" ) { %> selected<% } %>>脚</option>
+        <option value="肩"<% if( data.part === "肩" ) { %> selected<% } %>>肩</option>
+        <option value="腕"<% if( data.part === "腕" ) { %> selected<% } %>>腕</option>
+        <option value="腹"<% if( data.part === "腹" ) { %> selected<% } %>>腹</option>
+        <option value="その他"<% if( data.part === "その他" ) { %> selected<% } %>>その他</option>
+      </select></p>
       <p><label for="weight">重量（kg）</label>
       <input type="number" <% if( bad.weight ) { %>class="error" <% } %>name="weight" id="weight" value="<%= data.weight %>" min="0" max="1000" step="0.5" required></p>
       <p><label for="reps">回数</label>
