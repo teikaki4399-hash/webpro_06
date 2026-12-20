@@ -17,6 +17,27 @@
 htmlファイルは，最初の入力フォームのように内容が変わらない静的なページに使い，public フォルダに置く．
 ejsファイルは，じゃんけんの結果や勝ち数のように，サーバのプログラムの処理結果によって内容が変わる動的なページに使い，views フォルダに置く．サーバ側で `res.render()` を使い，値を埋め込んでからブラウザに返す．
 
+## 第8回 データの流れ
+
+### 授業の例
+- `app5.js`：駅のデータ `station`（項目：id, code, name）と `/keiyo`（一覧）を追加
+- `views/db1.ejs`：駅を1件ずつ改行して表示する最初の形（今はどのURLからも使っていない）
+- `views/db2.ejs`：駅の一覧を表で表示する（`/keiyo` で使う）
+- 確認方法：`node app5.js` を実行し，http://localhost:8080/keiyo を開く
+
+### やってみよう(1) 京葉線のデータ追加
+- `public/keiyo_add.html`：入力フォーム（ID，駅コード，駅名）
+- `app5.js`：`/keiyo_add` を追加．登録後は `res.redirect` で入力ページ（keiyo_add.html）に戻す．続けて何件も登録するときは，入力ページに戻るほうが使いやすいと考えた
+- 確認方法：http://localhost:8080/public/keiyo_add.html から登録し，http://localhost:8080/keiyo で確認する
+
+### やってみよう(2)(3) アニメ一覧とデータ追加
+- `app5.js`：アニメのデータ `anime`（項目：id, title, year, studio）と `/anime`（一覧），`/anime_add`（追加）を追加．IDは「配列の長さ＋1」で自動で振り，登録後は `res.render` で一覧を表示する
+- `views/anime.ejs`：アニメ一覧，`public/anime_add.html`：入力フォーム（タイトル，放送開始年，制作会社）
+- 確認方法：http://localhost:8080/anime を開き，「アニメを追加する」から登録する
+
+### res.redirect と res.render の違い
+`res.redirect` は別のページ（URL）に移動させるときに使い，`res.render` はテンプレートにデータを埋め込んで，その場でページを作って返すときに使う．
+
 ## 第9回 一覧表示と詳細表示
 
 ### やってみよう(2) レポート用システムの設計
