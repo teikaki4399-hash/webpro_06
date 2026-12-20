@@ -107,6 +107,10 @@ th.rs, td.rs, th.rs span, td.rs span {
   white-space: nowrap;
 }
 
+td.nw {
+  white-space: nowrap;
+}
+
 @media (max-width: 600px) {
   th.pc, td.pc {
     display: none;
