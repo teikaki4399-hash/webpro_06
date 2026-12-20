@@ -80,7 +80,7 @@ function messageOf( code ) {
   if( code === "chara_delete" ) return "キャラクターを削除しました．";
   if( code === "watched" ) return "1話進めました．";
   if( code === "finished" ) return "全話見終わりました．おつかれさまでした．";
-  if( code === "play" ) return "30分を記録しました（プレイ時間の合計にも足しました）．";
+  if( code === "play" ) return "30分を記録しました（累計プレイ時間にも足しました）．";
   if( code === "daily" ) return "デイリーを「済み」にしました．";
   if( code === "done" ) return "「今日やった」にしました．";
   return "";
@@ -463,10 +463,10 @@ function checkGame( data, body, bad ) {
     bad.platform = true;
   }
   if( isEmpty( body.hours ) ) {
-    errors.push("プレイ時間を入力してください．");
+    errors.push("累計プレイ時間を入力してください．");
     bad.hours = true;
   } else if( !isNumberInRange( data.hours, 0, 100000 ) ) {
-    errors.push("プレイ時間は0〜100000の数で入力してください．");
+    errors.push("累計プレイ時間は0〜100000の数で入力してください．");
     bad.hours = true;
   }
   if( isEmpty( body.todayMin ) ) {

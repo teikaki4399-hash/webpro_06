@@ -17,7 +17,7 @@
     <tr><td>タイトル</td><td><%= data.title %></td></tr>
     <tr><td>ジャンル</td><td><%= data.genre %></td></tr>
     <tr><td>対応機種</td><td><%= data.platform %></td></tr>
-    <tr><td>プレイ時間</td><td><%= data.hours %>時間</td></tr>
+    <tr><td>累計プレイ時間</td><td><%= data.hours %>時間</td></tr>
     <tr><td>クリア状況</td><td><% if( data.cleared ) { %>クリア済み<% } else { %>未クリア<% } %></td></tr>
     <tr><td>今日遊んだ時間</td><td><%= data.todayMin %>分</td></tr>
     <tr><td>今日のデイリー</td><td><% if( data.daily ) { %>済み<% } else { %>まだ<% } %></td></tr>
