@@ -51,7 +51,7 @@
       <ul>
         <% for( let item of trainingLeft ) { %>
           <li>
-            <a href="/training/<%= item.number %>"><%= item.row.name %></a>（<%= item.row.weight %>kg × <%= item.row.reps %>回 × <%= item.row.sets %>セット）
+            <a href="/training/<%= item.number %>"><%= item.row.name %></a>（<% if( item.row.weight === 0 ) { %>自重<% } else { %><%= item.row.weight %>kg<% } %> × <%= item.row.reps %>回 × <%= item.row.sets %>セット）
             <form action="/training/done/<%= item.number %>?from=top" method="POST" class="quick inline"><input type="submit" value="今日やった"></form>
           </li>
         <% } %>
