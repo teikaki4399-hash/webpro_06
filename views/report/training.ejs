@@ -19,13 +19,13 @@
     <% } %>
   </p>
   <table>
-    <tr><th>ID</th><th>種目名</th><th></th><th>部位</th><th>今日</th><th>調子</th><th>次回</th></tr>
+    <tr><th class="pc">ID</th><th>種目名</th><th></th><th>部位</th><th class="rs"><span>回数 ×</span> <span>セット</span></th><th class="pc">今日</th><th class="pc">調子</th><th class="pc">次回</th></tr>
       <% let number = 0 %>
       <% let shown = 0 %>
       <% for( let row of data ) { %>
         <% if( part === -1 || row.part === parts[ part ] ) { %>
         <% shown += 1 %>
-        <tr<% if( row.doneToday ) { %> class="done"<% } %>><td><%= row.id %></td><td class="name"><a href="/training/<%= number %>"><%= row.name %></a></td><td><% if( !row.doneToday ) { %><form action="/training/done/<%= number %>" method="POST" class="quick"><input type="submit" value="今日やった"></form><% } %></td><td><%= row.part %></td><td><% if( row.doneToday ) { %>やった<% } else { %>まだ<% } %></td><td><%= row.condition %></td><td><%= row.next %></td></tr>
+        <tr<% if( row.doneToday ) { %> class="done"<% } %>><td class="pc"><%= row.id %></td><td class="name"><a href="/training/<%= number %>"><%= row.name %></a></td><td><% if( !row.doneToday ) { %><form action="/training/done/<%= number %>" method="POST" class="quick"><input type="submit" value="今日やった"></form><% } %></td><td><%= row.part %></td><td class="rs"><span><%= row.reps %>回 ×</span> <span><%= row.sets %>セット</span></td><td class="pc"><% if( row.doneToday ) { %>やった<% } else { %>まだ<% } %></td><td class="pc"><%= row.condition %></td><td class="pc"><%= row.next %></td></tr>
         <% } %>
         <% number += 1 %>
       <% } %>

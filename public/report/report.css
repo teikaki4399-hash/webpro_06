@@ -103,7 +103,17 @@ p.message {
   padding: 6px 10px;
 }
 
+th.rs, td.rs, th.rs span, td.rs span {
+  white-space: nowrap;
+}
+
 @media (max-width: 600px) {
+  th.pc, td.pc {
+    display: none;
+  }
+  th.rs, td.rs {
+    white-space: normal;
+  }
   body {
     margin: 12px auto;
   }
@@ -120,7 +130,7 @@ p.message {
   }
   td.name {
     white-space: normal;
-    min-width: 7em;
+    min-width: 6em;
   }
   input[type="text"], input[type="number"] {
     width: 100%;
@@ -128,9 +138,12 @@ p.message {
   label {
     min-width: 0;
   }
-  input[type="submit"],
-  form.quick input[type="submit"] {
+  input[type="submit"] {
     padding: 10px 14px;
+    font-size: 1em;
+  }
+  form.quick input[type="submit"] {
+    padding: 10px 10px;
     font-size: 1em;
   }
   input[type="checkbox"] {
