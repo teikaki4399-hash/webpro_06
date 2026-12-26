@@ -208,7 +208,7 @@ function checkAnime( data, body, bad ) {
   if( isEmpty( body.watchedEp ) ) {
     errors.push("見た話数を入力してください．");
     bad.watchedEp = true;
-  } else if( !isIntInRange( data.watchedEp, 0, data.episodes ) ) {
+  } else if( !bad.episodes && !isIntInRange( data.watchedEp, 0, data.episodes ) ) {
     errors.push("見た話数は0〜話数の範囲の整数で入力してください．");
     bad.watchedEp = true;
   }
