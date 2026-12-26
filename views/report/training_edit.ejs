@@ -18,6 +18,7 @@
   <% } %>
   <p>ID：<%= data.id %>（IDは変更できません）</p>
   <form action="/training/update/<%= number %>" method="POST">
+    <input type="hidden" name="date" value="<%= data.date %>">
       <p><label for="name">種目名</label>
       <input type="text" <% if( bad.name ) { %>class="error" <% } %>name="name" id="name" value="<%= data.name %>" required></p>
       <p><label for="part">鍛える部位</label>

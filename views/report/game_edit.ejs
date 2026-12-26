@@ -18,6 +18,7 @@
   <% } %>
   <p>ID：<%= data.id %>（IDは変更できません）</p>
   <form action="/game/update/<%= number %>" method="POST">
+    <input type="hidden" name="date" value="<%= data.date %>">
       <p><label for="title">タイトル</label>
       <input type="text" <% if( bad.title ) { %>class="error" <% } %>name="title" id="title" value="<%= data.title %>" required></p>
       <p><label for="genre">ジャンル</label>

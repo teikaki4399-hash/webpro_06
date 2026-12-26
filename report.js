@@ -583,6 +583,11 @@ app.post("/game/update/:number", (req, res) => {
       errors: errors, bad: bad
     });
   }
+  if( req.body.date !== today() ) {
+    newdata.todayMin = -1;
+    newdata.daily = false;
+    newdata.memo = "";
+  }
   newdata.id = game[ number ].id;
   game[ number ] = newdata;
   res.redirect('/game?msg=update');
@@ -755,6 +760,9 @@ app.post("/training/update/:number", (req, res) => {
       number: number, name: training[ number ].name, data: input,
       errors: errors, bad: bad
     });
+  }
+  if( req.body.date !== today() ) {
+    newdata.doneToday = false;
   }
   newdata.id = training[ number ].id;
   training[ number ] = newdata;
