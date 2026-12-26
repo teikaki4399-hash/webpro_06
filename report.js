@@ -425,6 +425,12 @@ function resetGameIfNewDay() {
   }
 }
 
+function isTenth( value ) {
+  const t = value * 10;
+  const r = Math.floor( t + 0.5 );
+  return t - r < 0.000001 && r - t < 0.000001;
+}
+
 function gameFromBody( body ) {
   const data = {
     title: toText( body.title ),
@@ -469,6 +475,9 @@ function checkGame( data, body, bad ) {
     bad.hours = true;
   } else if( !isNumberInRange( data.hours, 0, 100000 ) ) {
     errors.push("累計プレイ時間は0〜100000の数で入力してください．");
+    bad.hours = true;
+  } else if( !isTenth( data.hours ) ) {
+    errors.push("累計プレイ時間は0.1時間刻みで入力してください．");
     bad.hours = true;
   }
   if( !isEmpty( body.todayMin ) && !isIntInRange( data.todayMin, 0, 1440 ) ) {
