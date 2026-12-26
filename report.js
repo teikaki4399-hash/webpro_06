@@ -218,6 +218,9 @@ function checkAnime( data, body, bad ) {
   } else if( !isIntInRange( data.watchedMin, 0, 180 ) ) {
     errors.push("何分まで見たかは0〜180の整数で入力してください．");
     bad.watchedMin = true;
+  } else if( data.watchedEp === 0 && data.watchedMin > 0 ) {
+    errors.push("見た話数が0のときは，何分まで見たかを0にしてください．");
+    bad.watchedMin = true;
   }
   if( data.airing ) {
     if( !inList( WEEKDAYS, data.weekday ) ) {
