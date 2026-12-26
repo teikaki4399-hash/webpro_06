@@ -139,7 +139,7 @@ stateDiagram-v2
 | 筋トレメニュー管理システム | `/training` | 10件 |
 
 ### 2. 動作環境
-- Node.js
+- Node.js（v22.24.0 で動作を確認）
 - npmパッケージ：express（`^4.21.2`），ejs（`^3.1.10`）
 - Webブラウザ
 
