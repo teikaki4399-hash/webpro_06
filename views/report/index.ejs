@@ -38,7 +38,7 @@
         <% for( let item of dailyLeft ) { %>
           <li>
             <a href="/game/<%= item.number %>"><%= item.row.title %></a>
-            <form action="/game/daily/<%= item.number %>?from=top" method="POST" class="quick inline"><input type="submit" value="デイリー済み"></form>
+            <form action="/game/daily/<%= item.number %>" method="POST" class="quick inline"><input type="hidden" name="from" value="top"><input type="submit" value="デイリー済み"></form>
           </li>
         <% } %>
       </ul>
@@ -52,7 +52,7 @@
         <% for( let item of trainingLeft ) { %>
           <li>
             <a href="/training/<%= item.number %>"><%= item.row.name %></a>（<% if( item.row.weight === 0 ) { %>自重<% } else { %><%= item.row.weight %>kg<% } %> × <%= item.row.reps %>回 × <%= item.row.sets %>セット）
-            <form action="/training/done/<%= item.number %>?from=top" method="POST" class="quick inline"><input type="submit" value="今日やった"></form>
+            <form action="/training/done/<%= item.number %>" method="POST" class="quick inline"><input type="hidden" name="from" value="top"><input type="submit" value="今日やった"></form>
           </li>
         <% } %>
       </ul>

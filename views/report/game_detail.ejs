@@ -24,8 +24,8 @@
     <tr><td>今日やったこと</td><td><% if( data.memo === "" ) { %>未入力<% } else { %><%= data.memo %><% } %></td></tr>
   </table>
   <div class="actions">
-    <form action="/game/play/<%= number %>?from=detail" method="POST" class="quick inline"><input type="submit" value="+30分"></form>
-    <% if( !data.daily ) { %><form action="/game/daily/<%= number %>?from=detail" method="POST" class="quick inline"><input type="submit" value="デイリー済み"></form><% } %>
+    <form action="/game/play/<%= number %>" method="POST" class="quick inline"><input type="hidden" name="from" value="detail"><input type="submit" value="+30分"></form>
+    <% if( !data.daily ) { %><form action="/game/daily/<%= number %>" method="POST" class="quick inline"><input type="hidden" name="from" value="detail"><input type="submit" value="デイリー済み"></form><% } %>
   </div>
   <p>
     <a href="/game/edit/<%= number %>">編集</a>

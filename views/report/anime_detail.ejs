@@ -35,7 +35,7 @@
   <% let left = data.episodes - data.watchedEp %>
   <% if( data.watchedMin > 0 ) { left = left + 1 } %>
   <% if( left > 0 ) { %>
-    <div class="actions"><form action="/anime/watched/<%= number %>?from=detail" method="POST" class="quick inline"><input type="submit" value="1話見た"></form></div>
+    <div class="actions"><form action="/anime/watched/<%= number %>" method="POST" class="quick inline"><input type="hidden" name="from" value="detail"><input type="submit" value="1話見た"></form></div>
   <% } %>
   <h3>キャラクター・声優</h3>
   <% if( charas.length === 0 ) { %>

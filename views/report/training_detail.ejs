@@ -29,7 +29,7 @@
     <p class="advice">調子が悪かったので，次回は「もう一度同じ内容」か「セット数を減らす」にするのがおすすめです．</p>
   <% } %>
   <% if( !data.doneToday ) { %>
-    <div class="actions"><form action="/training/done/<%= number %>?from=detail" method="POST" class="quick inline"><input type="submit" value="今日やった"></form></div>
+    <div class="actions"><form action="/training/done/<%= number %>" method="POST" class="quick inline"><input type="hidden" name="from" value="detail"><input type="submit" value="今日やった"></form></div>
   <% } %>
   <p>
     <a href="/training/edit/<%= number %>">編集</a>

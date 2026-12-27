@@ -87,8 +87,8 @@ function messageOf( code ) {
 }
 
 function backTo( req, list, number ) {
-  if( req.query.from === "top" ) return "/";
-  if( req.query.from === "detail" ) return list + "/" + number;
+  if( req.body.from === "top" ) return "/";
+  if( req.body.from === "detail" ) return list + "/" + number;
   return list;
 }
 
